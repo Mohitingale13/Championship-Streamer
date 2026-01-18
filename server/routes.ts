@@ -1,0 +1,188 @@
+import type { Express } from "express";
+import type { Server } from "http";
+import { storage } from "./storage";
+import { api } from "@shared/routes";
+import { z } from "zod";
+import session from "express-session";
+import MemoryStore from "memorystore";
+
+const SessionStore = MemoryStore(session);
+
+export async function registerRoutes(
+  httpServer: Server,
+  app: Express
+): Promise<Server> {
+  // Session setup
+  app.use(
+    session({
+      secret: process.env.SESSION_SECRET || "default_secret",
+      resave: false,
+      saveUninitialized: false,
+      cookie: { maxAge: 86400000 },
+      store: new SessionStore({ checkPeriod: 86400000 }),
+    })
+  );
+
+  // Auth Routes
+  app.post(api.auth.login.path, async (req, res) => {
+    const { username, password } = api.auth.login.input.parse(req.body);
+    const admin = await storage.getAdminByUsername(username);
+    
+    if (!admin || admin.password !== password) {
+      return res.status(401).json({ message: "Invalid credentials" });
+    }
+    
+    // @ts-ignore
+    req.session.userId = admin.id;
+    res.json({ message: "Login successful", user: admin });
+  });
+
+  app.get("/api/me", async (req, res) => {
+    // @ts-ignore
+    if (!req.session.userId) {
+      return res.status(401).json({ message: "Not authenticated" });
+    }
+    // For MVP, since we only have one admin, we can just return it
+    const admin = await storage.getAdminByUsername("IT2026");
+    res.json(admin);
+  });
+
+  app.post(api.auth.logout.path, (req, res) => {
+    req.session.destroy(() => {
+      res.json({ message: "Logged out" });
+    });
+  });
+
+  // Sports Routes
+  app.get(api.sports.list.path, async (req, res) => {
+    const sports = await storage.getSports();
+    res.json(sports);
+  });
+
+  app.get(api.sports.get.path, async (req, res) => {
+    const sport = await storage.getSport(Number(req.params.id));
+    if (!sport) return res.status(404).json({ message: "Sport not found" });
+    res.json(sport);
+  });
+
+  // Matches Routes
+  app.get(api.matches.list.path, async (req, res) => {
+    const sportId = req.query.sportId ? Number(req.query.sportId) : undefined;
+    const status = req.query.status as string | undefined;
+    const matches = await storage.getMatches(sportId, status);
+    res.json(matches);
+  });
+
+  app.post(api.matches.create.path, async (req, res) => {
+    try {
+      // Ensure we are parsing the date correctly and handling potential validation errors
+      const matchData = {
+        ...req.body,
+        date: req.body.date ? new Date(req.body.date) : new Date(),
+        scoreA: req.body.scoreA || "0",
+        scoreB: req.body.scoreB || "0",
+        status: req.body.status || "upcoming",
+      };
+      
+      if (isNaN(matchData.date.getTime())) {
+        return res.status(400).json({ message: "Invalid date format" });
+      }
+
+      const match = await storage.createMatch(matchData);
+      res.status(201).json(match);
+    } catch (e) {
+      console.error("Match creation error:", e);
+      res.status(400).json({ message: "Invalid match data: " + (e instanceof Error ? e.message : String(e)) });
+    }
+  });
+
+  app.put(api.matches.update.path, async (req, res) => {
+    try {
+      const updateData = { ...req.body };
+      if (updateData.date) {
+        updateData.date = new Date(updateData.date);
+      }
+      const match = await storage.updateMatch(Number(req.params.id), updateData);
+      res.json(match);
+    } catch (e) {
+      console.error("Match update error:", e);
+      res.status(400).json({ message: "Invalid update data" });
+    }
+  });
+
+  app.delete(api.matches.delete.path, async (req, res) => {
+    await storage.deleteMatch(Number(req.params.id));
+    res.status(204).send();
+  });
+
+  // Teams Routes
+  app.get(api.teams.list.path, async (req, res) => {
+    const sportId = req.query.sportId ? Number(req.query.sportId) : undefined;
+    const teams = await storage.getTeams(sportId);
+    res.json(teams);
+  });
+
+  app.post(api.teams.create.path, async (req, res) => {
+    const team = await storage.createTeam(req.body);
+    res.status(201).json(team);
+  });
+
+  app.put(api.teams.update.path, async (req, res) => {
+    const team = await storage.updateTeam(Number(req.params.id), req.body);
+    res.json(team);
+  });
+
+  app.delete(api.teams.delete.path, async (req, res) => {
+    await storage.deleteTeam(Number(req.params.id));
+    res.status(204).send();
+  });
+
+  // Cricket Stats Routes
+  app.get(api.cricket.stats.path, async (req, res) => {
+    const stats = await storage.getCricketStats();
+    res.json(stats);
+  });
+
+  app.post(api.cricket.updateStats.path, async (req, res) => {
+    const stat = await storage.updateCricketStat(req.body);
+    res.json(stat);
+  });
+
+  // Points Table Routes
+  app.get(api.points.list.path, async (req, res) => {
+    const entries = await storage.getPointsTable(Number(req.params.sportId));
+    res.json(entries);
+  });
+
+  app.post(api.points.update.path, async (req, res) => {
+    const entry = await storage.updatePointsEntry(req.body);
+    res.json(entry);
+  });
+
+  await seedDatabase();
+
+  return httpServer;
+}
+
+async function seedDatabase() {
+  // Seed Admin
+  const admin = await storage.getAdminByUsername("IT2026");
+  if (!admin) {
+    await storage.createAdmin({ username: "IT2026", password: "passport" });
+    console.log("Admin seeded");
+  }
+
+  // Seed Sports
+  const sportsList = [
+    "Cricket", "Volleyball", "Basketball", "Football", "Kabaddi",
+    "Kho-Kho", "Badminton", "Chess", "Carrom", "Table Tennis"
+  ];
+  
+  const existingSports = await storage.getSports();
+  if (existingSports.length === 0) {
+    for (const name of sportsList) {
+      await storage.createSport({ name, icon: name.toLowerCase() });
+    }
+    console.log("Sports seeded");
+  }
+}
