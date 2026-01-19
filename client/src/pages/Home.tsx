@@ -176,12 +176,50 @@ export default function Home() {
 </motion.div>
 
         <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="absolute bottom-24 text-muted-foreground"
-        >
-          <ChevronDown className="w-6 h-6" />
-        </motion.div>
+  animate={{ y: [0, 10, 0] }}
+  transition={{ 
+    duration: 1.5, 
+    repeat: Infinity, 
+    ease: "easeInOut" 
+  }}
+  className="absolute bottom-24 flex justify-center w-full"
+>
+  {/* Custom SVG reflecting the uploaded blue chevron style */}
+  <svg 
+    width="60" 
+    height="60" 
+    viewBox="0 0 100 100" 
+    fill="none" 
+    xmlns="http://www.w3.org/2000/svg"
+    className="drop-shadow-lg"
+  >
+    {/* Gradient Definition for the '3D' look */}
+    <defs>
+      <linearGradient id="blueGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#00AEEF" />
+        <stop offset="100%" stopColor="#0072BC" />
+      </linearGradient>
+    </defs>
+    
+    {/* Top Chevron Layer */}
+    <path 
+      d="M20 30 L50 60 L80 30" 
+      stroke="url(#blueGradient)" 
+      strokeWidth="12" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+    />
+    {/* Bottom Chevron Layer */}
+    <path 
+      d="M20 50 L50 80 L80 50" 
+      stroke="url(#blueGradient)" 
+      strokeWidth="12" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+      style={{ opacity: 0.8 }}
+    />
+  </svg>
+</motion.div>
       </section>
 
       {/* Gallery Section */}
