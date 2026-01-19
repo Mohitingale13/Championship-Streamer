@@ -18,9 +18,9 @@ export default function Rules() {
           {
             title: "General Rules",
             items: [
-              "	Participation is allowed only for admitted students of the SVPM COE",
+              "Participation is allowed only for admitted students of the SVPM COE",
 "Students must maintain discipline on the field and in the campus",
-"	College identity card are compulsory",
+"College identity card are compulsory",
 "Participants must take part only in the events assigned to them",
  "All sports events will be conducted under the supervision of appointed Sports Coordinators",
 "	Instructions given by coordinators, referees, and volunteers must be followed at all times",
@@ -30,7 +30,7 @@ export default function Rules() {
 "	Medical assistance will be available (First Aid and Ambulance)",
 "	All team and individual registrations should be submitted through the head of department (HOD) and class coordinator staff",
 "	Audio System decibel limit (55-60 decibel)",
-"	If above rules are not followed by the teams, they will be disqualified".
+"	If above rules are not followed by the teams, they will be disqualified"
 
             ]
           },
