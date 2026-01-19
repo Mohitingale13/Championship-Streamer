@@ -62,7 +62,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-20 overflow-x-hidden">
-      <img src="assets/bgimage.png" alt="logo" className="fixed top-2 left-2 z-50 w-[35%] sm:w-[18%] h-auto" />
+      <img src="assets/bgimage.png" alt="logo" className="fixed top-1 left-1 z-50 w-[30%] sm:w-[18%] h-auto" />
       {/* Hero Section */}
       <section className="relative h-[89vh] flex flex-col items-center justify-center p-6 text-center">
         <video
