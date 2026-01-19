@@ -4,6 +4,7 @@ import { BottomNav } from "@/components/Navigation";
 import { ArrowDown, Users, FileText, Trophy ,Code, Mail, Instagram, Twitter, Github } from "lucide-react";
 import React,{ useEffect, useRef, useState } from "react";
 
+
 interface Developer {
   name: string;
   role: string;
@@ -61,7 +62,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-20 overflow-x-hidden">
-      <img src="assets/Background.png" alt="logo" className="fixed -top-3 -left-3 z-50 w-[55%] sm:w-[20%] h-auto" />
+      <img src="assets/Background.png" alt="logo" className="fixed -top-6 -left-3 z-50 w-[45%] sm:w-[18%] h-auto" />
       {/* Hero Section */}
       <section className="relative h-[89vh] flex flex-col items-center justify-center p-6 text-center">
         <video
@@ -126,10 +127,14 @@ export default function Home() {
           transition={{ delay: 0.5 }}
           className="text-xl font-comic text-muted-foreground mb-8"
         >
-          Let the game begin! 🏏⚽🏸
+          Let the game begin! 🎮
         </motion.p>
 
+<<<<<<< HEAD
        <motion.div 
+=======
+        <motion.div 
+>>>>>>> fc1f34e (feat: update home page UI and background video)
   initial={{ y: 50, opacity: 0 }}
   animate={{ y: 0, opacity: 1 }}
   transition={{ delay: 0.7 }}
@@ -237,7 +242,7 @@ export default function Home() {
         <div className="grid grid-cols-2 gap-4">
           <div className="bg-orange-100 rounded-3xl p-4 text-center">
             <div className="text-3xl font-display text-orange-600 mb-1">
-              12
+              12+
             </div>
             <div className="text-xs font-bold text-orange-800 uppercase">
               Teams
