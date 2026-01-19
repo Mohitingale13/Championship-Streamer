@@ -30,9 +30,8 @@ export default function Rules() {
 "	Medical assistance will be available (First Aid and Ambulance)",
 "	All team and individual registrations should be submitted through the head of department (HOD) and class coordinator staff",
 "	Audio System decibel limit (55-60 decibel)",
-"	If above rules are not followed by the teams, they will be disqualified"
-
-            ]
+  "	If above rules are not followed by the teams, they will be disqualified"
+]
           },
         
           {
