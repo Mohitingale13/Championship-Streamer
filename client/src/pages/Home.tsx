@@ -72,7 +72,7 @@ export default function Home() {
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover -z-20 opacity-50"
         >
-          <source src="/assets/bgvideo.mp4" type="video/mp4" />
+          <source src="/assets/bgvideov2.mp4" type="video/mp4" />
         </video>
 
         {/* Animated Background Blobs */}
