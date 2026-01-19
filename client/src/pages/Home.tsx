@@ -318,8 +318,23 @@ export default function Home() {
 
    {/* Footer */}
        <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+        
       {/* Developers Section */}
       <div className="max-w-7xl mx-auto px-4 py-12">
+        {/* Animated Text */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-center mb-8"
+        >
+          <div className="relative inline-block">
+            <h3 className="text-2xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-yellow-400">
+              Organized by: IT Department, SVPM COE
+            </h3>
+            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-yellow-500 rounded-lg blur opacity-30 animate-pulse" />
+          </div>
+        </motion.div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -382,21 +397,6 @@ export default function Home() {
             </motion.div>
           ))}
         </div>
-
-        {/* Animated Text */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center mb-8"
-        >
-          <div className="relative inline-block">
-            <h3 className="text-2xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-yellow-400">
-              Organized by: IT Department, SVPM COE
-            </h3>
-            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-yellow-500 rounded-lg blur opacity-30 animate-pulse" />
-          </div>
-        </motion.div>
 
         {/* Copyright */}
         <div className="text-center mt-8 pt-8 border-t border-white/10">
