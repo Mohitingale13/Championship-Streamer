@@ -129,21 +129,50 @@ export default function Home() {
           Let the game begin! 🏏⚽🏸
         </motion.p>
 
-        <motion.div 
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="flex gap-4 w-full max-w-xs"
-        >
-          <Link href="/sports" className="flex-1 bg-primary hover:bg-red-600 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-red-200 transition-transform active:scale-95 text-center flex flex-col items-center">
-            <Trophy className="w-6 h-6 mb-1" />
-            <span>Sports</span>
-          </Link>
-          <Link href="/rules" className="flex-1 bg-white hover:bg-slate-50 text-foreground font-bold py-4 px-6 rounded-2xl shadow-lg shadow-slate-200 transition-transform active:scale-95 text-center flex flex-col items-center border-2 border-slate-100">
-            <FileText className="w-6 h-6 mb-1 text-secondary" />
-            <span>Rules</span>
-          </Link>
-        </motion.div>
+       <motion.div 
+  initial={{ y: 50, opacity: 0 }}
+  animate={{ y: 0, opacity: 1 }}
+  transition={{ delay: 0.7 }}
+  className="flex gap-4 w-full max-w-sm p-4"
+>
+  {/* Sports Button */}
+  <Link href="/sports" className="group relative flex-1">
+    <div className="absolute -top-2 -right-2 z-10 bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center border-2 border-white font-bold text-xs shadow-sm">
+      !
+    </div>
+    <div className="flex flex-col items-center justify-center py-4 px-6 rounded-2xl 
+      bg-gradient-to-b from-[#FFEA62] via-[#FFD743] to-[#FDB122]
+      border-b-4 border-orange-600 shadow-[0_4px_0_rgb(234,179,8)]
+      active:translate-y-1 active:border-b-0 transition-all duration-75
+      relative overflow-hidden">
+      
+      {/* Sunburst Effect Overlay */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none bg-[repeating-conic-gradient(from_0deg,#fff_0deg_20deg,transparent_20deg_40deg)]" />
+      
+      <Trophy className="relative z-10 w-6 h-6 mb-1 text-orange-800" />
+      <span className="relative z-10 text-white font-black italic text-xl drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] [text-shadow:_2px_2px_0_rgb(154_52_18)]">
+        SPORTS
+      </span>
+    </div>
+  </Link>
+
+  {/* Rules Button */}
+  <Link href="/rules" className="group relative flex-1">
+    <div className="flex flex-col items-center justify-center py-4 px-6 rounded-2xl 
+      bg-gradient-to-b from-[#FFEA62] via-[#FFD743] to-[#FDB122]
+      border-b-4 border-orange-600 shadow-[0_4px_0_rgb(234,179,8)]
+      active:translate-y-1 active:border-b-0 transition-all duration-75
+      relative overflow-hidden">
+      
+      <div className="absolute inset-0 opacity-20 pointer-events-none bg-[repeating-conic-gradient(from_0deg,#fff_0deg_20deg,transparent_20deg_40deg)]" />
+      
+      <FileText className="relative z-10 w-6 h-6 mb-1 text-orange-800" />
+      <span className="relative z-10 text-white font-black italic text-xl drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] [text-shadow:_2px_2px_0_rgb(154_52_18)]">
+        RULES
+      </span>
+    </div>
+  </Link>
+</motion.div>
 
         <motion.div
           animate={{ y: [0, 10, 0] }}
