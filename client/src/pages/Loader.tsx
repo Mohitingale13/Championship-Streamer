@@ -2,7 +2,7 @@ import "./Loader.css";
 
 export default function Loader() {
   return (
-    <div className=" sm:max-h-screen loader-wrapper">
+    <div className="max-h-screen loader-wrapper">
       <video autoPlay muted loop playsInline id="bg-video">
         <source src="/assets/loadingv.mp4" type="video/mp4" className="max-h-screen"/>
       </video>
