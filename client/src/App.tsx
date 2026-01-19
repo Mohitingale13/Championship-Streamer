@@ -12,6 +12,7 @@ import SportsList from "@/pages/SportsList";
 import SportDetails from "@/pages/SportDetails";
 import Rules from "@/pages/Rules";
 import AdminDashboard from "@/pages/Admin";
+import Staff from "@/pages/Staff";
 
 function Router() {
   return (
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/sports" component={SportsList} />
       <Route path="/sports/:id" component={SportDetails} />
+      <Route path="/staff" component={Staff} />
       <Route path="/rules" component={Rules} />
       <Route path="/admin" component={AdminDashboard} />
       <Route component={NotFound} />

@@ -9,6 +9,7 @@ export function BottomNav() {
   const navItems = [
     { href: "/", icon: Home, label: "Home" },
     { href: "/sports", icon: Trophy, label: "Sports" },
+    { href: "/staff", icon: Users, label: "Staff" },
     { href: "/rules", icon: ScrollText, label: "Rules" },
     { href: "/admin", icon: UserCog, label: "Admin" },
   ];
