@@ -4,7 +4,7 @@ export default function Loader() {
   return (
     <div className="max-h-screen loader-wrapper">
       <video autoPlay muted loop playsInline id="bg-video">
-        <source src="/assets/loadingv.mp4" type="video/mp4" className="max-h-screen"/>
+        <source src="/assets/loading.mp4" type="video/mp4" className="max-h-screen"/>
       </video>
 
       <div className="loader">

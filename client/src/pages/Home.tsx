@@ -62,7 +62,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-20 overflow-x-hidden">
-      <img src="assets/Background.png" alt="logo" className="fixed -top-6 -left-3 z-50 w-[45%] sm:w-[18%] h-auto" />
+      <img src="assets/bgimage.png" alt="logo" className="fixed top-2 left-2 z-50 w-[35%] sm:w-[18%] h-auto" />
       {/* Hero Section */}
       <section className="relative h-[89vh] flex flex-col items-center justify-center p-6 text-center">
         <video
@@ -70,9 +70,9 @@ export default function Home() {
           muted
           loop
           playsInline
-          className="absolute top-0 left-0 w-full h-full object-cover -z-20 opacity-50"
+          className="absolute top-0 left-0 w-full h-full object-cover -z-20 opacity-95"
         >
-          <source src="/assets/bgvideov2.mp4" type="video/mp4" />
+          <source src="/assets/bgvideov1.mp4" type="video/mp4" />
         </video>
 
         {/* Animated Background Blobs */}
