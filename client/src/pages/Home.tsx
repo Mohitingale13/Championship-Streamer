@@ -96,20 +96,34 @@ export default function Home() {
         </div>
 
         <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 260, damping: 20 }}
-          className="mb-8 relative"
-        >
-          <div className="text-[8rem] leading-none filter drop-shadow-2xl">🏆</div>
-          <motion.div 
-            animate={{ y: [0, -10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="absolute -top-4 -right-4 bg-primary text-white font-bold px-3 py-1 rounded-full text-sm rotate-12 shadow-lg border-2 border-white"
-          >
-            2026
-          </motion.div>
-        </motion.div>
+  initial={{ scale: 0 }}
+  animate={{ 
+    scale: 1, 
+    rotate: [-2, 2] // Keyframes: swing between -10deg and 10deg
+  }} 
+  transition={{
+    scale: { 
+      type: "spring", 
+      stiffness: 260, 
+      damping: 20 
+    },
+    rotate: { 
+      repeat: Infinity,      // Loop the animation forever
+      repeatType: "reverse", // Swing back and forth (mirror the animation)
+      duration: 2,           // Takes 2 seconds for one full swing
+      ease: "easeInOut",     // Slows down at the ends (gravity effect)
+    }
+  }}
+  // Use 'origin-bottom' if you want it to rock from its base like a standing object
+  // remove 'origin-bottom' if you want it to swing from the center
+  className="relative -mb-6 z-0 origin-bottom" 
+>
+  <img 
+    src="/assets/trophy.png" 
+    alt="Trophy" 
+    className="w-32 h-auto mx-auto filter drop-shadow-2xl" 
+  />
+</motion.div>
 
         <motion.h1 
           initial={{ y: 20, opacity: 0 }}
