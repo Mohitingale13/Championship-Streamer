@@ -179,7 +179,7 @@ export default function Home() {
           transition={{ duration: 1.5, repeat: Infinity }}
           className="absolute bottom-24 text-muted-foreground"
         >
-          <ArrowDown className="w-6 h-6" />
+          <ChevronDown className="w-6 h-6" />
         </motion.div>
       </section>
 
