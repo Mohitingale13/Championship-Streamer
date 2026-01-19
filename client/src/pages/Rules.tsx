@@ -18,28 +18,29 @@ export default function Rules() {
           {
             title: "General Rules",
             items: [
-              "Carry your college ID card at all times.",
-              "Reporting time is 30 mins before match start.",
-              "Referees decision is final and binding.",
-              "Proper sports attire is compulsory."
+              "	Participation is allowed only for admitted students of the SVPM COE",
+"Students must maintain discipline on the field and in the campus",
+"	College identity card are compulsory",
+"Participants must take part only in the events assigned to them",
+ "All sports events will be conducted under the supervision of appointed Sports Coordinators",
+"	Instructions given by coordinators, referees, and volunteers must be followed at all times",
+"	Any form of misbehaviour, misconduct, or indiscipline will lead to immediate disqualification",
+"	Use of unfair means is strictly prohibited",
+"	Decisions taken by the Sports Committee and referees will be final and binding",
+"	Medical assistance will be available (First Aid and Ambulance)",
+"	All team and individual registrations should be submitted through the head of department (HOD) and class coordinator staff",
+"	Audio System decibel limit (55-60 decibel)",
+"	If above rules are not followed by the teams, they will be disqualified".
+
             ]
           },
-          {
-            title: "Cricket Specific",
-            items: [
-              "Box cricket rules apply.",
-              "6 overs per innings.",
-              "One bowler max 2 overs.",
-              "Direct hit on net is OUT."
-            ]
-          },
+        
           {
             title: "Scoring",
             items: [
               "Win = 2 Points",
-              "Draw = 1 Point each",
-              "Loss = 0 Points",
-              "Walkover = 2 Points + NRR advantage"
+              "Loss = Knockout",
+              "Walkover = 2 Points"
             ]
           }
         ].map((section, idx) => (
