@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { BottomNav } from "@/components/Navigation";
-import { ArrowDown, Users, FileText, Trophy ,Code, Mail, Instagram, Twitter, Github } from "lucide-react";
+import { ChevronDown, Users, FileText, Trophy ,Code, Mail, Instagram, Twitter, Github } from "lucide-react";
 import React,{ useEffect, useRef, useState } from "react";
 
 
@@ -130,11 +130,7 @@ export default function Home() {
           Let the game begin! 🎮
         </motion.p>
 
-<<<<<<< HEAD
-       <motion.div 
-=======
         <motion.div 
->>>>>>> fc1f34e (feat: update home page UI and background video)
   initial={{ y: 50, opacity: 0 }}
   animate={{ y: 0, opacity: 1 }}
   transition={{ delay: 0.7 }}
