@@ -133,7 +133,7 @@ function AdminLogin() {
               <Input
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="IT2026"
+                placeholder="Enter user Name"
                 className="rounded-xl border-slate-200"
               />
             </div>
