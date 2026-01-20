@@ -133,7 +133,7 @@ function AdminLogin() {
               <Input
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="Enter user Name"
+                placeholder="Enter Username"
                 className="rounded-xl border-slate-200"
               />
             </div>
@@ -300,23 +300,38 @@ function MatchForm({
     status: initialData?.status || "upcoming",
     winner: initialData?.winner || "",
     details: initialData?.details || {
-      battingStats: [],
-      bowlingStats: []
+      currentInning: 1,
+      innings: [
+        { team: initialData?.teamA || "", battingStats: [], bowlingStats: [] },
+        { team: initialData?.teamB || "", battingStats: [], bowlingStats: [] }
+      ]
     },
   });
 
   const isCricket = sports?.find(s => s.id === Number(formData.sportId))?.name.toLowerCase() === "cricket";
 
-  const addBattingStat = () => {
-    const stats = [...(formData.details?.battingStats || [])];
-    stats.push({ playerName: "", team: formData.teamA, runs: 0, balls: 0, fours: 0, sixes: 0, isOut: false });
-    setFormData({ ...formData, details: { ...formData.details, battingStats: stats } });
+  const addBattingStat = (inningIdx: number) => {
+    const details = { ...formData.details };
+    if (!details.innings) {
+      details.innings = [
+        { team: formData.teamA, battingStats: [], bowlingStats: [] },
+        { team: formData.teamB, battingStats: [], bowlingStats: [] }
+      ];
+    }
+    details.innings[inningIdx].battingStats.push({ playerName: "", runs: 0, balls: 0, fours: 0, sixes: 0, isOut: false });
+    setFormData({ ...formData, details });
   };
 
-  const addBowlingStat = () => {
-    const stats = [...(formData.details?.bowlingStats || [])];
-    stats.push({ playerName: "", team: formData.teamB, overs: "0", wickets: 0, runs: 0, wides: 0, noBalls: 0 });
-    setFormData({ ...formData, details: { ...formData.details, bowlingStats: stats } });
+  const addBowlingStat = (inningIdx: number) => {
+    const details = { ...formData.details };
+    if (!details.innings) {
+      details.innings = [
+        { team: formData.teamA, battingStats: [], bowlingStats: [] },
+        { team: formData.teamB, battingStats: [], bowlingStats: [] }
+      ];
+    }
+    details.innings[inningIdx].bowlingStats.push({ playerName: "", overs: "0", wickets: 0, runs: 0, wides: 0, noBalls: 0 });
+    setFormData({ ...formData, details });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -477,76 +492,98 @@ function MatchForm({
           </div>
 
           <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <label className="text-[10px] font-black uppercase text-slate-400">Batting Scorecard</label>
-              <Button type="button" size="sm" variant="outline" onClick={addBattingStat} className="h-7 text-[10px]">Add Player</Button>
-            </div>
-            {formData.details?.battingStats?.map((stat: any, idx: number) => (
-              <div key={idx} className="grid grid-cols-6 gap-1 bg-slate-50 p-2 rounded-lg">
-                <Input className="col-span-2 h-8 text-xs" placeholder="Player" value={stat.playerName} onChange={e => {
-                  const s = [...formData.details.battingStats];
-                  s[idx].playerName = e.target.value;
-                  setFormData({...formData, details: {...formData.details, battingStats: s}});
-                }} />
-                <Input className="h-8 text-xs" placeholder="R" type="number" value={stat.runs} onChange={e => {
-                  const s = [...formData.details.battingStats];
-                  s[idx].runs = Number(e.target.value);
-                  setFormData({...formData, details: {...formData.details, battingStats: s}});
-                }} />
-                <Input className="h-8 text-xs" placeholder="B" type="number" value={stat.balls} onChange={e => {
-                  const s = [...formData.details.battingStats];
-                  s[idx].balls = Number(e.target.value);
-                  setFormData({...formData, details: {...formData.details, battingStats: s}});
-                }} />
-                <Input className="h-8 text-xs" placeholder="4s" type="number" value={stat.fours} onChange={e => {
-                  const s = [...formData.details.battingStats];
-                  s[idx].fours = Number(e.target.value);
-                  setFormData({...formData, details: {...formData.details, battingStats: s}});
-                }} />
-                <Input className="h-8 text-xs" placeholder="6s" type="number" value={stat.sixes} onChange={e => {
-                  const s = [...formData.details.battingStats];
-                  s[idx].sixes = Number(e.target.value);
-                  setFormData({...formData, details: {...formData.details, battingStats: s}});
-                }} />
-              </div>
-            ))}
+            <label className="text-xs font-bold">Current Inning</label>
+            <Select 
+              value={String(formData.details?.currentInning || 1)} 
+              onValueChange={(val) => setFormData({...formData, details: {...formData.details, currentInning: Number(val)}})}
+            >
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="1">1st Innings ({formData.teamA})</SelectItem>
+                <SelectItem value="2">2nd Innings ({formData.teamB})</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
-          <div className="space-y-2">
-            <div className="flex justify-between items-center">
-              <label className="text-[10px] font-black uppercase text-slate-400">Bowling Scorecard</label>
-              <Button type="button" size="sm" variant="outline" onClick={addBowlingStat} className="h-7 text-[10px]">Add Bowler</Button>
-            </div>
-            {formData.details?.bowlingStats?.map((stat: any, idx: number) => (
-              <div key={idx} className="grid grid-cols-6 gap-1 bg-slate-50 p-2 rounded-lg">
-                <Input className="col-span-2 h-8 text-xs" placeholder="Bowler" value={stat.playerName} onChange={e => {
-                  const s = [...formData.details.bowlingStats];
-                  s[idx].playerName = e.target.value;
-                  setFormData({...formData, details: {...formData.details, bowlingStats: s}});
-                }} />
-                <Input className="h-8 text-xs" placeholder="O" value={stat.overs} onChange={e => {
-                  const s = [...formData.details.bowlingStats];
-                  s[idx].overs = e.target.value;
-                  setFormData({...formData, details: {...formData.details, bowlingStats: s}});
-                }} />
-                <Input className="h-8 text-xs" placeholder="R" type="number" value={stat.runs} onChange={e => {
-                  const s = [...formData.details.bowlingStats];
-                  s[idx].runs = Number(e.target.value);
-                  setFormData({...formData, details: {...formData.details, bowlingStats: s}});
-                }} />
-                <Input className="h-8 text-xs" placeholder="W" type="number" value={stat.wickets} onChange={e => {
-                  const s = [...formData.details.bowlingStats];
-                  s[idx].wickets = Number(e.target.value);
-                  setFormData({...formData, details: {...formData.details, bowlingStats: s}});
-                }} />
-                <Input className="h-8 text-xs" placeholder="Wd" type="number" value={stat.wides} onChange={e => {
-                  const s = [...formData.details.bowlingStats];
-                  s[idx].wides = Number(e.target.value);
-                  setFormData({...formData, details: {...formData.details, bowlingStats: s}});
-                }} />
+          {[0, 1].map((inningIdx) => (
+            <div key={inningIdx} className="space-y-4 border p-3 rounded-xl bg-white">
+              <h5 className="font-bold text-xs uppercase text-slate-500">
+                {inningIdx === 0 ? "1st Innings" : "2nd Innings"} - {inningIdx === 0 ? formData.teamA : formData.teamB}
+              </h5>
+              
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <label className="text-[10px] font-black uppercase text-slate-400">Batting</label>
+                  <Button type="button" size="sm" variant="outline" onClick={() => addBattingStat(inningIdx)} className="h-7 text-[10px]">Add Player</Button>
+                </div>
+                {formData.details?.innings?.[inningIdx]?.battingStats?.map((stat: any, idx: number) => (
+                  <div key={idx} className="grid grid-cols-6 gap-1 bg-slate-50 p-2 rounded-lg">
+                    <Input className="col-span-2 h-8 text-xs" placeholder="Player" value={stat.playerName} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].battingStats[idx].playerName = e.target.value;
+                      setFormData({...formData, details: d});
+                    }} />
+                    <Input className="h-8 text-xs" placeholder="R" type="number" value={stat.runs} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].battingStats[idx].runs = Number(e.target.value);
+                      setFormData({...formData, details: d});
+                    }} />
+                    <Input className="h-8 text-xs" placeholder="B" type="number" value={stat.balls} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].battingStats[idx].balls = Number(e.target.value);
+                      setFormData({...formData, details: d});
+                    }} />
+                    <Input className="h-8 text-xs" placeholder="4s" type="number" value={stat.fours} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].battingStats[idx].fours = Number(e.target.value);
+                      setFormData({...formData, details: d});
+                    }} />
+                    <Input className="h-8 text-xs" placeholder="6s" type="number" value={stat.sixes} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].battingStats[idx].sixes = Number(e.target.value);
+                      setFormData({...formData, details: d});
+                    }} />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+
+              <div className="space-y-2">
+                <div className="flex justify-between items-center">
+                  <label className="text-[10px] font-black uppercase text-slate-400">Bowling</label>
+                  <Button type="button" size="sm" variant="outline" onClick={() => addBowlingStat(inningIdx)} className="h-7 text-[10px]">Add Bowler</Button>
+                </div>
+                {formData.details?.innings?.[inningIdx]?.bowlingStats?.map((stat: any, idx: number) => (
+                  <div key={idx} className="grid grid-cols-6 gap-1 bg-slate-50 p-2 rounded-lg">
+                    <Input className="col-span-2 h-8 text-xs" placeholder="Bowler" value={stat.playerName} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].bowlingStats[idx].playerName = e.target.value;
+                      setFormData({...formData, details: d});
+                    }} />
+                    <Input className="h-8 text-xs" placeholder="O" value={stat.overs} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].bowlingStats[idx].overs = e.target.value;
+                      setFormData({...formData, details: d});
+                    }} />
+                    <Input className="h-8 text-xs" placeholder="R" type="number" value={stat.runs} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].bowlingStats[idx].runs = Number(e.target.value);
+                      setFormData({...formData, details: d});
+                    }} />
+                    <Input className="h-8 text-xs" placeholder="W" type="number" value={stat.wickets} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].bowlingStats[idx].wickets = Number(e.target.value);
+                      setFormData({...formData, details: d});
+                    }} />
+                    <Input className="h-8 text-xs" placeholder="Wd" type="number" value={stat.wides} onChange={e => {
+                      const d = { ...formData.details };
+                      d.innings[inningIdx].bowlingStats[idx].wides = Number(e.target.value);
+                      setFormData({...formData, details: d});
+                    }} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
           <p className="text-[10px] text-slate-400 italic">Advanced player stats can be updated in the Live view in future updates. For now, use these key fields.</p>
         </div>
       )}

@@ -97,30 +97,32 @@ export class DatabaseStorage implements IStorage {
     }
 
     // Update player stats for Orange/Purple caps if cricket match
-    if (updated && updated.details && (matchUpdates.details?.battingStats || matchUpdates.details?.bowlingStats)) {
+    if (updated && updated.details && updated.details.innings) {
       const sport = await this.getSport(updated.sportId);
       if (sport?.name.toLowerCase() === 'cricket') {
-        const battingStats = matchUpdates.details.battingStats || [];
-        const bowlingStats = matchUpdates.details.bowlingStats || [];
+        for (const inning of updated.details.innings) {
+          const battingStats = inning.battingStats || [];
+          const bowlingStats = inning.bowlingStats || [];
 
-        for (const stat of battingStats) {
-          await this.updateCricketStat({
-            playerName: stat.playerName,
-            teamName: stat.team,
-            runs: stat.runs,
-            wickets: 0,
-            matchesPlayed: 1
-          });
-        }
+          for (const stat of battingStats) {
+            await this.updateCricketStat({
+              playerName: stat.playerName,
+              teamName: inning.team,
+              runs: stat.runs,
+              wickets: 0,
+              matchesPlayed: 1
+            });
+          }
 
-        for (const stat of bowlingStats) {
-          await this.updateCricketStat({
-            playerName: stat.playerName,
-            teamName: stat.team,
-            runs: 0,
-            wickets: stat.wickets,
-            matchesPlayed: 1
-          });
+          for (const stat of bowlingStats) {
+            await this.updateCricketStat({
+              playerName: stat.playerName,
+              teamName: inning.team,
+              runs: 0,
+              wickets: stat.wickets,
+              matchesPlayed: 1
+            });
+          }
         }
       }
     }
