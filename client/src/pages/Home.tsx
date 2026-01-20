@@ -24,21 +24,21 @@ export default function Home() {
       name: 'Mohit Ingale',
       role: 'Full Stack Developer',
       image: '/assets/mohit.jpeg',
-      github: '#',
+      github: 'https://github.com/Mohitingale13',
       linkedin: '#',
     },
     {
       name: 'Purva Pawar',
       role: 'UI/UX Designer',
       image: '/images/developers/purva.jpg',
-      github: '#',
+      github: 'https://github.com/purva43',
       linkedin: '#',
     },
     {
       name: 'Kartik Lomte',
       role: 'Backend Developer',
       image: '/assets/kartik.jpeg',
-      github: '#',
+      github: 'https://github.com/kartiklomte',
       linkedin: '#',
     },
   ];
@@ -62,9 +62,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-20 overflow-x-hidden">
-      <img src="assets/bgimage.png" alt="logo" className="fixed top-1 left-1 z-50 w-[30%] sm:w-[18%] h-auto" />
+      <img src="assets/bannerlogo.png" alt="logo" className="fixed top-0 right-0 z-50 w-[20%] sm:w-[20%] lg:w-[10%] h-auto" />
       {/* Hero Section */}
-      <section className="relative h-[89vh] flex flex-col items-center justify-center p-6 text-center">
+      <section className="relative h-[89vh] lg:h-screen flex flex-col items-center justify-center p-6 text-center ">
+        <img src="assets/logof.png" alt="logo" className="absolute top-0 left-1 z-50 w-[50%] sm:w-[18%] h-auto" />
         <video
           autoPlay
           muted
@@ -150,43 +151,7 @@ export default function Home() {
   transition={{ delay: 0.7 }}
   className="flex gap-4 w-full max-w-sm p-4"
 >
-  {/* Sports Button */}
-  <Link href="/sports" className="group relative flex-1">
-    <div className="absolute -top-2 -right-2 z-10 bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center border-2 border-white font-bold text-xs shadow-sm">
-      !
-    </div>
-    <div className="flex flex-col items-center justify-center py-4 px-6 rounded-2xl 
-      bg-gradient-to-b from-[#FFEA62] via-[#FFD743] to-[#FDB122]
-      border-b-4 border-orange-600 shadow-[0_4px_0_rgb(234,179,8)]
-      active:translate-y-1 active:border-b-0 transition-all duration-75
-      relative overflow-hidden">
-      
-      {/* Sunburst Effect Overlay */}
-      <div className="absolute inset-0 opacity-20 pointer-events-none bg-[repeating-conic-gradient(from_0deg,#fff_0deg_20deg,transparent_20deg_40deg)]" />
-      
-      <Trophy className="relative z-10 w-6 h-6 mb-1 text-orange-800" />
-      <span className="relative z-10 text-white font-black italic text-xl drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] [text-shadow:_2px_2px_0_rgb(154_52_18)]">
-        SPORTS
-      </span>
-    </div>
-  </Link>
-
-  {/* Rules Button */}
-  <Link href="/rules" className="group relative flex-1">
-    <div className="flex flex-col items-center justify-center py-4 px-6 rounded-2xl 
-      bg-gradient-to-b from-[#FFEA62] via-[#FFD743] to-[#FDB122]
-      border-b-4 border-orange-600 shadow-[0_4px_0_rgb(234,179,8)]
-      active:translate-y-1 active:border-b-0 transition-all duration-75
-      relative overflow-hidden">
-      
-      <div className="absolute inset-0 opacity-20 pointer-events-none bg-[repeating-conic-gradient(from_0deg,#fff_0deg_20deg,transparent_20deg_40deg)]" />
-      
-      <FileText className="relative z-10 w-6 h-6 mb-1 text-orange-800" />
-      <span className="relative z-10 text-white font-black italic text-xl drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)] [text-shadow:_2px_2px_0_rgb(154_52_18)]">
-        RULES
-      </span>
-    </div>
-  </Link>
+  
 </motion.div>
 
         <motion.div
@@ -320,7 +285,7 @@ export default function Home() {
        <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white">
         
       {/* Developers Section */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
+      <div className="max-w-7xl mx-auto px-4 py-12 ">
         {/* Animated Text */}
         <motion.div
           initial={{ opacity: 0 }}

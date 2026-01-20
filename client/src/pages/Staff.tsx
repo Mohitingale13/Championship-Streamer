@@ -1,3 +1,4 @@
+import { BottomNav, TopBar } from "@/components/Navigation";
 import React, { useMemo, useState } from "react";
 
 /* =====================================================
@@ -766,11 +767,8 @@ const Staff: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-16">
+      <TopBar title="Staff & Coordinators" backTo="/" />
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl font-bold text-center mb-10">
-          Staff & Coordinators
-        </h1>
-
         {/* Tabs */}
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 mb-10 justify-items-center">
           {tabs.map((tab) => (
@@ -819,6 +817,8 @@ const Staff: React.FC = () => {
           </p>
         )}
       </div>
+
+      <BottomNav />
     </div>
   );
 };

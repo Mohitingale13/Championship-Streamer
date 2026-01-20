@@ -25,14 +25,14 @@ export default function SportsList() {
     <div className="min-h-screen bg-slate-50 pb-20">
       <TopBar title="Sports" backTo="/" />
       
-      <main className="max-w-md mx-auto p-4">
+      <main className="max-w-screen mx-auto p-4">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center h-[60vh] text-primary">
             <Loader2 className="w-12 h-12 animate-spin mb-4" />
             <p className="font-comic text-xl">Loading Games...</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {sports && sports.length > 0 ? (
               sports.map((sport, index) => (
                 <SportCard 

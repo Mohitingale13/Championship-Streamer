@@ -6,7 +6,7 @@ export default function Rules() {
     <div className="min-h-screen bg-slate-50 pb-20">
       <TopBar title="Rules & Regs" backTo="/" />
       
-      <main className="max-w-md mx-auto p-4 space-y-4">
+      <main className="max-w-screen mx-auto p-4 space-y-4">
         <div className="bg-yellow-100 p-4 rounded-2xl border border-yellow-200 flex gap-3 items-start">
           <AlertCircle className="w-6 h-6 text-yellow-700 shrink-0 mt-0.5" />
           <p className="text-sm text-yellow-900 font-bold">
