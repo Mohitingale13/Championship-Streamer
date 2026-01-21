@@ -94,7 +94,7 @@ export default function Home() {
     <div className="min-h-screen pb-20 overflow-x-hidden">
       <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979012/bannerlogo_lekfab.png" alt="logo" className="fixed top-0 right-0 z-50 w-[20%] sm:w-[20%] lg:w-[10%] h-auto" />
       {/* Hero Section */}
-      <section className="relative h-[89vh] lg:h-screen flex flex-col items-center pt-28 text-center ">
+      <section className="relative h-[89vh] lg:h-screen flex flex-col items-center justify-center p-6 text-center ">
         <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979017/logof_uxua99.png" alt="logo" className="absolute top-0 left-1 z-50 w-[50%] sm:w-[18%] h-auto" />
         <video
           autoPlay
@@ -127,55 +127,56 @@ export default function Home() {
         </div>
 
         <motion.div
-          initial={{ scale: 0 }}
-          animate={{ 
-            scale: 1, 
-            rotate: [-2, 2] // Keyframes: swing between -10deg and 10deg
-          }} 
-          transition={{
-            scale: { 
-              type: "spring", 
-              stiffness: 260, 
-              damping: 20 
-            },
-            rotate: { 
-              repeat: Infinity,      // Loop the animation forever
-              repeatType: "reverse", // Swing back and forth (mirror the animation)
-              duration: 2,           // Takes 2 seconds for one full swing
-              ease: "easeInOut",     // Slows down at the ends (gravity effect)
-            }
-          }}
-          // Use 'origin-bottom' if you want it to rock from its base like a standing object
-          // remove 'origin-bottom' if you want it to swing from the center
-          className="relative mt-0 z-0 origin-bottom">
-          <img 
-            src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979018/trophy_mmsyej.png" 
-            alt="Trophy" 
-            className="w-32 h-auto mx-auto filter drop-shadow-2xl" 
-          />
-        </motion.div>
+  initial={{ scale: 0 }}
+  animate={{ 
+    scale: 1, 
+    rotate: [-2, 2] // Keyframes: swing between -10deg and 10deg
+  }} 
+  transition={{
+    scale: { 
+      type: "spring", 
+      stiffness: 260, 
+      damping: 20 
+    },
+    rotate: { 
+      repeat: Infinity,      // Loop the animation forever
+      repeatType: "reverse", // Swing back and forth (mirror the animation)
+      duration: 2,           // Takes 2 seconds for one full swing
+      ease: "easeInOut",     // Slows down at the ends (gravity effect)
+    }
+  }}
+  // Use 'origin-bottom' if you want it to rock from its base like a standing object
+  // remove 'origin-bottom' if you want it to swing from the center
+  className="relative -mb-6 z-0 origin-bottom" 
+>
+  <img 
+    src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979018/trophy_mmsyej.png" 
+    alt="Trophy" 
+    className="w-32 h-auto mx-auto filter drop-shadow-2xl" 
+  />
+</motion.div>
 
         {/* ... */}
-        {/* Replace the text with the sports logo image */}
-        <motion.img
-          src={"https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979019/logof1_tzbyra.png"} 
-          alt="General Championship Sports Logo" 
-          initial={{ y: 30, opacity: 0 }} 
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="w-full max-w-md mx-auto mb-8" 
-        />
-        {/* ... */}
+      {/* Replace the text with the sports logo image */}
+      <motion.img
+        src={"https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979019/logof1_tzbyra.png"} 
+        alt="General Championship Sports Logo" 
+        initial={{ y: 30, opacity: 0 }} 
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.3 }}
+        className="w-full max-w-md mx-auto mb-8" 
+      />
+      {/* ... */}
 
         <motion.div 
-          initial={{ y: 50, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="flex gap-4 w-full max-w-sm p-0"
-        >
+  initial={{ y: 50, opacity: 0 }}
+  animate={{ y: 0, opacity: 1 }}
+  transition={{ delay: 0.7 }}
+  className="flex gap-4 w-full max-w-sm p-4"
+>
   
-        </motion.div>
-        <ScrollIndicator />
+</motion.div>
+<ScrollIndicator />
         <motion.div></motion.div>
         
 
