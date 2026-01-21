@@ -766,9 +766,23 @@ const Staff: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 px-4 pb-16">
+    <div className="relative min-h-screen pb-16  overflow-x-hidden">
       <TopBar title="Staff & Coordinators" backTo="/" />
-      <div className="max-w-7xl mx-auto">
+
+      <div
+        className="
+          fixed inset-0 -z-10
+          bg-[url('https://res.cloudinary.com/dp6kjwgui/image/upload/v1768993587/staff-bg_velppx.jpg')]
+          bg-cover bg-center
+          will-change-transform
+          md:fixed
+          sm:absolute
+        "
+      />
+      {/* MOBILE OVERLAY (optional darken) */}
+      <div className="fixed inset-0 -z-10 bg-black/10" />
+
+      <div className="max-w-7xl mx-auto px-4">
         {/* Tabs */}
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 mb-10 justify-items-center">
           {tabs.map((tab) => (
