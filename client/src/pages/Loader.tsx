@@ -56,15 +56,25 @@ export default function Loader() {
 
       <div className="loader">
         <div className="logo-section">
-          <div className="searching-text">
-            Searching for sports...
-            <br />
+          
+          {/* --- UPDATED TEXT STRUCTURE START --- */}
+          {/* This matches the new CSS classes for the delay animation */}
+          <div className="loader-text-container">
+            <div className="typewriter-line line-1">
+              SEARCHING
+            </div>
+            <div className="typewriter-line line-2">
+              FOR PLAYERS...
+            </div>
           </div>
+          {/* --- UPDATED TEXT STRUCTURE END --- */}
+
         </div>
       </div>
-      <small style={{ fontSize: "35px" }} className="fixed  bottom-5 right-5">
-              🔊
-            </small>
+
+      <small style={{ fontSize: "35px" }} className="fixed bottom-5 right-5 cursor-pointer">
+        🔊
+      </small>
     </div>
   );
 }
