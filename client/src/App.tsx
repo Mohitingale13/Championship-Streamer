@@ -34,7 +34,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 6000); // match loader animation
+    }, 8000); // match loader animation
 
     return () => clearTimeout(timer);
   }, []);

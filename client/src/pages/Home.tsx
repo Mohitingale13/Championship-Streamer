@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { BottomNav } from "../components/Navigation";
 import { ChevronDown, Users, FileText, Trophy ,Code, Mail, Instagram, Twitter, Github } from "lucide-react";
 import React,{ useEffect, useRef, useState } from "react";
+import HomeMascot from "@/components/HomeMascot";
 
 
 interface Developer {
@@ -507,6 +508,7 @@ export default function Home() {
   </div>
 </footer>
 
+      <HomeMascot />
       <BottomNav />
     </div>
   );

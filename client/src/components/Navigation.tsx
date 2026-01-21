@@ -3,7 +3,6 @@ import { Home, Trophy, UserCog, ScrollText, Users } from "lucide-react";
 import { clsx } from "clsx";
 import { motion, AnimatePresence } from "framer-motion";
 
-
 // 1. THEME CONFIGURATION (Intense Neon Colors)
 const getItemTheme = (label: string) => {
   switch (label) {
