@@ -9,7 +9,7 @@ export default function SportsList() {
 
   // Static list for skeleton/loading or if API empty initially
   const defaultSports = [
-    { name: "Cricket", icon: "Swords" },
+    { name: "Cricket", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979046/favicon_dkvecp.png" },
     { name: "Football", icon: "Goal" },
     { name: "Volleyball", icon: "Volleyball" },
     { name: "Basketball", icon: "Basketball" },
@@ -22,7 +22,7 @@ export default function SportsList() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
+    <div className="min-h-screen pb-20 bg-slate-50 bg-[url('https://res.cloudinary.com/dp6kjwgui/image/upload/v1768985744/sportsbg_bdobmd.jpg')] bg-cover bg-center bg-no-repeat">
       <TopBar title="Sports" backTo="/" />
       
       <main className="max-w-screen mx-auto p-4">
