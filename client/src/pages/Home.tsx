@@ -94,7 +94,7 @@ export default function Home() {
     <div className="min-h-screen pb-20 overflow-x-hidden">
       <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979012/bannerlogo_lekfab.png" alt="logo" className="fixed top-0 right-0 z-50 w-[20%] sm:w-[20%] lg:w-[10%] h-auto" />
       {/* Hero Section */}
-      <section className="relative h-[89vh] lg:h-screen flex flex-col items-center justify-center p-6 text-center ">
+      <section className="relative h-[89vh] lg:h-screen flex flex-col items-center pt-[30%] p-6 text-center ">
         <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979017/logof_uxua99.png" alt="logo" className="absolute top-0 left-1 z-50 w-[50%] sm:w-[18%] h-auto" />
         <video
           autoPlay
