@@ -421,15 +421,57 @@ export default function Home() {
         <div className="absolute -right-4 top-1/2 w-2 h-2 bg-white rounded-full animate-ping delay-150" />
       </motion.div>
 
-      {/* 2. Title and Description */}
+      {/* 2. Title and Description (Clean Red Ribbon) */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-center"
+        // Changed flex-col and gap to control spacing tightly
+        className="flex flex-col items-center gap-3" 
       >
-        <h2 className="text-3xl font-bold mb-4">👨‍💻 Meet Our Developers</h2>
-        <p className="text-gray-300 max-w-2xl mx-auto">
+        {/* --- CLEAN RIBBON SVG START --- */}
+        <div className="relative w-full max-w-[400px] mx-auto drop-shadow-lg">
+          <svg viewBox="0 0 500 120" className="w-full h-auto">
+            {/* Dark Back Folds */}
+            <path d="M 20 90 L 60 90 L 60 30 L 10 30 Z" fill="#8B2323" />
+            <path d="M 480 90 L 440 90 L 440 30 L 490 30 Z" fill="#8B2323" />
+            
+            {/* Side Tails */}
+            <path d="M 10 30 L 60 30 L 60 10 L 10 10 L 0 0 Z" fill="#B22222" />
+            <path d="M 490 30 L 440 30 L 440 10 L 490 10 L 500 0 Z" fill="#B22222" />
+
+            {/* Main Banner Body */}
+            <path 
+              d="M 50 15 L 450 15 C 460 15 460 25 460 25 L 460 75 C 460 85 450 90 440 85 L 430 80 L 70 80 L 60 85 C 50 90 40 85 40 75 L 40 25 C 40 25 40 15 50 15 Z" 
+              fill="#D32F2F" 
+            />
+            
+            {/* Subtle Top Highlight */}
+            <path 
+              d="M 55 20 L 445 20 C 450 20 450 25 450 25 L 450 40 L 50 40 L 50 25 C 50 25 50 20 55 20 Z" 
+              fill="#E57373" 
+              fillOpacity="0.3"
+            />
+          </svg>
+
+          {/* Text Overlay */}
+          <div className="absolute inset-0 flex items-center justify-center pt-1">
+            <h2 
+              className="text-xl md:text-3xl font-black text-white uppercase tracking-wider transform -skew-y-1"
+              style={{
+                fontFamily: '"Russo One", sans-serif',
+                WebkitTextStroke: '1.5px black',
+                textShadow: '3px 3px 0 #000',
+                filter: "drop-shadow(0px 2px 2px rgba(0,0,0,0.3))"
+              }}
+            >
+              MEET OUR DEVELOPERS
+            </h2>
+          </div>
+        </div>
+        {/* --- CLEAN RIBBON SVG END --- */}
+
+        <p className="text-gray-300 max-w-xl mx-auto text-center text-sm md:text-base px-4 leading-relaxed">
           Passionate students from IT Department who brought this tournament
           platform to life
         </p>
