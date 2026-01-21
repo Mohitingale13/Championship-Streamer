@@ -53,7 +53,7 @@ export default function Home() {
     {
       name: 'Mohit Ingale',
       role: 'Full Stack Developer',
-      image: '/assets/mohit.jpeg',
+      image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979016/mohit_m0dzfb.jpg',
       github: 'https://github.com/Mohitingale13',
       linkedin: '#',
     },
@@ -67,7 +67,7 @@ export default function Home() {
     {
       name: 'Kartik Lomte',
       role: 'Backend Developer',
-      image: '/assets/kartik.jpeg',
+      image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979011/kartik_tfv6yw.jpg',
       github: 'https://github.com/kartiklomte',
       linkedin: '#',
     },
@@ -92,10 +92,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-20 overflow-x-hidden">
-      <img src="assets/bannerlogo.png" alt="logo" className="fixed top-0 right-0 z-50 w-[20%] sm:w-[20%] lg:w-[10%] h-auto" />
+      <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979012/bannerlogo_lekfab.png" alt="logo" className="fixed top-0 right-0 z-50 w-[20%] sm:w-[20%] lg:w-[10%] h-auto" />
       {/* Hero Section */}
       <section className="relative h-[89vh] lg:h-screen flex flex-col items-center justify-center p-6 text-center ">
-        <img src="assets/logof.png" alt="logo" className="absolute top-0 left-1 z-50 w-[50%] sm:w-[18%] h-auto" />
+        <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979017/logof_uxua99.png" alt="logo" className="absolute top-0 left-1 z-50 w-[50%] sm:w-[18%] h-auto" />
         <video
           autoPlay
           muted
@@ -103,7 +103,7 @@ export default function Home() {
           playsInline
           className="absolute top-0 left-0 w-full h-full object-cover -z-20 opacity-95"
         >
-          <source src="/assets/bgvideov1.mp4" type="video/mp4" />
+          <source src="https://res.cloudinary.com/dp6kjwgui/video/upload/v1768979043/bgvideov1_xyoukj.mp4" type="video/mp4" />
         </video>
 
         {/* Animated Background Blobs */}
@@ -150,7 +150,7 @@ export default function Home() {
   className="relative -mb-6 z-0 origin-bottom" 
 >
   <img 
-    src="/assets/trophy.png" 
+    src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979018/trophy_mmsyej.png" 
     alt="Trophy" 
     className="w-32 h-auto mx-auto filter drop-shadow-2xl" 
   />
@@ -159,7 +159,7 @@ export default function Home() {
         {/* ... */}
       {/* Replace the text with the sports logo image */}
       <motion.img
-        src={"/assets/logof1.png"} 
+        src={"https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979019/logof1_tzbyra.png"} 
         alt="General Championship Sports Logo" 
         initial={{ y: 30, opacity: 0 }} 
         animate={{ y: 0, opacity: 1 }}
@@ -258,7 +258,7 @@ export default function Home() {
         >
           {/* IMAGE */}
           <img
-            src="assets/gc.jpeg"
+            src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979012/gc_p3m69z.jpg"
             alt="2025 Winners"
             className="absolute inset-0 w-full h-full object-cover"
           />

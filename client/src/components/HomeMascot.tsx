@@ -33,7 +33,7 @@ export default function HomeMascot() {
 
   return (
     <motion.img
-      src="/assets/animated.png"   // <-- your PNG (man + dialog)
+      src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979011/animated_cbylna.png"
       alt="Mascot"
       className="
         fixed
