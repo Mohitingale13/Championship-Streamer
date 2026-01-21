@@ -180,7 +180,75 @@ export function BottomNav() {
   );
 }
 
+// --- NEW COMPONENT: THE SPECIAL BANNER ---
+function BannerTitle({ title }: { title: string }) {
+  return (
+    <motion.div
+      initial={{ scale: 0.5, opacity: 0 }}
+      whileInView={{ scale: 1, opacity: 1 }}
+      viewport={{ once: true }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      className="relative group cursor-default"
+    >
+      {/* Background Glow */}
+      <div className="absolute inset-0 bg-blue-500 blur-xl opacity-40 group-hover:opacity-60 transition-opacity" />
+
+      {/* The Banner Shape */}
+      <div 
+        className="relative bg-blue-950 w-[300px] md:w-[450px] h-14 md:h-20 flex items-center justify-center shadow-2xl"
+        style={{
+          clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)",
+        }}
+      >
+        {/* Inner Gradient */}
+        <div 
+          className="absolute inset-[3px] bg-gradient-to-b from-blue-600 to-blue-800 flex items-center justify-center"
+          style={{
+            clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)",
+          }}
+        >
+          {/* Shine Effect */}
+          <div className="absolute top-0 w-full h-1/2 bg-white/10 pointer-events-none" />
+          
+          {/* The Text */}
+          <div className="flex flex-col items-center justify-center leading-none mt-1">
+            <span 
+              className="text-xs md:text-sm text-blue-200 font-bold tracking-widest mb-1"
+              style={{ 
+                fontFamily: '"Russo One", sans-serif',
+                textShadow: "1px 1px 0 #000" 
+              }}
+            >
+        
+            </span>
+
+            <span 
+              className="text-2zl md:text-3xl font-black text-white uppercase tracking-wider text-center px-2"
+              style={{ 
+                fontFamily: '"Russo One", sans-serif',
+                textShadow: "2px 2px 0px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000",
+                filter: "drop-shadow(0px 4px 2px rgba(0,0,0,0.5))"
+              }}
+            >
+              {title}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Decorative Particles */}
+      <div className="absolute -left-4 top-1/2 w-2 h-2 bg-white rounded-full animate-ping" />
+      <div className="absolute -right-4 top-1/2 w-2 h-2 bg-white rounded-full animate-ping delay-150" />
+    </motion.div>
+  );
+}
+
+// --- UPDATED TOP BAR ---
 export function TopBar({ title, backTo }: { title?: string; backTo?: string }) {
+  // Check if current page needs the special effect
+  const specialTitles = ["Sports", "Staff & Coordinators", "Staff", "Rules", "Rules & Regs"];
+  const showBanner = title && specialTitles.some(t => t.toLowerCase() === title.toLowerCase());
+
   return (
     <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border p-4">
       <div className="flex items-center justify-between max-w-md mx-auto">
@@ -192,10 +260,17 @@ export function TopBar({ title, backTo }: { title?: string; backTo?: string }) {
           <div className="w-10" />
         )}
         
+        {/* Conditional Rendering: Banner vs Standard Title */}
         {title && (
-          <h1 className="text-2xl font-display text-primary uppercase tracking-wider text-stroke text-white">
-            {title}
-          </h1>
+          showBanner ? (
+            <div className="absolute left-1/2 -translate-x-1/2">
+              <BannerTitle title={title} />
+            </div>
+          ) : (
+            <h1 className="text-2xl font-display text-primary uppercase tracking-wider text-stroke text-white">
+              {title}
+            </h1>
+          )
         )}
         
         <div className="w-10" />
