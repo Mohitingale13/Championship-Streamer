@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "wouter";
-import { BottomNav } from "@/components/Navigation";
+import { BottomNav } from "../components/Navigation";
 import { ChevronDown, Users, FileText, Trophy ,Code, Mail, Instagram, Twitter, Github } from "lucide-react";
 import React,{ useEffect, useRef, useState } from "react";
 
@@ -11,6 +11,35 @@ interface Developer {
   image: string;
   github: string;
   linkedin: string;
+}
+export function ScrollIndicator() {
+  return (
+    <div className="absolute bottom-28 left-0 right-0 flex justify-center items-center z-40 pointer-events-none">
+      <div className="flex flex-col items-center gap-[-10px]">
+        {[0, 1, 2].map((i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: [0, 1, 0], y: [0, 15] }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              delay: i * 0.4,
+              ease: "easeInOut",
+            }}
+          >
+            <ChevronDown 
+              className="w-10 h-10 text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.8)]" 
+              strokeWidth={3} 
+            />
+          </motion.div>
+        ))}
+        <span className="text-[10px] text-cyan-200 font-display tracking-[0.3em] uppercase opacity-80 mt-[-15px]">
+          
+        </span>
+      </div>
+    </div>
+  );
 }
 
 export default function Home() {
@@ -62,9 +91,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-20 overflow-x-hidden">
-      <img src="assets/bannerlogo.png" alt="logo" className="fixed top-0 right-1 z-50 w-[20%] sm:w-[20%] lg:w-[10%] h-auto" />
+      <img src="assets/bannerlogo.png" alt="logo" className="fixed top-0 right-0 z-50 w-[20%] sm:w-[20%] lg:w-[10%] h-auto" />
       {/* Hero Section */}
-      <section className="relative h-[94vh] lg:h-screen flex flex-col items-center justify-center p-6 text-center ">
+      <section className="relative h-[89vh] lg:h-screen flex flex-col items-center justify-center p-6 text-center ">
         <img src="assets/logof.png" alt="logo" className="absolute top-0 left-1 z-50 w-[50%] sm:w-[18%] h-auto" />
         <video
           autoPlay
@@ -126,24 +155,17 @@ export default function Home() {
   />
 </motion.div>
 
-        <motion.h1 
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="text-5xl md:text-7xl font-display text-primary uppercase mb-2 tracking-wide text-stroke text-white drop-shadow-lg"
-        >
-          General
-          <span className="block text-secondary text-6xl md:text-8xl mt-2">Championship</span>
-        </motion.h1>
-
-        <motion.p 
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="text-xl font-comic text-muted-foreground mb-8"
-        >
-          Let the game begin! 🎮
-        </motion.p>
+        {/* ... */}
+      {/* Replace the text with the sports logo image */}
+      <motion.img
+        src={"/assets/logof1.png"} 
+        alt="General Championship Sports Logo" 
+        initial={{ y: 30, opacity: 0 }} 
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.3 }}
+        className="w-full max-w-md mx-auto mb-8" 
+      />
+      {/* ... */}
 
         <motion.div 
   initial={{ y: 50, opacity: 0 }}
@@ -153,52 +175,11 @@ export default function Home() {
 >
   
 </motion.div>
+<ScrollIndicator />
+        <motion.div></motion.div>
+        
 
-        <motion.div
-  animate={{ y: [0, 10, 0] }}
-  transition={{ 
-    duration: 1.5, 
-    repeat: Infinity, 
-    ease: "easeInOut" 
-  }}
-  className="absolute bottom-24 flex justify-center w-full"
->
-  {/* Custom SVG reflecting the uploaded blue chevron style */}
-  <svg 
-    width="60" 
-    height="60" 
-    viewBox="0 0 100 100" 
-    fill="none" 
-    xmlns="http://www.w3.org/2000/svg"
-    className="drop-shadow-lg"
-  >
-    {/* Gradient Definition for the '3D' look */}
-    <defs>
-      <linearGradient id="blueGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stopColor="#00AEEF" />
-        <stop offset="100%" stopColor="#0072BC" />
-      </linearGradient>
-    </defs>
-    
-    {/* Top Chevron Layer */}
-    <path 
-      d="M20 30 L50 60 L80 30" 
-      stroke="url(#blueGradient)" 
-      strokeWidth="12" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
-    />
-    {/* Bottom Chevron Layer */}
-    <path 
-      d="M20 50 L50 80 L80 50" 
-      stroke="url(#blueGradient)" 
-      strokeWidth="12" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
-      style={{ opacity: 0.8 }}
-    />
-  </svg>
-</motion.div>
+
       </section>
 
       {/* Gallery Section */}
@@ -206,13 +187,62 @@ export default function Home() {
       className="p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.05)] border-t border-slate-100"
       style={{
         background:
-          "linear-gradient(120deg, #d5c5ff 0%, #a7f3d0 50%, #f0f0f0 100%)",
+          "linear-gradient(120deg, #201933 0%, #163124 50%, #240d0d 100%)",
       }}
     >
-      <h2 className="text-3xl font-display text-center mb-8 uppercase tracking-wider text-primary">
-        Hall of Fame
-      </h2>
+      <div className="relative w-full flex justify-center items-center py-8 z-20">
+      
+      <motion.div
+        initial={{ scale: 0.5, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        className="relative group cursor-default"
+      >
+        {/* 1. BACKGROUND GLOW (Behind everything) */}
+        <div className="absolute inset-0 bg-blue-500 blur-xl opacity-40 group-hover:opacity-60 transition-opacity" />
 
+        {/* 2. THE BANNER SHAPE (Outer Dark Border) */}
+        <div 
+          className="relative bg-blue-950 w-[320px] md:w-[450px] h-16 md:h-15 flex items-center justify-center shadow-2xl"
+          style={{
+            // This creates the Hexagon/Arrow shape
+            clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)",
+          }}
+        >
+          {/* 3. INNER GRADIENT (The lighter blue part) */}
+          <div 
+            className="absolute inset-[4px] bg-gradient-to-b from-blue-600 to-blue-800 flex items-center justify-center"
+            style={{
+              clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)",
+            }}
+          >
+             {/* Shine Effect on top half */}
+             <div className="absolute top-0 w-full h-1/2 bg-white/10 pointer-events-none" />
+             
+             {/* 4. THE TEXT */}
+             <h2 
+               className="text-2xl md:text-4xl font-black text-white uppercase tracking-wider"
+               style={{ 
+                 fontFamily: '"Russo One", sans-serif', // Using your gaming font
+                 // This creates the cartoony black text border + shadow
+                 textShadow: "2px 2px 0px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000",
+                 filter: "drop-shadow(0px 4px 2px rgba(0,0,0,0.5))"
+               }}
+             >
+               HALL OF FAME
+             </h2>
+          </div>
+        </div>
+              
+
+        {/* Decorative Particles (Optional) */}
+        <div className="absolute -left-4 top-1/2 w-2 h-2 bg-white rounded-full animate-ping" />
+        <div className="absolute -right-4 top-1/2 w-2 h-2 bg-white rounded-full animate-ping delay-150" />
+              
+      </motion.div>
+    </div>
+      
       <div className="relative space-y-6">
         {/* CLICKABLE CARD */}
         <div
@@ -251,25 +281,65 @@ export default function Home() {
           </div>
         </div>
 
-        {/* STATS */}
-        <div className="grid grid-cols-2 gap-4">
-          <div className="bg-orange-100 rounded-3xl p-4 text-center">
-            <div className="text-3xl font-display text-orange-600 mb-1">
-              12+
+        {/* STATS SECTION */}
+      <div className="grid grid-cols-2 gap-4">
+        
+        {/* TEAMS BUTTON (Orange Gradient) */}
+        <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-400 to-orange-600 p-4 shadow-lg shadow-orange-500/40 transition-transform duration-300 hover:scale-105 cursor-pointer border-t border-white/30">
+          {/* Glossy Reflection Effect */}
+          <div className="absolute -top-10 -right-10 h-24 w-24 rounded-full bg-white/20 blur-xl"></div>
+          
+          <div className="flex items-center justify-between relative z-10">
+            {/* Text Content */}
+            <div className="flex flex-col text-left">
+              <div className="text-4xl font-black italic text-white drop-shadow-md">
+                12+
+              </div>
+              <div className="text-xs font-bold text-white uppercase tracking-wider opacity-90 mt-1">
+                Teams
+              </div>
             </div>
-            <div className="text-xs font-bold text-orange-800 uppercase">
-              Teams
-            </div>
-          </div>
-          <div className="bg-blue-100 rounded-3xl p-4 text-center">
-            <div className="text-3xl font-display text-blue-600 mb-1">
-              10
-            </div>
-            <div className="text-xs font-bold text-blue-800 uppercase">
-              Sports
+            
+            {/* Team Icon (SVG) */}
+            <div className="text-white/90 transform group-hover:rotate-6 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
             </div>
           </div>
         </div>
+
+        {/* SPORTS BUTTON (Blue Gradient) */}
+        <div className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-cyan-400 to-blue-600 p-4 shadow-lg shadow-blue-500/40 transition-transform duration-300 hover:scale-105 cursor-pointer border-t border-white/30">
+          {/* Glossy Reflection Effect */}
+          <div className="absolute -top-10 -right-10 h-24 w-24 rounded-full bg-white/20 blur-xl"></div>
+          
+          <div className="flex items-center justify-between relative z-10">
+            {/* Text Content */}
+            <div className="flex flex-col text-left">
+              <div className="text-4xl font-black italic text-white drop-shadow-md">
+                10
+              </div>
+              <div className="text-xs font-bold text-white uppercase tracking-wider opacity-90 mt-1">
+                Sports
+              </div>
+            </div>
+            
+            {/* Sports Icon (SVG) */}
+            <div className="text-white/90 transform group-hover:-rotate-12 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                <path d="M2 12h20"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
       </div>
 
       {/* BACKDROP (click to close) */}
@@ -282,100 +352,160 @@ export default function Home() {
     </section>
 
    {/* Footer */}
-       <footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white">
-        
-      {/* Developers Section */}
-      <div className="max-w-7xl mx-auto px-4 py-12 ">
-        {/* Animated Text */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center mb-8"
+<footer className="bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+  
+  {/* Main Container */}
+  <div className="max-w-7xl mx-auto px-4 py-12">
+
+    {/* --- CENTERED HEADER SECTION START --- */}
+    {/* This wrapper centers the banner and text, and adds the gap */}
+    <div className="flex flex-col items-center gap-12 mb-16">
+      
+      {/* 1. Animated Banner */}
+      <motion.div
+        initial={{ scale: 0.5, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        className="relative group cursor-default"
+      >
+        {/* Background Glow */}
+        <div className="absolute inset-0 bg-blue-500 blur-xl opacity-40 group-hover:opacity-60 transition-opacity" />
+
+        {/* The Banner Shape */}
+        <div 
+          className="relative bg-blue-950 w-[320px] md:w-[450px] h-16 md:h-20 flex items-center justify-center shadow-2xl"
+          style={{
+            clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)",
+          }}
         >
-          <div className="relative inline-block">
-            <h3 className="text-2xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-yellow-400">
-              Organized by: IT Department, SVPM COE
-            </h3>
-            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-yellow-500 rounded-lg blur opacity-30 animate-pulse" />
+          {/* Inner Gradient */}
+          <div 
+            className="absolute inset-[4px] bg-gradient-to-b from-blue-600 to-blue-800 flex items-center justify-center"
+            style={{
+              clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)",
+            }}
+          >
+            {/* Shine Effect */}
+            <div className="absolute top-0 w-full h-1/2 bg-white/10 pointer-events-none" />
+            
+            {/* The Text */}
+            <div className="flex flex-col items-center justify-center leading-none mt-1">
+              <span 
+                className="text-[10px] md:text-xs text-blue-200 font-bold tracking-widest mb-1"
+                style={{ 
+                  fontFamily: '"Russo One", sans-serif',
+                  textShadow: "1px 1px 0 #000" 
+                }}
+              >
+                ORGANIZED BY:
+              </span>
+
+              <span 
+                className="text-sm md:text-xl font-black text-white uppercase tracking-wider"
+                style={{ 
+                  fontFamily: '"Russo One", sans-serif',
+                  textShadow: "2px 2px 0px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000",
+                  filter: "drop-shadow(0px 4px 2px rgba(0,0,0,0.5))"
+                }}
+              >
+                IT DEPARTMENT, SVPM COE
+              </span>
+            </div>
           </div>
-        </motion.div>
+        </div>
+
+        {/* Decorative Particles */}
+        <div className="absolute -left-4 top-1/2 w-2 h-2 bg-white rounded-full animate-ping" />
+        <div className="absolute -right-4 top-1/2 w-2 h-2 bg-white rounded-full animate-ping delay-150" />
+      </motion.div>
+
+      {/* 2. Title and Description */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="text-center"
+      >
+        <h2 className="text-3xl font-bold mb-4">👨‍💻 Meet Our Developers</h2>
+        <p className="text-gray-300 max-w-2xl mx-auto">
+          Passionate students from IT Department who brought this tournament
+          platform to life
+        </p>
+      </motion.div>
+
+    </div>
+    {/* --- CENTERED HEADER SECTION END --- */}
+
+
+    {/* --- DEVELOPER GRID START --- */}
+    {/* This is outside the centered wrapper so it stays full width */}
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      {developers.map((dev, index) => (
         <motion.div
+          key={dev.name}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          transition={{ delay: index * 0.1 }}
+          whileHover={{ y: -10, scale: 1.02 }}
+          className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 text-center group hover:bg-white/10 transition-all"
         >
-          <h2 className="text-3xl font-bold mb-4">👨‍💻 Meet Our Developers</h2>
-          <p className="text-gray-300 max-w-2xl mx-auto">
-            Passionate students from IT Department who brought this tournament
-            platform to life
-          </p>
-        </motion.div>
+          <div className="relative inline-block mb-4">
+            <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20 group-hover:border-blue-500 transition-colors mx-auto">
+              <img
+                src={dev.image}
+                alt={dev.name}
+                className="w-full h-full object-cover"
+                onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
+                  e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
+                    dev.name
+                  )}&background=1E40AF&color=fff&size=128`;
+                }}
+              />
+            </div>
+            <div className="absolute -bottom-2 -right-2 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+              <Code size={20} />
+            </div>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          {developers.map((dev, index) => (
-            <motion.div
-              key={dev.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ y: -10, scale: 1.02 }}
-              className="bg-white/5 backdrop-blur-lg rounded-2xl p-6 text-center group hover:bg-white/10 transition-all"
+          <h3 className="text-xl font-light mb-1">{dev.name}</h3>
+          <p className="text-blue-300 mb-4">{dev.role}</p>
+
+          <div className="flex justify-center space-x-4">
+            <a
+              href={dev.github}
+              className="text-gray-400 hover:text-white transition-colors"
             >
-              <div className="relative inline-block mb-4">
-                <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20 group-hover:border-blue-500 transition-colors mx-auto">
-                  <img
-                    src={dev.image}
-                    alt={dev.name}
-                    className="w-full h-full object-cover"
-                    onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
-                      e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                        dev.name
-                      )}&background=1E40AF&color=fff&size=128`;
-                    }}
-                  />
-                </div>
-                <div className="absolute -bottom-2 -right-2 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
-                  <Code size={20} />
-                </div>
-              </div>
+              <Github size={20} />
+            </a>
+            <a
+              href={dev.linkedin}
+              className="text-gray-400 hover:text-blue-400 transition-colors"
+            >
+              <Users size={20} />
+            </a>
+          </div>
+        </motion.div>
+      ))}
+    </div>
+    {/* --- DEVELOPER GRID END --- */}
 
-              <h3 className="text-xl font-light mb-1">{dev.name}</h3>
-              <p className="text-blue-300 mb-4">{dev.role}</p>
 
-              <div className="flex justify-center space-x-4">
-                <a
-                  href={dev.github}
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  <Github size={20} />
-                </a>
-                <a
-                  href={dev.linkedin}
-                  className="text-gray-400 hover:text-blue-400 transition-colors"
-                >
-                  <Users size={20} />
-                </a>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+    {/* Copyright */}
+    <div className="text-center mt-8 pt-8 border-t border-white/10">
+      <p className="text-gray-500 text-sm">
+        © {new Date().getFullYear()} General Championship Tournament 2026. All
+        rights reserved.
+      </p>
+      <p className="text-gray-600 text-xs mt-2">
+        This website is developed for educational purposes by students of
+        SVPM COE.
+      </p>
+    </div>
 
-        {/* Copyright */}
-        <div className="text-center mt-8 pt-8 border-t border-white/10">
-          <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} General Championship Tournament 2026. All
-            rights reserved.
-          </p>
-          <p className="text-gray-600 text-xs mt-2">
-            This website is developed for educational purposes by students of
-            SVPM COE.
-          </p>
-        </div>
-      </div>
-    </footer>
+  </div>
+</footer>
 
       <BottomNav />
     </div>
