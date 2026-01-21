@@ -87,6 +87,7 @@ function App() {
     };
   }, [loading]); // 👈 THIS DEPENDENCY IS KEY
 
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
