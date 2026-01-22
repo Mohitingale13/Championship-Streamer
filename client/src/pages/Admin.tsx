@@ -599,7 +599,6 @@ function MatchForm({
 export default function AdminDashboard() {
   const { user, isAdmin, isLoading, logout } = useAuth();
   const { data: matches, isLoading: matchesLoading } = useMatches();
-  const { data: teams, isLoading: teamsLoading } = useTeams();
   const { data: sports } = useSports();
   const deleteMatch = useDeleteMatch();
   const deleteTeam = useDeleteTeam();
@@ -609,6 +608,10 @@ export default function AdminDashboard() {
   
   const [teamDialogOpen, setTeamDialogOpen] = useState(false);
   const [editingTeam, setEditingTeam] = useState<any>(null);
+  const [selectedSportForTeams, setSelectedSportForTeams] = useState<number | undefined>(undefined);
+  
+  // Fetch teams for selected sport (or all teams if no sport selected)
+  const { data: teams, isLoading: teamsLoading } = useTeams(selectedSportForTeams);
 
   if (isLoading) {
     return (
@@ -721,70 +724,86 @@ export default function AdminDashboard() {
           </TabsContent>
 
           <TabsContent value="teams">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="font-bold text-slate-700">Manage Teams & Squads</h2>
-              <Dialog open={teamDialogOpen} onOpenChange={setTeamDialogOpen}>
-                <DialogTrigger asChild>
-                  <Button onClick={() => setEditingTeam(null)} size="sm" className="rounded-full px-4">
-                    <Plus className="w-4 h-4 mr-1" /> Add Team
-                  </Button>
-                </DialogTrigger>
-                <DialogContent className="max-w-md">
-                  <DialogHeader>
-                    <DialogTitle>{editingTeam ? "Edit Team Squad" : "Create New Team"}</DialogTitle>
-                  </DialogHeader>
-                  <TeamForm initialData={editingTeam} onClose={() => setTeamDialogOpen(false)} />
-                </DialogContent>
-              </Dialog>
-            </div>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <div className="space-y-2">
+                  <label className="text-xs font-bold text-slate-600">Filter by Sport</label>
+                  <Select 
+                    value={String(selectedSportForTeams || "all")} 
+                    onValueChange={(val) => setSelectedSportForTeams(val === "all" ? undefined : Number(val))}
+                  >
+                    <SelectTrigger className="w-40"><SelectValue placeholder="All Sports" /></SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Sports</SelectItem>
+                      {sports?.map(s => (
+                        <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Dialog open={teamDialogOpen} onOpenChange={setTeamDialogOpen}>
+                  <DialogTrigger asChild>
+                    <Button onClick={() => setEditingTeam(null)} size="sm" className="rounded-full px-4">
+                      <Plus className="w-4 h-4 mr-1" /> Add Team
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-md">
+                    <DialogHeader>
+                      <DialogTitle>{editingTeam ? "Edit Team Squad" : "Create New Team"}</DialogTitle>
+                    </DialogHeader>
+                    <TeamForm initialData={editingTeam} onClose={() => setTeamDialogOpen(false)} />
+                  </DialogContent>
+                </Dialog>
+              </div>
 
-            <div className="space-y-3">
-              {teamsLoading ? (
-                <div className="text-center py-10"><Loader2 className="animate-spin mx-auto text-primary" /></div>
-              ) : (
-                teams?.map((team) => (
-                  <Card key={team.id} className="overflow-hidden border-slate-100">
-                    <CardContent className="p-4 flex justify-between items-center">
-                      <div>
-                        <div className="text-[10px] font-black text-primary uppercase mb-1">
-                          {sports?.find(s => s.id === team.sportId)?.name || 'Sport'}
+              <div className="space-y-3">
+                {teamsLoading ? (
+                  <div className="text-center py-10"><Loader2 className="animate-spin mx-auto text-primary" /></div>
+                ) : (
+                  teams?.map((team: any) => (
+                    <Card key={team.id} className="overflow-hidden border-slate-100">
+                      <CardContent className="p-4 flex justify-between items-center">
+                        <div>
+                          <div className="text-[10px] font-black text-primary uppercase mb-1">
+                            {sports?.find(s => s.id === team.sportId)?.name || 'Sport'}
+                          </div>
+                          <div className="font-bold text-slate-800 text-lg uppercase tracking-tight">
+                            {team.name}
+                          </div>
+                          <div className="text-xs text-slate-500 mt-1">
+                            {team.players?.length || 0} Players registered
+                          </div>
                         </div>
-                        <div className="font-bold text-slate-800 text-lg uppercase tracking-tight">
-                          {team.name}
+                        <div className="flex gap-2">
+                          <Button 
+                            size="icon" 
+                            variant="ghost" 
+                            className="h-9 w-9 text-blue-500 hover:bg-blue-50 rounded-full"
+                            onClick={() => {
+                              setEditingTeam(team);
+                              setTeamDialogOpen(true);
+                            }}
+                          >
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button 
+                            size="icon" 
+                            variant="ghost" 
+                            className="h-9 w-9 text-red-500 hover:bg-red-50 rounded-full"
+                            onClick={() => {
+                              if (confirm("Delete this team?")) {
+                                deleteTeam.mutate(team.id);
+                              }
+                            }}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
                         </div>
-                        <div className="text-xs text-slate-500 mt-1">
-                          {team.players?.length || 0} Players registered
-                        </div>
-                      </div>
-                      <div className="flex gap-2">
-                        <Button 
-                          size="icon" 
-                          variant="ghost" 
-                          className="h-9 w-9 text-blue-500 hover:bg-blue-50 rounded-full"
-                          onClick={() => {
-                            setEditingTeam(team);
-                            setTeamDialogOpen(true);
-                          }}
-                        >
-                          <Edit className="w-4 h-4" />
-                        </Button>
-                        <Button 
-                          size="icon" 
-                          variant="ghost" 
-                          className="h-9 w-9 text-red-500 hover:bg-red-50 rounded-full"
-                          onClick={() => {
-                            if (confirm("Delete this team?")) {
-                              deleteTeam.mutate(team.id);
-                            }
-                          }}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))
-              )}
+                      </CardContent>
+                    </Card>
+                  ))
+                )}
+              </div>
             </div>
           </TabsContent>
           

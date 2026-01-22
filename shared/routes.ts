@@ -181,12 +181,28 @@ export const api = {
 
 export function buildUrl(path: string, params?: Record<string, string | number>): string {
   let url = path;
+  const queryParams: Record<string, string | number> = {};
+  
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
       if (url.includes(`:${key}`)) {
+        // Handle path parameters
         url = url.replace(`:${key}`, String(value));
+      } else {
+        // Collect non-path parameters as query parameters
+        queryParams[key] = value;
       }
     });
+    
+    // Add query parameters
+    const queryString = Object.entries(queryParams)
+      .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`)
+      .join('&');
+    
+    if (queryString) {
+      url += (url.includes('?') ? '&' : '?') + queryString;
+    }
   }
+  
   return url;
 }

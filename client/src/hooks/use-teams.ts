@@ -22,8 +22,15 @@ export function useCreateTeam() {
       const res = await apiRequest("POST", api.teams.create.path, team);
       return res.json();
     },
-    onSuccess: () => {
+    onSuccess: (newTeam) => {
+      // Invalidate all teams queries
       queryClient.invalidateQueries({ queryKey: ["/api/teams"] });
+      // Also invalidate sport-specific query if sportId exists
+      if (newTeam.sportId) {
+        queryClient.invalidateQueries({ 
+          queryKey: ["/api/teams", { sportId: newTeam.sportId }] 
+        });
+      }
     },
   });
 }
@@ -34,8 +41,15 @@ export function useUpdateTeam() {
       const res = await apiRequest("PUT", buildUrl(api.teams.update.path, { id }), team);
       return res.json();
     },
-    onSuccess: () => {
+    onSuccess: (updatedTeam) => {
+      // Invalidate all teams queries
       queryClient.invalidateQueries({ queryKey: ["/api/teams"] });
+      // Also invalidate sport-specific query if sportId exists
+      if (updatedTeam.sportId) {
+        queryClient.invalidateQueries({ 
+          queryKey: ["/api/teams", { sportId: updatedTeam.sportId }] 
+        });
+      }
     },
   });
 }
@@ -46,6 +60,7 @@ export function useDeleteTeam() {
       await apiRequest("DELETE", buildUrl(api.teams.delete.path, { id }));
     },
     onSuccess: () => {
+      // Invalidate all teams queries to refresh everything
       queryClient.invalidateQueries({ queryKey: ["/api/teams"] });
     },
   });
