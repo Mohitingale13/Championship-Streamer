@@ -46,10 +46,11 @@ export default function Loader() {
         muted
         loop
         playsInline
+        preload="metadata"
         id="bg-video"
       >
         <source
-          src="https://res.cloudinary.com/dp6kjwgui/video/upload/v1768979016/loadvideo_gsnnue.mp4"
+          src="https://res.cloudinary.com/dp6kjwgui/video/upload/q_auto,f_auto,vc_auto,w_1280/v1768979016/loadvideo_gsnnue.mp4"
           type="video/mp4"
         />
       </video>
@@ -59,7 +60,7 @@ export default function Loader() {
           
           {/* --- UPDATED TEXT STRUCTURE START --- */}
           {/* This matches the new CSS classes for the delay animation */}
-          <div className="loader-text-container">
+          <div className="flex lg:hidden loader-text-container">
             <div className="typewriter-line line-1">
               SEARCHING
             </div>

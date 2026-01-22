@@ -54,21 +54,21 @@ export default function Home() {
     {
       name: 'Mohit Ingale',
       role: 'Full Stack Developer',
-      image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979016/mohit_m0dzfb.jpg',
+      image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1768979016/mohit_m0dzfb.jpg',
       github: 'https://github.com/Mohitingale13',
       linkedin: 'https://www.linkedin.com/in/mohitpingale',
     },
     {
       name: 'Purva Pawar',
       role: 'UI/UX Designer',
-      image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065345/purva_utycke.jpg',
+      image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769065345/purva_utycke.jpg',
       github: 'https://github.com/purva43',
       linkedin: 'https://www.linkedin.com/in/purva-pawar-b30010258',
     },
     {
       name: 'Kartik Lomte',
       role: 'Backend Developer',
-      image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979011/kartik_tfv6yw.jpg',
+      image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1768979011/kartik_tfv6yw.jpg',
       github: 'https://github.com/kartiklomte',
       linkedin: 'https://www.linkedin.com/in/kartik-lomte-95a06a291',
     },
@@ -93,18 +93,19 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-20 overflow-x-hidden">
-      <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979012/bannerlogo_lekfab.png" alt="logo" className="fixed top-0 right-0 z-50 w-[20%] sm:w-[20%] lg:w-[10%] h-auto" />
+      <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1768979012/bannerlogo_lekfab.png" alt="logo" className="fixed top-0 right-0 z-50 w-[20%] sm:w-[20%] lg:w-[10%] h-auto" loading="lazy" />
       {/* Hero Section */}
-      <section className="relative h-[89vh] lg:h-screen flex flex-col items-center pt-[30%] p-6 text-center ">
-        <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979017/logof_uxua99.png" alt="logo" className="absolute top-0 left-1 z-50 w-[50%] sm:w-[18%] h-auto" />
+      <section className="relative h-[89vh] lg:h-screen flex flex-col items-center pt-[30%] lg:pt-[10%] p-6 text-center ">
+        <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1768979017/logof_uxua99.png" alt="logo" className="absolute top-0 left-1 z-50 w-[50%] sm:w-[18%] h-auto" loading="lazy"/>
         <video
           autoPlay
           muted
           loop
           playsInline
+          preload="metadata"
           className="absolute top-0 left-0 w-full h-full object-cover -z-20 opacity-95"
         >
-          <source src="https://res.cloudinary.com/dp6kjwgui/video/upload/v1768979043/bgvideov1_xyoukj.mp4" type="video/mp4" />
+          <source src="https://res.cloudinary.com/dp6kjwgui/video/upload/f_auto,q_auto,vc_auto/v1768979043/bgvideov1_xyoukj.mp4" type="video/mp4" />
         </video>
 
         {/* Animated Background Blobs */}
@@ -151,21 +152,23 @@ export default function Home() {
   className="relative -mb-6 z-0 origin-bottom" 
 >
   <img 
-    src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979018/trophy_mmsyej.png" 
+    src="https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1768979018/trophy_mmsyej.png" 
     alt="Trophy" 
     className="w-32 h-auto mx-auto filter drop-shadow-2xl" 
+    loading="lazy"
   />
 </motion.div>
 
         {/* ... */}
       {/* Replace the text with the sports logo image */}
       <motion.img
-        src={"https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979019/logof1_tzbyra.png"} 
+        src={"https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1768979019/logof1_tzbyra.png"} 
         alt="General Championship Sports Logo" 
         initial={{ y: 30, opacity: 0 }} 
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.3 }}
         className="w-full max-w-md mx-auto mb-8" 
+        loading="lazy"
       />
       {/* ... */}
 
@@ -259,9 +262,10 @@ export default function Home() {
         >
           {/* IMAGE */}
           <img
-            src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979012/gc_p3m69z.jpg"
+            src="https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1768979012/gc_p3m69z.jpg"
             alt="2025 Winners"
             className="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
           />
 
           {/* TEXT OVERLAY */}
@@ -432,9 +436,10 @@ export default function Home() {
         {/* The Image Banner */}
         <div className="w-full max-w-2xl px-4">
           <img 
-            src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065325/developer_n1m6eh.png" 
+            src="https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769065325/developer_n1m6eh.png" 
             alt="Meet Our Developers" 
             className="w-full h-auto object-contain drop-shadow-xl"
+            loading="lazy"
           />
         </div>
 
@@ -468,6 +473,7 @@ export default function Home() {
                 src={dev.image}
                 alt={dev.name}
                 className="w-full h-full object-cover"
+                loading="lazy"
                 onError={(e: React.SyntheticEvent<HTMLImageElement>) => {
                   e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
                     dev.name

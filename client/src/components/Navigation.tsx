@@ -200,6 +200,7 @@ function ImageRibbon({ imgSrc, altText }: { imgSrc: string; altText: string }) {
           src={imgSrc} 
           alt={altText} 
           className="w-full h-auto object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]"
+          loading="lazy"
         />
       </div>
     </motion.div>
@@ -261,7 +262,7 @@ export function TopBar({ title, backTo }: { title?: string; backTo?: string }) {
     <div className="sticky top-0 z-40 w-full p-4 h-24 overflow-visible pointer-events-none">
       <div className="flex items-center justify-between max-w-md mx-auto relative h-full">
         {backTo ? (
-          <Link href={backTo} className="pointer-events-auto p-2 -ml-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm transition-colors z-50">
+          <Link href={backTo} className="flex lg:hidden pointer-events-auto p-2 -ml-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm transition-colors z-50">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
           </Link>
         ) : (

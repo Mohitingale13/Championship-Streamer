@@ -1,5 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Bangers&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap");
 
 * {
   margin: 0;
@@ -9,7 +9,7 @@
 
 /* IMPORTANT: Scope everything to .loader-wrapper */
 .loader-wrapper {
-  height: 100vh;
+  min-height: 100svh; /* Better than 100vh on modern devices */
   font-family: Arial, sans-serif;
   overflow: hidden;
   position: relative;
@@ -18,36 +18,38 @@
 /* BACKGROUND VIDEO */
 #bg-video {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  min-width: 100%;
-  min-height: 100%;
+  top: 50%;
+  left: 50%;
+
+  /* Mobile default */
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+
+  transform: translate(-50%, -50%);
   z-index: -1;
 }
 
 /* MAIN CONTAINER */
 .loader {
-  height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   position: relative;
   z-index: 1;
 }
 
-/* TOP 2/3 */
+/* TOP SECTION */
 .logo-section {
-  height: 66.67vh;
+  min-height: 66vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 0 20px;
-  padding-bottom: 30vh;
+  padding: clamp(16px, 4vw, 40px);
 }
 
-/* --- NEW MULTI-LINE ANIMATION STYLES --- */
+/* --- MULTI-LINE ANIMATION STYLES --- */
 
-/* Container to stack the lines vertically */
 .loader-text-container {
   display: flex;
   flex-direction: column;
@@ -58,64 +60,106 @@
 /* Base style for BOTH lines */
 .typewriter-line {
   font-family: 'Share Tech Mono', monospace;
-  font-size: 2.5rem; /* Desktop Size */
+
+  /* Fluid responsive font size */
+  font-size: clamp(1.4rem, 4vw, 3rem);
+
   color: #ffffff;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  
+
+  /* Fluid spacing */
+  letter-spacing: clamp(0.08em, 0.15vw, 0.18em);
+
   /* Sci-Fi Glow */
-  text-shadow: 
+  text-shadow:
     0 0 5px rgba(255, 255, 255, 0.8),
     0 0 10px rgba(0, 255, 255, 0.5);
 
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
-  border-right: 3px solid transparent; /* Hidden by default */
-  width: 0; /* Start invisible */
+
+  /* Scaled caret */
+  border-right: clamp(2px, 0.25vw, 4px) solid transparent;
+
+  width: 0;
+  max-width: 90vw; /* Prevents over-stretch on large screens */
 }
 
-/* LINE 1: "SEARCHING" */
+/* LINE 1 */
 .line-1 {
-  /* Type out in 1.5s, 10 steps roughly matches character count */
-  animation: 
+  animation:
     typing-line1 1.5s steps(10, end) forwards,
     blink-caret 0.75s step-end infinite;
 }
 
-/* LINE 2: "FOR PLAYERS..." */
+/* LINE 2 */
 .line-2 {
-  /* Delay 1.5s (wait for line 1), then type in 2s */
-  animation: 
+  animation:
     typing-line2 2s steps(15, end) forwards,
     blink-caret 0.75s step-end infinite;
-  animation-delay: 1.5s; /* Wait for line 1 to finish */
+  animation-delay: 1.5s;
 }
 
-/* --- KEYFRAME ANIMATIONS --- */
+/* --- KEYFRAMES --- */
 
-/* Line 1: Types out, then HIDES the cursor at the end so it moves to line 2 */
 @keyframes typing-line1 {
-  from { width: 0; border-right-color: rgba(0, 255, 255, 0.8); }
-  99% { border-right-color: rgba(0, 255, 255, 0.8); }
-  to { width: 100%; border-right-color: transparent; } 
-}
-
-/* Line 2: Types out and KEEPS the cursor blinking */
-@keyframes typing-line2 {
-  from { width: 0; border-right-color: rgba(0, 255, 255, 0.8); }
-  to { width: 100%; border-right-color: rgba(0, 255, 255, 0.8); }
-}
-
-/* Standard Blink Effect */
-@keyframes blink-caret {
-  from, to { border-color: transparent; }
-  50% { border-color: rgba(0, 255, 255, 0.8); }
-}
-
-/* Mobile Adjustments */
-@media (max-width: 600px) {
-  .typewriter-line {
-    font-size: 1.5rem; /* ~24px, fits better on mobile screens than 48px */
+  from {
+    width: 0;
+    border-right-color: rgba(0, 255, 255, 0.8);
+  }
+  99% {
+    border-right-color: rgba(0, 255, 255, 0.8);
+  }
+  to {
+    width: 100%;
+    border-right-color: transparent;
   }
 }
+
+@keyframes typing-line2 {
+  from {
+    width: 0;
+    border-right-color: rgba(0, 255, 255, 0.8);
+  }
+  to {
+    width: 100%;
+    border-right-color: rgba(0, 255, 255, 0.8);
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: rgba(0, 255, 255, 0.8);
+  }
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .logo-section {
+    padding-bottom: 10vh;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .typewriter-line {
+    font-size: clamp(1.2rem, 6vw, 1.6rem);
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (min-width: 768px) {
+  #bg-video {
+    /* Swap axes by rotating */
+    width: 100vh;
+    height: 100vw;
+
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+

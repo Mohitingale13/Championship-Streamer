@@ -8,16 +8,16 @@ export default function SportsList() {
 
   // 🔹 Local source of truth for icons (UI concern)
   const defaultSports = [
-    { name: "Cricket", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001951/cricket_whuyge.png" },
-    { name: "Football", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001936/football_ecfncy.png" },
-    { name: "Volleyball", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001934/volleyball_x28hxx.png" },
-    { name: "Basketball", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001935/basketball_h9qpsu.png" },
-    { name: "Kabaddi", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001932/kabaddi_gtmrb0.png" },
-    { name: "Kho-Kho", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001947/khokho_uaq4mi.png" },
-    { name: "Badminton", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001938/badminton_bmpfwf.png" },
-    { name: "Chess", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001950/chess_in2fij.png" },
-    { name: "Carrom", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001948/carrom_nfsvav.png" },
-    { name: "Table Tennis", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769001939/tabletennis_yel7ce.png" },
+    { name: "Cricket", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001951/cricket_whuyge.png" },
+    { name: "Football", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001936/football_ecfncy.png" },
+    { name: "Volleyball", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001934/volleyball_x28hxx.png" },
+    { name: "Basketball", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001935/basketball_h9qpsu.png" },
+    { name: "Kabaddi", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001932/kabaddi_gtmrb0.png" },
+    { name: "Kho-Kho", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001947/khokho_uaq4mi.png" },
+    { name: "Badminton", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001938/badminton_bmpfwf.png" },
+    { name: "Chess", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001950/chess_in2fij.png" },
+    { name: "Carrom", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001948/carrom_nfsvav.png" },
+    { name: "Table Tennis", icon: "https://res.cloudinary.com/dp6kjwgui/image/upload/q_auto,f_auto,w_800/v1769001939/tabletennis_yel7ce.png" },
   ];
 
   // 🔹 Build fast lookup: sport name -> icon

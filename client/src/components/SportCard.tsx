@@ -45,6 +45,7 @@ export function SportCard({ id, name, iconName, delay }: SportCardProps) {
             duration-500
             group-hover:scale-110
           "
+          loading="lazy"
         />
 
         {/* DARK OVERLAY */}
