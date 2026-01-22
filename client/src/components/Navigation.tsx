@@ -3,14 +3,28 @@ import { Home, Trophy, UserCog, ScrollText, Users } from "lucide-react";
 import { clsx } from "clsx";
 import { motion, AnimatePresence } from "framer-motion";
 
-// 1. THEME CONFIGURATION (Intense Neon Colors)
+// ==============================================================================
+// 1. CDN LINKS CONFIGURATION
+// ==============================================================================
+
+const SPORTS_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071157/staff_cooridinator_k8u1ao.png";
+
+const RULES_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071157/sports_ci2zn8.png"; 
+
+const STAFF_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071156/rules_and_reg_mv5axd.png";
+
+// Added this back in so your Developer page works too
+const DEVELOPER_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065325/developer_n1m6eh.png";
+
+// ==============================================================================
+
+// 2. THEME CONFIGURATION (Intense Neon Colors)
 const getItemTheme = (label: string) => {
   switch (label) {
     case "Home":
       return {
         color: "text-white",
         shadow: "shadow-red-600",
-        // The "Fire" Gradient: Dark Red -> Bright Orange -> Yellow tip
         gradient: "from-red-900 via-red-600 to-yellow-500",
         border: "border-red-500",
         glow: "drop-shadow-[0_0_15px_rgba(220,38,38,0.9)]"
@@ -19,7 +33,6 @@ const getItemTheme = (label: string) => {
       return {
         color: "text-white",
         shadow: "shadow-cyan-500",
-        // The "Electric" Gradient
         gradient: "from-blue-900 via-cyan-600 to-white",
         border: "border-cyan-400",
         glow: "drop-shadow-[0_0_15px_rgba(34,211,238,0.9)]"
@@ -28,7 +41,6 @@ const getItemTheme = (label: string) => {
       return {
         color: "text-white",
         shadow: "shadow-amber-500",
-        // The "Gold" Gradient
         gradient: "from-yellow-900 via-amber-500 to-yellow-200",
         border: "border-amber-400",
         glow: "drop-shadow-[0_0_15px_rgba(251,191,36,0.9)]"
@@ -37,7 +49,6 @@ const getItemTheme = (label: string) => {
       return {
         color: "text-white",
         shadow: "shadow-green-500",
-        // The "Toxic" Gradient
         gradient: "from-green-900 via-emerald-500 to-lime-300",
         border: "border-green-400",
         glow: "drop-shadow-[0_0_15px_rgba(74,222,128,0.9)]"
@@ -46,7 +57,6 @@ const getItemTheme = (label: string) => {
       return {
         color: "text-white",
         shadow: "shadow-purple-500",
-        // The "Magic" Gradient
         gradient: "from-purple-900 via-violet-500 to-fuchsia-300",
         border: "border-purple-400",
         glow: "drop-shadow-[0_0_15px_rgba(192,132,252,0.9)]"
@@ -108,20 +118,16 @@ export function BottomNav() {
                       className="absolute -top-12 w-20 h-28 flex flex-col items-center justify-start z-20"
                     >
                       {/* --- THE SHIELD (Physical Shape) --- */}
-                      <div
-                        className={clsx(
-                          "relative w-full h-[85px] rounded-t-lg rounded-b-[3rem] border-[3px] bg-slate-900 overflow-hidden",
-                          theme.border
-                        )}
-                        style={{
-                          boxShadow: `0 0 20px rgba(0,0,0,1), 0 0 10px ${theme.shadow}`
-                        }}
-                      >
+                      <div className={clsx(
+                        "relative w-full h-[85px] rounded-t-lg rounded-b-[3rem] border-[3px] bg-slate-900 overflow-hidden",
+                        theme.border,
+                        `shadow-[0_0_20px_rgba(0,0,0,1),0_0_10px_${theme.shadow}]`
+                      )}>
                         
-                        {/* 1. FLAME CORE (Pulsing Background) */}
+                        {/* 1. FLAME CORE */}
                         <div className={clsx("absolute inset-0 opacity-80 bg-gradient-to-t", theme.gradient)} />
                         
-                        {/* 2. FLAME ANIMATION (Flickering Light) */}
+                        {/* 2. FLAME ANIMATION */}
                         <motion.div 
                           animate={{ opacity: [0.6, 1, 0.6], scale: [1, 1.1, 1] }}
                           transition={{ duration: 1.5, repeat: Infinity }}
@@ -132,7 +138,7 @@ export function BottomNav() {
                         <div className="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent opacity-50" />
                       </div>
 
-                      {/* --- THE ICON (Floating on top) --- */}
+                      {/* --- THE ICON --- */}
                       <div className="absolute top-4 flex flex-col items-center">
                         <item.icon 
                           className={clsx("w-10 h-10 text-white drop-shadow-md", theme.glow)} 
@@ -143,32 +149,25 @@ export function BottomNav() {
                         </span>
                       </div>
 
-                      {/* --- BOTTOM REFLECTION (Under the shield) --- */}
-                      <div
-                        className="w-12 h-1 mt-2 rounded-full blur-sm"
-                        style={{ backgroundColor: theme.colorHex }}
-                      />
-                                          </motion.div>
+                      {/* --- BOTTOM REFLECTION --- */}
+                      <div className={clsx("w-12 h-1 mt-2 rounded-full blur-sm", `bg-${theme.color.split('-')[1]}-500`)} />
+                    </motion.div>
                   )}
                 </AnimatePresence>
 
-                {/* INACTIVE STATE: NEON GHOST */}
+                {/* INACTIVE STATE */}
                 {!isActive && (
                   <motion.div 
                     whileHover={{ scale: 1.1 }}
                     className="flex flex-col items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
                   >
-                    {/* The Inactive Icon (Outlined with color) */}
                     <item.icon 
                       className={clsx(
                         "w-6 h-6 mb-1 transition-all duration-300",
-                        // Default is grey, Hover turns into the theme color (e.g. Red for home)
                         `text-slate-400 group-hover:${theme.shadow.replace('shadow-', 'text-')}`
                       )} 
                       strokeWidth={2} 
                     />
-                    
-                    {/* Small Label */}
                     <span className={clsx(
                       "text-[9px] uppercase font-bold tracking-widest text-slate-500",
                       `group-hover:${theme.shadow.replace('shadow-', 'text-')}`
@@ -177,7 +176,6 @@ export function BottomNav() {
                     </span>
                   </motion.div>
                 )}
-
               </div>
             </Link>
           );
@@ -187,7 +185,28 @@ export function BottomNav() {
   );
 }
 
-// --- NEW COMPONENT: THE SPECIAL BANNER ---
+// --- NEW: IMAGE RIBBON COMPONENT (This was missing) ---
+function ImageRibbon({ imgSrc, altText }: { imgSrc: string; altText: string }) {
+  return (
+    <motion.div
+      initial={{ y: -50, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: "spring", bounce: 0.5 }}
+      className="relative z-50 flex justify-center items-center mt-2 pointer-events-auto"
+    >
+      {/* The Image Banner Container */}
+      <div className="w-[300px] md:w-[450px] flex justify-center">
+        <img 
+          src={imgSrc} 
+          alt={altText} 
+          className="w-full h-auto object-contain drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)]"
+        />
+      </div>
+    </motion.div>
+  );
+}
+
+// --- STANDARD SCI-FI BANNER (Fallback for Admin/Other) ---
 function BannerTitle({ title }: { title: string }) {
   return (
     <motion.div
@@ -195,89 +214,76 @@ function BannerTitle({ title }: { title: string }) {
       whileInView={{ scale: 1, opacity: 1 }}
       viewport={{ once: true }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      className="relative group cursor-default"
+      className="relative group cursor-default pointer-events-auto"
     >
-      {/* Background Glow */}
       <div className="absolute inset-0 bg-blue-500 blur-xl opacity-40 group-hover:opacity-60 transition-opacity" />
-
-      {/* The Banner Shape */}
-      <div 
-        className="relative bg-blue-950 w-[300px] md:w-[450px] h-14 md:h-20 flex items-center justify-center shadow-2xl"
-        style={{
-          clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)",
-        }}
+      <div className="relative bg-blue-950 w-[300px] md:w-[450px] h-14 md:h-20 flex items-center justify-center shadow-2xl"
+        style={{ clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)" }}
       >
-        {/* Inner Gradient */}
-        <div 
-          className="absolute inset-[3px] bg-gradient-to-b from-blue-600 to-blue-800 flex items-center justify-center"
-          style={{
-            clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)",
-          }}
+        <div className="absolute inset-[3px] bg-gradient-to-b from-blue-600 to-blue-800 flex items-center justify-center"
+          style={{ clipPath: "polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0% 50%)" }}
         >
-          {/* Shine Effect */}
           <div className="absolute top-0 w-full h-1/2 bg-white/10 pointer-events-none" />
-          
-          {/* The Text */}
-          <div className="flex flex-col items-center justify-center leading-none mt-1">
-            <span 
-              className="text-xs md:text-sm text-blue-200 font-bold tracking-widest mb-1"
-              style={{ 
-                fontFamily: '"Russo One", sans-serif',
-                textShadow: "1px 1px 0 #000" 
-              }}
-            >
-        
-            </span>
-
-            <span 
-              className="text-2zl md:text-3xl font-black text-white uppercase tracking-wider text-center px-2"
-              style={{ 
-                fontFamily: '"Russo One", sans-serif',
-                textShadow: "2px 2px 0px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000",
-                filter: "drop-shadow(0px 4px 2px rgba(0,0,0,0.5))"
-              }}
-            >
-              {title}
-            </span>
-          </div>
+          <span className="text-2xl md:text-3xl font-black text-white uppercase tracking-wider text-center px-2"
+            style={{ 
+              fontFamily: '"Russo One", sans-serif',
+              textShadow: "2px 2px 0px #000",
+              filter: "drop-shadow(0px 4px 2px rgba(0,0,0,0.5))"
+            }}
+          >
+            {title}
+          </span>
         </div>
       </div>
-
-      {/* Decorative Particles */}
-      <div className="absolute -left-4 top-1/2 w-2 h-2 bg-white rounded-full animate-ping" />
-      <div className="absolute -right-4 top-1/2 w-2 h-2 bg-white rounded-full animate-ping delay-150" />
     </motion.div>
   );
 }
 
-// --- UPDATED TOP BAR ---
+// --- UPDATED TOP BAR (Logic fixed to use Images) ---
 export function TopBar({ title, backTo }: { title?: string; backTo?: string }) {
-  // Check if current page needs the special effect
-  const specialTitles = ["Sports", "Staff & Coordinators", "Staff", "Rules", "Rules & Regs"];
-  const showBanner = title && specialTitles.some(t => t.toLowerCase() === title.toLowerCase());
+  
+  // Logic to determine which CDN IMAGE to show based on the page title
+  const getBannerImage = (title?: string) => {
+    const t = title?.toLowerCase() || "";
+    
+    // Checks for specific keywords and returns the corresponding CDN URL variable
+    if (t === "sports") return SPORTS_BANNER_URL;
+    if (t.includes("rules")) return RULES_BANNER_URL;
+    if (t.includes("staff")) return STAFF_BANNER_URL;
+    if (t.includes("developer") || t.includes("developers")) return DEVELOPER_BANNER_URL;
+    
+    return null; // Return null if no image matches
+  };
+
+  const bannerImg = getBannerImage(title);
 
   return (
-    <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border p-4">
-      <div className="flex items-center justify-between max-w-md mx-auto">
+    <div className="sticky top-0 z-40 w-full p-4 h-24 overflow-visible pointer-events-none">
+      <div className="flex items-center justify-between max-w-md mx-auto relative h-full">
         {backTo ? (
-          <Link href={backTo} className="p-2 -ml-2 rounded-full hover:bg-slate-100 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left text-primary"><path d="m15 18-6-6 6-6"/></svg>
+          <Link href={backTo} className="pointer-events-auto p-2 -ml-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm transition-colors z-50">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
           </Link>
         ) : (
           <div className="w-10" />
         )}
         
-        {/* Conditional Rendering: Banner vs Standard Title */}
         {title && (
-          showBanner ? (
-            <div className="absolute left-1/2 -translate-x-1/2">
-              <BannerTitle title={title} />
-            </div>
-          ) : (
-            <h1 className="text-2xl font-display text-primary uppercase tracking-wider text-stroke text-white">
-              {title}
-            </h1>
-          )
+          <div className="absolute left-1/2 -translate-x-1/2 top-1 w-full flex justify-center">
+            {bannerImg ? (
+              // OPTION A: RENDER THE IMAGE BANNER FROM CDN
+              <ImageRibbon imgSrc={bannerImg} altText={title} />
+            ) : (
+              // OPTION B: FALLBACK TO CSS BANNER OR TEXT
+               title.toLowerCase().includes("admin") ? (
+                 <BannerTitle title={title} />
+               ) : (
+                <h1 className="text-2xl font-display text-primary uppercase tracking-wider text-stroke text-white mt-2 drop-shadow-lg">
+                  {title}
+                </h1>
+               )
+            )}
+          </div>
         )}
         
         <div className="w-10" />
