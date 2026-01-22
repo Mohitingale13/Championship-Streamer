@@ -61,7 +61,7 @@ export default function Home() {
     {
       name: 'Purva Pawar',
       role: 'UI/UX Designer',
-      image: '/images/developers/purva.jpg',
+      image: '/src/assets/purva.png',
       github: 'https://github.com/purva43',
       linkedin: '#',
     },
