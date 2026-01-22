@@ -108,11 +108,15 @@ export function BottomNav() {
                       className="absolute -top-12 w-20 h-28 flex flex-col items-center justify-start z-20"
                     >
                       {/* --- THE SHIELD (Physical Shape) --- */}
-                      <div className={clsx(
-                        "relative w-full h-[85px] rounded-t-lg rounded-b-[3rem] border-[3px] bg-slate-900 overflow-hidden",
-                        theme.border,
-                        `shadow-[0_0_20px_rgba(0,0,0,1),0_0_10px_${theme.shadow}]` // Heavy outer shadow
-                      )}>
+                      <div
+                        className={clsx(
+                          "relative w-full h-[85px] rounded-t-lg rounded-b-[3rem] border-[3px] bg-slate-900 overflow-hidden",
+                          theme.border
+                        )}
+                        style={{
+                          boxShadow: `0 0 20px rgba(0,0,0,1), 0 0 10px ${theme.shadow}`
+                        }}
+                      >
                         
                         {/* 1. FLAME CORE (Pulsing Background) */}
                         <div className={clsx("absolute inset-0 opacity-80 bg-gradient-to-t", theme.gradient)} />
@@ -140,8 +144,11 @@ export function BottomNav() {
                       </div>
 
                       {/* --- BOTTOM REFLECTION (Under the shield) --- */}
-                      <div className={clsx("w-12 h-1 mt-2 rounded-full blur-sm", `bg-${theme.color.split('-')[1]}-500`)} />
-                    </motion.div>
+                      <div
+                        className="w-12 h-1 mt-2 rounded-full blur-sm"
+                        style={{ backgroundColor: theme.colorHex }}
+                      />
+                                          </motion.div>
                   )}
                 </AnimatePresence>
 
