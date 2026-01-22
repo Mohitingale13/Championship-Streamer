@@ -56,21 +56,21 @@ export default function Home() {
       role: 'Full Stack Developer',
       image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979016/mohit_m0dzfb.jpg',
       github: 'https://github.com/Mohitingale13',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/mohitpingale',
     },
     {
       name: 'Purva Pawar',
       role: 'UI/UX Designer',
-      image: '/src/assets/purva.png',
+      image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065345/purva_utycke.jpg',
       github: 'https://github.com/purva43',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/purva-pawar-b30010258',
     },
     {
       name: 'Kartik Lomte',
       role: 'Backend Developer',
       image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979011/kartik_tfv6yw.jpg',
       github: 'https://github.com/kartiklomte',
-      linkedin: '#',
+      linkedin: 'https://www.linkedin.com/in/kartik-lomte-95a06a291',
     },
   ];
 
@@ -432,7 +432,7 @@ export default function Home() {
         {/* The Image Banner */}
         <div className="w-full max-w-2xl px-4">
           <img 
-            src={developerBanner} 
+            src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065325/developer_n1m6eh.png" 
             alt="Meet Our Developers" 
             className="w-full h-auto object-contain drop-shadow-xl"
           />
