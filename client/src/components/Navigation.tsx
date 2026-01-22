@@ -7,15 +7,14 @@ import { motion, AnimatePresence } from "framer-motion";
 // 1. CDN LINKS CONFIGURATION
 // ==============================================================================
 
-const SPORTS_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071157/staff_cooridinator_k8u1ao.png";
+const SPORTS_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071157/sports_ci2zn8.png";
 
-const RULES_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071157/sports_ci2zn8.png"; 
+const RULES_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071156/rules_and_reg_mv5axd.png"; 
 
-const STAFF_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071156/rules_and_reg_mv5axd.png";
+const STAFF_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071157/staff_cooridinator_k8u1ao.png";
 
 // Added this back in so your Developer page works too
 const DEVELOPER_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065325/developer_n1m6eh.png";
-
 // ==============================================================================
 
 // 2. THEME CONFIGURATION (Intense Neon Colors)
@@ -262,7 +261,7 @@ export function TopBar({ title, backTo }: { title?: string; backTo?: string }) {
     <div className="sticky top-0 z-40 w-full p-4 h-24 overflow-visible pointer-events-none">
       <div className="flex items-center justify-between max-w-md mx-auto relative h-full">
         {backTo ? (
-          <Link href={backTo} className="flex lg:hidden pointer-events-auto p-2 -ml-2 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm transition-colors z-50">
+          <Link href={backTo} className="flex lg:hidden pointer-events-auto p-2 -ml-2 rounded-full bg-black hover:bg-white/20 text-white backdrop-blur-sm transition-colors z-50">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"/></svg>
           </Link>
         ) : (
