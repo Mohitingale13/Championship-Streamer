@@ -76,98 +76,117 @@ export function MatchCard({ match, sportName }: MatchCardProps) {
           <div className="mt-4 pt-4 border-t border-slate-100">
             {/* Live Batting Stats */}
             {(match.details?.striker || match.details?.nonStriker) && (
-              <div className="grid grid-cols-2 gap-2 mb-3">
+              <div className="flex flex-col mb-3">
                 {/* Striker */}
                 {match.details.striker && (
-                  <div className="bg-yellow-100 border border-yellow-300 p-2 rounded-lg">
-                    <div className="text-[10px] font-bold text-yellow-700 uppercase mb-1">On Strike</div>
-                    <div className="font-bold text-slate-800 text-sm mb-2">{match.details.striker.playerName}</div>
-                    <div className="grid grid-cols-2 gap-1 text-[10px]">
-                      <div className="bg-white p-1 rounded text-center">
-                        <p className="font-bold text-yellow-600">{match.details.striker.runs}</p>
-                        <p className="text-slate-500 text-[8px]">Runs</p>
-                      </div>
-                      <div className="bg-white p-1 rounded text-center">
-                        <p className="font-bold text-yellow-600">{match.details.striker.balls}</p>
-                        <p className="text-slate-500 text-[8px]">Balls</p>
-                      </div>
-                      <div className="bg-white p-1 rounded text-center">
-                        <p className="font-bold text-slate-700">{match.details.striker.fours || 0}</p>
-                        <p className="text-slate-500 text-[8px]">4s</p>
-                      </div>
-                      <div className="bg-white p-1 rounded text-center">
-                        <p className="font-bold text-slate-700">{match.details.striker.sixes || 0}</p>
-                        <p className="text-slate-500 text-[8px]">6s</p>
-                      </div>
-                    </div>
-                  </div>
+                  <div className="overflow-x-auto mb-3">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="text-slate-400 border-b border-slate-100">
+                          <th className="pb-2 font-medium">Batter</th>
+                          <th className="pb-2 font-medium text-right">R</th>
+                          <th className="pb-2 font-medium text-right">B</th>
+                          <th className="pb-2 font-medium text-right">4s</th>
+                          <th className="pb-2 font-medium text-right">6s</th>
+                          <th className="pb-2 font-medium text-right">SR</th>
+                        </tr>
+                      </thead>
+
+                      <tbody className="divide-y divide-slate-100">
+                        {[match.details.striker, match.details.nonStriker]
+                          .filter(Boolean)
+                          .map((batter, index) => (
+                            <tr key={index} className="text-slate-700">
+                              <td className="py-2 pr-2 font-bold">
+                                {batter.playerName}
+                                {batter === match.details.striker && (
+                                  <span className="ml-1 text-yellow-600">*</span>
+                                )}
+                              </td>
+
+                              <td className="py-2 text-right font-black">
+                                {batter.runs}
+                              </td>
+
+                              <td className="py-2 text-right text-slate-400">
+                                {batter.balls}
+                              </td>
+
+                              <td className="py-2 text-right text-slate-400">
+                                {batter.fours || 0}
+                              </td>
+
+                              <td className="py-2 text-right text-slate-400">
+                                {batter.sixes || 0}
+                              </td>
+
+                              <td className="py-2 text-right text-slate-400 font-mono">
+                                {batter.balls > 0
+                                  ? ((batter.runs / batter.balls) * 100).toFixed(1)
+                                  : "0.0"}
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>  
                 )}
 
-                {/* Non-Striker */}
-                {match.details.nonStriker && (
-                  <div className="bg-slate-100 border border-slate-300 p-2 rounded-lg text-right">
-                    <div className="text-[10px] font-bold text-slate-600 uppercase mb-1">Non-Striker</div>
-                    <div className="font-bold text-slate-800 text-sm mb-2">{match.details.nonStriker.playerName}</div>
-                    <div className="grid grid-cols-2 gap-1 text-[10px]">
-                      <div className="bg-white p-1 rounded text-center">
-                        <p className="font-bold text-primary">{match.details.nonStriker.runs}</p>
-                        <p className="text-slate-500 text-[8px]">Runs</p>
-                      </div>
-                      <div className="bg-white p-1 rounded text-center">
-                        <p className="font-bold text-primary">{match.details.nonStriker.balls}</p>
-                        <p className="text-slate-500 text-[8px]">Balls</p>
-                      </div>
-                      <div className="bg-white p-1 rounded text-center">
-                        <p className="font-bold text-slate-700">{match.details.nonStriker.fours || 0}</p>
-                        <p className="text-slate-500 text-[8px]">4s</p>
-                      </div>
-                      <div className="bg-white p-1 rounded text-center">
-                        <p className="font-bold text-slate-700">{match.details.nonStriker.sixes || 0}</p>
-                        <p className="text-slate-500 text-[8px]">6s</p>
-                      </div>
-                    </div>
-                  </div>
-                )}
+                
               </div>
             )}
 
             {/* Live Bowling Stats */}
-            {match.details.currentBowlerStats && (
-              <div className="bg-blue-100 border border-blue-300 p-2 rounded-lg mb-3">
-                <div className="text-[10px] font-bold text-blue-700 uppercase mb-1">Bowling</div>
-                <div className="font-bold text-slate-800 text-sm mb-2">{match.details.currentBowlerStats.playerName}</div>
-                <div className="grid grid-cols-3 gap-1 text-[10px]">
-                  <div className="bg-white p-1 rounded text-center">
-                    <p className="font-bold text-primary">{match.details.currentBowlerStats.overs}</p>
-                    <p className="text-slate-500 text-[8px]">Overs</p>
-                  </div>
-                  <div className="bg-white p-1 rounded text-center">
-                    <p className="font-bold text-primary">{match.details.currentBowlerStats.runs}</p>
-                    <p className="text-slate-500 text-[8px]">Runs</p>
-                  </div>
-                  <div className="bg-white p-1 rounded text-center">
-                    <p className="font-bold text-red-600">{match.details.currentBowlerStats.wickets}</p>
-                    <p className="text-slate-500 text-[8px]">Wkts</p>
-                  </div>
-                  <div className="bg-white p-1 rounded text-center">
-                    <p className="font-bold text-slate-700">{match.details.currentBowlerStats.wides || 0}</p>
-                    <p className="text-slate-500 text-[8px]">Wides</p>
-                  </div>
-                  <div className="bg-white p-1 rounded text-center">
-                    <p className="font-bold text-slate-700">{match.details.currentBowlerStats.noBalls || 0}</p>
-                    <p className="text-slate-500 text-[8px]">NB</p>
-                  </div>
-                  <div className="bg-white p-1 rounded text-center">
-                    <p className="font-bold text-slate-700">
-                      {parseFloat(match.details.currentBowlerStats.overs) > 0 
-                        ? (match.details.currentBowlerStats.runs / parseFloat(match.details.currentBowlerStats.overs)).toFixed(2)
+            {match.details?.currentBowlerStats && (
+            <div className="overflow-x-auto mb-3">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="text-slate-400 border-b border-slate-100">
+                    <th className="pb-2 font-medium">Bowler</th>
+                    <th className="pb-2 font-medium text-right">O</th>
+                    <th className="pb-2 font-medium text-right">R</th>
+                    <th className="pb-2 font-medium text-right">W</th>
+                    <th className="pb-2 font-medium text-right">WD</th>
+                    <th className="pb-2 font-medium text-right">Eco</th>
+                  </tr>
+                </thead>
+
+                <tbody className="divide-y divide-slate-100">
+                  <tr className="text-slate-700">
+                    <td className="py-2 pr-2 font-bold">
+                      {match.details.currentBowlerStats.playerName}
+                    </td>
+
+                    <td className="py-2 text-right text-slate-400">
+                      {match.details.currentBowlerStats.overs}
+                    </td>
+
+                    <td className="py-2 text-right font-black">
+                      {match.details.currentBowlerStats.runs}
+                    </td>
+
+                    <td className="py-2 text-right font-black text-red-600">
+                      {match.details.currentBowlerStats.wickets}
+                    </td>
+
+                    <td className="py-2 text-right text-slate-400">
+                      {match.details.currentBowlerStats.wides || 0}
+                    </td>
+
+                    <td className="py-2 text-right text-slate-400 font-mono">
+                      {parseFloat(match.details.currentBowlerStats.overs) > 0
+                        ? (
+                            match.details.currentBowlerStats.runs /
+                            parseFloat(match.details.currentBowlerStats.overs)
+                          ).toFixed(2)
                         : "0.00"}
-                    </p>
-                    <p className="text-slate-500 text-[8px]">Eco</p>
-                  </div>
-                </div>
-              </div>
-            )}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+
 
             {/* Fallback to old format if new data not available */}
             {!match.details?.striker && !match.details?.nonStriker && !match.details?.currentBowlerStats && (
