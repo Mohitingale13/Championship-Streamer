@@ -26,6 +26,77 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, Trash2, Plus, Edit, UserPlus, X } from "lucide-react";
 import { format } from "date-fns";
 import { useCricketStats, useUpdateCricketStats } from "@/hooks/use-cricket";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { api, buildUrl } from "@shared/routes";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+
+// Points Table Manager Component
+function PointsTableManager() {
+  const { data: sports } = useSports();
+  const [selectedSport, setSelectedSport] = useState<string>("");
+  const { data: points } = useQuery<any[]>({
+    queryKey: [buildUrl(api.points.list.path, { sportId: selectedSport })],
+    enabled: !!selectedSport
+  });
+  const updatePoints = useMutation({
+    mutationFn: async (data: any) => {
+      const res = await apiRequest(api.points.update.method, api.points.update.path, data);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [buildUrl(api.points.list.path, { sportId: selectedSport })] });
+    }
+  });
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-sm uppercase font-display">Points Table Manual Override</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <Select value={selectedSport} onValueChange={setSelectedSport}>
+          <SelectTrigger><SelectValue placeholder="Select Sport" /></SelectTrigger>
+          <SelectContent>
+            {sports?.map(s => (
+              <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <div className="space-y-2">
+          {points?.map((row) => (
+            <div key={row.id} className="grid grid-cols-4 gap-2 items-center p-2 bg-slate-50 rounded-lg">
+              <span className="font-bold text-xs truncate">{row.teamName}</span>
+              <div className="col-span-3 flex gap-1">
+                <Input 
+                  type="number" 
+                  className="h-8 text-xs" 
+                  placeholder="P" 
+                  defaultValue={row.played}
+                  onBlur={(e) => updatePoints.mutate({ ...row, played: Number(e.target.value) })}
+                />
+                <Input 
+                  type="number" 
+                  className="h-8 text-xs" 
+                  placeholder="W" 
+                  defaultValue={row.won}
+                  onBlur={(e) => updatePoints.mutate({ ...row, won: Number(e.target.value) })}
+                />
+                <Input 
+                  type="number" 
+                  className="h-8 text-xs" 
+                  placeholder="Pts" 
+                  defaultValue={row.points}
+                  onBlur={(e) => updatePoints.mutate({ ...row, points: Number(e.target.value) })}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 // Cricket Cap Manager Component
 function CricketCapManager() {
@@ -510,7 +581,7 @@ function MatchForm({
               <h5 className="font-bold text-xs uppercase text-slate-500">
                 {inningIdx === 0 ? "1st Innings" : "2nd Innings"} - {inningIdx === 0 ? formData.teamA : formData.teamB}
               </h5>
-              
+
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
                   <label className="text-[10px] font-black uppercase text-slate-400">Batting</label>
@@ -602,14 +673,14 @@ export default function AdminDashboard() {
   const { data: sports } = useSports();
   const deleteMatch = useDeleteMatch();
   const deleteTeam = useDeleteTeam();
-  
+
   const [matchDialogOpen, setMatchDialogOpen] = useState(false);
   const [editingMatch, setEditingMatch] = useState<any>(null);
-  
+
   const [teamDialogOpen, setTeamDialogOpen] = useState(false);
   const [editingTeam, setEditingTeam] = useState<any>(null);
   const [selectedSportForTeams, setSelectedSportForTeams] = useState<number | undefined>(undefined);
-  
+
   // Fetch teams for selected sport (or all teams if no sport selected)
   const { data: teams, isLoading: teamsLoading } = useTeams(selectedSportForTeams);
 
@@ -806,7 +877,7 @@ export default function AdminDashboard() {
               </div>
             </div>
           </TabsContent>
-          
+
           <TabsContent value="points">
             <div className="p-12 text-center bg-white rounded-2xl border border-dashed border-slate-200">
               <p className="text-slate-400 font-medium">Points table is automatically calculated from match results.</p>
@@ -814,9 +885,10 @@ export default function AdminDashboard() {
           </TabsContent>
 
           <TabsContent value="caps">
-            <div className="space-y-4">
-              <CricketCapManager />
-            </div>
+            <CricketCapManager />
+          </TabsContent>
+          <TabsContent value="points">
+            <PointsTableManager />
           </TabsContent>
         </Tabs>
       </main>

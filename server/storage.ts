@@ -72,12 +72,12 @@ export class DatabaseStorage implements IStorage {
     const filters = [];
     if (sportId) filters.push(eq(matches.sportId, sportId));
     if (status) filters.push(eq(matches.status, status));
-    
+
     if (filters.length > 0) {
       // @ts-ignore - straightforward stacking of where clauses
       filters.forEach(filter => query.where(filter));
     }
-    
+
     return await query.orderBy(asc(matches.date));
   }
   async getMatch(id: number): Promise<Match | undefined> {
@@ -90,7 +90,7 @@ export class DatabaseStorage implements IStorage {
   }
   async updateMatch(id: number, matchUpdates: Partial<InsertMatch>): Promise<Match> {
     const [updated] = await db.update(matches).set(matchUpdates).where(eq(matches.id, id)).returning();
-    
+
     // Automatically update points table when a match is completed
     if (matchUpdates.status === 'completed' && updated) {
       await this.calculatePointsForSport(updated.sportId);
@@ -126,23 +126,23 @@ export class DatabaseStorage implements IStorage {
         }
       }
     }
-    
+
     return updated;
   }
 
   async calculatePointsForSport(sportId: number) {
     const sportMatches = await db.select().from(matches).where(and(eq(matches.sportId, sportId), eq(matches.status, 'completed')));
     const sportTeams = await db.select().from(teams).where(eq(teams.sportId, sportId));
-    
+
     // Reset points for this sport
     await db.delete(pointsTable).where(eq(pointsTable.sportId, sportId));
-    
+
     const tableData: Record<string, { won: number, matches: number, points: number }> = {};
-    
+
     for (const team of sportTeams) {
       tableData[team.name] = { won: 0, matches: 0, points: 0 };
     }
-    
+
     for (const match of sportMatches) {
       if (tableData[match.teamA]) {
         tableData[match.teamA].matches++;
@@ -150,13 +150,13 @@ export class DatabaseStorage implements IStorage {
       if (tableData[match.teamB]) {
         tableData[match.teamB].matches++;
       }
-      
+
       if (match.winner && tableData[match.winner]) {
         tableData[match.winner].won++;
         tableData[match.winner].points += 2;
       }
     }
-    
+
     for (const [teamName, data] of Object.entries(tableData)) {
       await db.insert(pointsTable).values({
         sportId,
@@ -200,7 +200,7 @@ export class DatabaseStorage implements IStorage {
     // Upsert logic could be here, but for simplicity we'll just insert or update based on player/team combo
     const existing = await db.select().from(cricketStats)
       .where(eq(cricketStats.playerName, stat.playerName));
-      
+
     if (existing.length > 0) {
       const [updated] = await db.update(cricketStats)
         .set(stat)
