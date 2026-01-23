@@ -6,12 +6,14 @@ import {
   insertMatchSchema,
   insertCricketStatsSchema,
   insertPointsTableSchema,
+  insertGCPointsSchema,
   admins,
   sports,
   teams,
   matches,
   cricketStats,
-  pointsTable
+  pointsTable,
+  gcPoints
 } from './schema';
 
 export const errorSchemas = {
@@ -174,6 +176,40 @@ export const api = {
       input: insertPointsTableSchema,
       responses: {
         200: z.custom<typeof pointsTable.$inferSelect>(),
+      },
+    },
+  },
+  gcPoints: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/gc-points',
+      responses: {
+        200: z.array(z.custom<typeof gcPoints.$inferSelect>()),
+      },
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/gc-points',
+      input: insertGCPointsSchema,
+      responses: {
+        201: z.custom<typeof gcPoints.$inferSelect>(),
+      },
+    },
+    update: {
+      method: 'PUT' as const,
+      path: '/api/gc-points/:id',
+      input: insertGCPointsSchema.partial(),
+      responses: {
+        200: z.custom<typeof gcPoints.$inferSelect>(),
+        404: errorSchemas.notFound,
+      },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/gc-points/:id',
+      responses: {
+        204: z.void(),
+        404: errorSchemas.notFound,
       },
     },
   },

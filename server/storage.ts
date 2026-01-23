@@ -1,12 +1,13 @@
 import { db } from "./db";
 import {
-  admins, sports, teams, matches, cricketStats, pointsTable,
+  admins, sports, teams, matches, cricketStats, pointsTable, gcPoints,
   type Admin, type InsertAdmin,
   type Sport, type InsertSport,
   type Team, type InsertTeam,
   type Match, type InsertMatch,
   type CricketStat, type InsertCricketStat,
-  type PointsEntry, type InsertPointsEntry
+  type PointsEntry, type InsertPointsEntry,
+  type GCPointsEntry, type InsertGCPointsEntry
 } from "@shared/schema";
 import { eq, desc, asc, and } from "drizzle-orm";
 
@@ -40,6 +41,12 @@ export interface IStorage {
   // Points Table
   getPointsTable(sportId: number): Promise<PointsEntry[]>;
   updatePointsEntry(entry: InsertPointsEntry): Promise<PointsEntry>;
+
+  // GC Points
+  getGCPoints(): Promise<GCPointsEntry[]>;
+  createGCPoints(entry: InsertGCPointsEntry): Promise<GCPointsEntry>;
+  updateGCPoints(id: number, entry: Partial<InsertGCPointsEntry>): Promise<GCPointsEntry>;
+  deleteGCPoints(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -222,6 +229,22 @@ export class DatabaseStorage implements IStorage {
     // Simple insert for now, real app would update existing row
     const [newEntry] = await db.insert(pointsTable).values(entry).returning();
     return newEntry;
+  }
+
+  // GC Points
+  async getGCPoints(): Promise<GCPointsEntry[]> {
+    return await db.select().from(gcPoints).orderBy(asc(gcPoints.rank));
+  }
+  async createGCPoints(entry: InsertGCPointsEntry): Promise<GCPointsEntry> {
+    const [newEntry] = await db.insert(gcPoints).values(entry).returning();
+    return newEntry;
+  }
+  async updateGCPoints(id: number, entry: Partial<InsertGCPointsEntry>): Promise<GCPointsEntry> {
+    const [updated] = await db.update(gcPoints).set(entry).where(eq(gcPoints.id, id)).returning();
+    return updated;
+  }
+  async deleteGCPoints(id: number): Promise<void> {
+    await db.delete(gcPoints).where(eq(gcPoints.id, id));
   }
 }
 

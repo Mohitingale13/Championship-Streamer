@@ -13,6 +13,7 @@ import SportDetails from "@/pages/SportDetails";
 import Rules from "@/pages/Rules";
 import AdminDashboard from "@/pages/Admin";
 import Staff from "@/pages/Staff";
+import GCPoints from "@/pages/GCPoints";
 
 // Import the new Navigation Component
 import { BottomNav } from "@/components/Navigation";
@@ -26,6 +27,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/sports" component={SportsList} />
       <Route path="/sports/:id" component={SportDetails} />
+      <Route path="/gc-points" component={GCPoints} />
       <Route path="/staff" component={Staff} />
       <Route path="/rules" component={Rules} />
       <Route path="/admin" component={AdminDashboard} />

@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useMatches, useCreateMatch, useUpdateMatch, useDeleteMatch } from "@/hooks/use-matches";
 import { useSports } from "@/hooks/use-sports";
 import { useTeams, useCreateTeam, useUpdateTeam, useDeleteTeam } from "@/hooks/use-teams";
+import { useGCPoints, useCreateGCPoints, useUpdateGCPoints, useDeleteGCPoints } from "@/hooks/use-gc-points";
 import { BottomNav } from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -95,6 +96,321 @@ function PointsTableManager() {
         </div>
       </CardContent>
     </Card>
+  );
+}
+
+// GC Points Manager Component
+function GCPointsManager() {
+  const { data: gcPoints, isLoading } = useGCPoints();
+  const createGCPoints = useCreateGCPoints();
+  const updateGCPoints = useUpdateGCPoints();
+  const deleteGCPoints = useDeleteGCPoints();
+  const { toast } = useToast();
+
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editFormData, setEditFormData] = useState<any>(null);
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [createFormData, setCreateFormData] = useState({
+    rank: 1,
+    department: "",
+    winner: "",
+    runnerUp: "",
+    totalPoints: 0,
+  });
+
+  const departments = [
+    "AIDS Engineering",
+    "Civil Engineering",
+    "Computer Engineering",
+    "Electrical Engineering",
+    "ENTC Engineering",
+    "Information Technology",
+    "Mechanical Engineering",
+    "Mechatronics Engineering",
+  ];
+
+  // Initialize with empty rows if no data exists
+  const displayData = gcPoints && gcPoints.length > 0 
+    ? gcPoints.sort((a, b) => a.rank - b.rank)
+    : departments.map((dept, idx) => ({
+        id: null,
+        rank: idx + 1,
+        department: dept,
+        winner: "",
+        runnerUp: "",
+        totalPoints: 0,
+      }));
+
+  const handleEditStart = (entry: any) => {
+    setEditingId(entry.id);
+    setEditFormData({ ...entry });
+  };
+
+  const handleEditSave = (id: number | null) => {
+    if (!editFormData || !editFormData.department) {
+      toast({ title: "Error", description: "Department name is required", variant: "destructive" });
+      return;
+    }
+
+    if (id) {
+      updateGCPoints.mutate(editFormData, {
+        onSuccess: () => {
+          toast({ title: "Success", description: "GC Points updated" });
+          setEditingId(null);
+          setEditFormData(null);
+        },
+        onError: () => {
+          toast({ title: "Error", description: "Failed to update", variant: "destructive" });
+        },
+      });
+    } else {
+      createGCPoints.mutate(editFormData, {
+        onSuccess: () => {
+          toast({ title: "Success", description: "GC Points entry created" });
+          setEditingId(null);
+          setEditFormData(null);
+        },
+        onError: () => {
+          toast({ title: "Error", description: "Failed to create", variant: "destructive" });
+        },
+      });
+    }
+  };
+
+  const handleCreateSubmit = () => {
+    if (!createFormData.department) {
+      toast({ title: "Error", description: "Department name is required", variant: "destructive" });
+      return;
+    }
+
+    createGCPoints.mutate(createFormData, {
+      onSuccess: () => {
+        toast({ title: "Success", description: "GC Points entry created" });
+        setShowCreateForm(false);
+        setCreateFormData({
+          rank: 1,
+          department: "",
+          winner: "",
+          runnerUp: "",
+          totalPoints: 0,
+        });
+      },
+      onError: () => {
+        toast({ title: "Error", description: "Failed to create", variant: "destructive" });
+      },
+    });
+  };
+
+  const handleDelete = (id: number) => {
+    if (confirm("Delete this GC Points entry? This action cannot be undone.")) {
+      deleteGCPoints.mutate(id, {
+        onSuccess: () => {
+          toast({ title: "Success", description: "Entry deleted" });
+        },
+        onError: () => {
+          toast({ title: "Error", description: "Failed to delete", variant: "destructive" });
+        },
+      });
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="text-center py-10">
+        <Loader2 className="animate-spin mx-auto text-primary" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {/* Create Button */}
+      <div className="flex justify-end">
+        <Button onClick={() => setShowCreateForm(!showCreateForm)} size="sm" className="rounded-full px-4">
+          <Plus className="w-4 h-4 mr-1" /> Add Entry
+        </Button>
+      </div>
+
+      {/* Create Form */}
+      {showCreateForm && (
+        <Card className="bg-blue-50 border-blue-200">
+          <CardContent className="pt-6 space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-bold text-slate-600">Rank</label>
+                <Input
+                  type="number"
+                  value={createFormData.rank}
+                  onChange={(e) => setCreateFormData({ ...createFormData, rank: Number(e.target.value) })}
+                  className="text-xs mt-1"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-slate-600">Department</label>
+                <Select value={createFormData.department} onValueChange={(val) => setCreateFormData({ ...createFormData, department: val })}>
+                  <SelectTrigger className="text-xs"><SelectValue placeholder="Select Department" /></SelectTrigger>
+                  <SelectContent>
+                    {departments.map(dept => (
+                      <SelectItem key={dept} value={dept}>{dept}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-bold text-slate-600">Winner</label>
+                <Input
+                  value={createFormData.winner}
+                  onChange={(e) => setCreateFormData({ ...createFormData, winner: e.target.value })}
+                  placeholder="e.g., Cricket"
+                  className="text-xs mt-1"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-bold text-slate-600">Runner-up</label>
+                <Input
+                  value={createFormData.runnerUp}
+                  onChange={(e) => setCreateFormData({ ...createFormData, runnerUp: e.target.value })}
+                  placeholder="e.g., Badminton"
+                  className="text-xs mt-1"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-600">Total Points</label>
+              <Input
+                type="number"
+                value={createFormData.totalPoints}
+                onChange={(e) => setCreateFormData({ ...createFormData, totalPoints: Number(e.target.value) })}
+                className="text-xs mt-1"
+              />
+            </div>
+            <div className="flex gap-2 justify-end">
+              <Button variant="outline" size="sm" onClick={() => setShowCreateForm(false)}>Cancel</Button>
+              <Button size="sm" onClick={handleCreateSubmit} disabled={createGCPoints.isPending}>
+                {createGCPoints.isPending ? <Loader2 className="animate-spin" /> : "Create"}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* GC Points Table */}
+      <div className="space-y-2">
+        {displayData.map((entry) => (
+          <Card key={entry.id || `new-${entry.rank}`} className="border-slate-100">
+            {editingId === entry.id ? (
+              // Edit Mode
+              <CardContent className="pt-6 space-y-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-bold text-slate-600">Rank</label>
+                    <Input
+                      type="number"
+                      value={editFormData.rank}
+                      onChange={(e) => setEditFormData({ ...editFormData, rank: Number(e.target.value) })}
+                      className="text-xs mt-1"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-slate-600">Department</label>
+                    <Select value={editFormData.department} onValueChange={(val) => setEditFormData({ ...editFormData, department: val })}>
+                      <SelectTrigger className="text-xs"><SelectValue /></SelectTrigger>
+                      <SelectContent>
+                        {departments.map(dept => (
+                          <SelectItem key={dept} value={dept}>{dept}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="text-xs font-bold text-slate-600">Winner</label>
+                    <Input
+                      value={editFormData.winner || ""}
+                      onChange={(e) => setEditFormData({ ...editFormData, winner: e.target.value })}
+                      placeholder="e.g., Cricket"
+                      className="text-xs mt-1"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-bold text-slate-600">Runner-up</label>
+                    <Input
+                      value={editFormData.runnerUp || ""}
+                      onChange={(e) => setEditFormData({ ...editFormData, runnerUp: e.target.value })}
+                      placeholder="e.g., Badminton"
+                      className="text-xs mt-1"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="text-xs font-bold text-slate-600">Total Points</label>
+                  <Input
+                    type="number"
+                    value={editFormData.totalPoints}
+                    onChange={(e) => setEditFormData({ ...editFormData, totalPoints: Number(e.target.value) })}
+                    className="text-xs mt-1"
+                  />
+                </div>
+                <div className="flex gap-2 justify-end">
+                  <Button variant="outline" size="sm" onClick={() => setEditingId(null)}>Cancel</Button>
+                  <Button 
+                    size="sm" 
+                    onClick={() => handleEditSave(editFormData.id)}
+                    disabled={updateGCPoints.isPending}
+                  >
+                    {updateGCPoints.isPending ? <Loader2 className="animate-spin" /> : "Save"}
+                  </Button>
+                </div>
+              </CardContent>
+            ) : (
+              // View Mode
+              <CardContent className="p-4 flex justify-between items-center">
+                <div className="flex-1">
+                  <div className="flex items-center gap-4">
+                    <div className="flex-shrink-0">
+                      <span className="text-2xl font-black text-primary">{entry.rank}</span>
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-bold text-slate-800">{entry.department}</div>
+                      <div className="text-xs text-slate-500 mt-1">
+                        Winner: {entry.winner || "-"} | Runner-up: {entry.runnerUp || "-"}
+                      </div>
+                    </div>
+                    <div className="flex-shrink-0 text-right">
+                      <div className="font-black text-lg text-primary">{entry.totalPoints}</div>
+                      <div className="text-xs text-slate-400">Points</div>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex gap-2 ml-4">
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="h-9 w-9 text-blue-500 hover:bg-blue-50 rounded-full"
+                    onClick={() => handleEditStart(entry)}
+                  >
+                    <Edit className="w-4 h-4" />
+                  </Button>
+                  {entry.id && (
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="h-9 w-9 text-red-500 hover:bg-red-50 rounded-full"
+                      onClick={() => handleDelete(entry.id)}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  )}
+                </div>
+              </CardContent>
+            )}
+          </Card>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -844,6 +1160,7 @@ export default function AdminDashboard() {
           <TabsList className="w-full mb-6 p-1 bg-white rounded-xl shadow-sm border border-slate-100">
             <TabsTrigger value="matches" className="flex-1 rounded-lg">Matches</TabsTrigger>
             <TabsTrigger value="teams" className="flex-1 rounded-lg">Teams</TabsTrigger>
+            <TabsTrigger value="gc-points" className="flex-1 rounded-lg">GC Points</TabsTrigger>
             <TabsTrigger value="caps" className="flex-1 rounded-lg">Caps</TabsTrigger>
             <TabsTrigger value="points" className="flex-1 rounded-lg">Points</TabsTrigger>
           </TabsList>
@@ -1011,10 +1328,8 @@ export default function AdminDashboard() {
             </div>
           </TabsContent>
 
-          <TabsContent value="points">
-            <div className="p-12 text-center bg-white rounded-2xl border border-dashed border-slate-200">
-              <p className="text-slate-400 font-medium">Points table is automatically calculated from match results.</p>
-            </div>
+          <TabsContent value="gc-points">
+            <GCPointsManager />
           </TabsContent>
 
           <TabsContent value="caps">

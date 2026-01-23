@@ -112,6 +112,16 @@ export const pointsTable = pgTable("points_table", {
   nrr: text("nrr").default("0.000"), // Net Run Rate for cricket
 });
 
+// GC Points Table (Grand Championship Points across all departments)
+export const gcPoints = pgTable("gc_points", {
+  id: serial("id").primaryKey(),
+  rank: integer("rank").notNull(),
+  department: text("department").notNull().unique(),
+  winner: text("winner").default(""), // Event/sport won
+  runnerUp: text("runner_up").default(""), // Event/sport runner-up
+  totalPoints: integer("total_points").default(0),
+});
+
 // Schemas
 export const insertAdminSchema = createInsertSchema(admins);
 export const insertSportSchema = createInsertSchema(sports);
@@ -119,6 +129,7 @@ export const insertTeamSchema = createInsertSchema(teams);
 export const insertMatchSchema = createInsertSchema(matches);
 export const insertCricketStatsSchema = createInsertSchema(cricketStats);
 export const insertPointsTableSchema = createInsertSchema(pointsTable);
+export const insertGCPointsSchema = createInsertSchema(gcPoints);
 
 // Types
 export type Admin = typeof admins.$inferSelect;
@@ -127,6 +138,7 @@ export type Team = typeof teams.$inferSelect;
 export type Match = typeof matches.$inferSelect;
 export type CricketStat = typeof cricketStats.$inferSelect;
 export type PointsEntry = typeof pointsTable.$inferSelect;
+export type GCPointsEntry = typeof gcPoints.$inferSelect;
 
 export type InsertAdmin = z.infer<typeof insertAdminSchema>;
 export type InsertSport = z.infer<typeof insertSportSchema>;
@@ -134,3 +146,4 @@ export type InsertTeam = z.infer<typeof insertTeamSchema>;
 export type InsertMatch = z.infer<typeof insertMatchSchema>;
 export type InsertCricketStat = z.infer<typeof insertCricketStatsSchema>;
 export type InsertPointsEntry = z.infer<typeof insertPointsTableSchema>;
+export type InsertGCPointsEntry = z.infer<typeof insertGCPointsSchema>;

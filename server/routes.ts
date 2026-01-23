@@ -159,6 +159,39 @@ export async function registerRoutes(
     res.json(entry);
   });
 
+  // GC Points Routes
+  app.get(api.gcPoints.list.path, async (req, res) => {
+    const entries = await storage.getGCPoints();
+    res.json(entries);
+  });
+
+  app.post(api.gcPoints.create.path, async (req, res) => {
+    try {
+      const entry = api.gcPoints.create.input.parse(req.body);
+      const created = await storage.createGCPoints(entry);
+      res.status(201).json(created);
+    } catch (e) {
+      res.status(400).json({ message: "Invalid GC Points data" });
+    }
+  });
+
+  app.put(api.gcPoints.update.path, async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const entry = api.gcPoints.update.input.parse(req.body);
+      const updated = await storage.updateGCPoints(id, entry);
+      res.json(updated);
+    } catch (e) {
+      res.status(400).json({ message: "Invalid GC Points data" });
+    }
+  });
+
+  app.delete(api.gcPoints.delete.path, async (req, res) => {
+    const id = Number(req.params.id);
+    await storage.deleteGCPoints(id);
+    res.status(204).send();
+  });
+
   await seedDatabase();
 
   return httpServer;
@@ -184,5 +217,31 @@ async function seedDatabase() {
       await storage.createSport({ name, icon: name.toLowerCase() });
     }
     console.log("Sports seeded");
+  }
+
+  // Seed GC Points
+  const existingGCPoints = await storage.getGCPoints();
+  if (existingGCPoints.length === 0) {
+    const departments = [
+      "AIDS Engineering",
+      "Civil Engineering",
+      "Computer Engineering",
+      "Electrical Engineering",
+      "ENTC Engineering",
+      "Information Technology",
+      "Mechanical Engineering",
+      "Mechatronics Engineering",
+    ];
+
+    for (let i = 0; i < departments.length; i++) {
+      await storage.createGCPoints({
+        rank: i + 1,
+        department: departments[i],
+        winner: "",
+        runnerUp: "",
+        totalPoints: 0,
+      });
+    }
+    console.log("GC Points seeded");
   }
 }

@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { Link, useLocation } from "wouter"; // Changed to wouter
 import { motion, AnimatePresence } from "framer-motion";
-import { Home, Trophy, Users, ScrollText, UserCog } from "lucide-react";
+import { Home, Trophy, Users, ScrollText, UserCog, Award } from "lucide-react";
 import clsx from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -54,6 +54,13 @@ const getItemTheme = (label: string) => {
         gradient: "from-green-800 via-green-500 to-lime-400",
         shadow: "shadow-green-500/80",
         border: "border-green-400",
+      };
+    case "GC Points":
+      return {
+        hex: "#fbbf24",
+        gradient: "from-yellow-700 via-yellow-500 to-amber-300",
+        shadow: "shadow-yellow-500/80",
+        border: "border-yellow-400",
       };
     case "Admin":
       return {
@@ -124,6 +131,7 @@ export function BottomNav() {
   const navItems = [
     { href: "/", icon: Home, label: "Home" },
     { href: "/sports", icon: Trophy, label: "Sports" },
+    { href: "/gc-points", icon: Award, label: "GC Points" },
     { href: "/staff", icon: Users, label: "Staff" },
     { href: "/rules", icon: ScrollText, label: "Rules" },
     { href: "/admin", icon: UserCog, label: "Admin" },
