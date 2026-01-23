@@ -1,7 +1,9 @@
-import { Link, useLocation } from "wouter";
-import { Home, Trophy, UserCog, ScrollText, Users } from "lucide-react";
-import { clsx } from "clsx";
+import React, { useMemo } from "react";
+import { Link, useLocation } from "wouter"; // Changed to wouter
 import { motion, AnimatePresence } from "framer-motion";
+import { Home, Trophy, Users, ScrollText, UserCog } from "lucide-react";
+import clsx from "clsx";
+import { twMerge } from "tailwind-merge";
 
 // ==============================================================================
 // 1. CDN LINKS CONFIGURATION
@@ -17,60 +19,105 @@ const STAFF_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v176
 const DEVELOPER_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065325/developer_n1m6eh.png";
 // ==============================================================================
 
-// 2. THEME CONFIGURATION (Intense Neon Colors)
+// --- UTILS ---
+function cn(...inputs: (string | undefined | null | false)[]) {
+  return twMerge(clsx(inputs));
+}
+
+// --- 1. THEME CONFIGURATION ---
 const getItemTheme = (label: string) => {
   switch (label) {
     case "Home":
       return {
-        color: "text-white",
-        shadow: "shadow-red-600",
-        gradient: "from-red-900 via-red-600 to-yellow-500",
-        border: "border-red-500",
-        glow: "drop-shadow-[0_0_15px_rgba(220,38,38,0.9)]"
+        hex: "#ef4444", 
+        gradient: "from-red-600 via-orange-500 to-yellow-500",
+        shadow: "shadow-red-500/80",
+        border: "border-red-400",
       };
     case "Sports":
       return {
-        color: "text-white",
-        shadow: "shadow-cyan-500",
-        gradient: "from-blue-900 via-cyan-600 to-white",
+        hex: "#06b6d4",
+        gradient: "from-blue-700 via-cyan-500 to-white",
+        shadow: "shadow-cyan-500/80",
         border: "border-cyan-400",
-        glow: "drop-shadow-[0_0_15px_rgba(34,211,238,0.9)]"
       };
     case "Staff":
       return {
-        color: "text-white",
-        shadow: "shadow-amber-500",
-        gradient: "from-yellow-900 via-amber-500 to-yellow-200",
+        hex: "#f59e0b",
+        gradient: "from-orange-600 via-amber-500 to-yellow-200",
+        shadow: "shadow-amber-500/80",
         border: "border-amber-400",
-        glow: "drop-shadow-[0_0_15px_rgba(251,191,36,0.9)]"
       };
     case "Rules":
       return {
-        color: "text-white",
-        shadow: "shadow-green-500",
-        gradient: "from-green-900 via-emerald-500 to-lime-300",
+        hex: "#22c55e",
+        gradient: "from-green-800 via-green-500 to-lime-400",
+        shadow: "shadow-green-500/80",
         border: "border-green-400",
-        glow: "drop-shadow-[0_0_15px_rgba(74,222,128,0.9)]"
       };
     case "Admin":
       return {
-        color: "text-white",
-        shadow: "shadow-purple-500",
-        gradient: "from-purple-900 via-violet-500 to-fuchsia-300",
+        hex: "#a855f7",
+        gradient: "from-purple-900 via-purple-500 to-pink-400",
+        shadow: "shadow-purple-500/80",
         border: "border-purple-400",
-        glow: "drop-shadow-[0_0_15px_rgba(192,132,252,0.9)]"
       };
     default:
       return {
-        color: "text-slate-400",
-        shadow: "shadow-slate-500",
-        gradient: "from-slate-800 to-slate-500",
-        border: "border-slate-500",
-        glow: ""
+        hex: "#64748b",
+        gradient: "from-slate-700 to-slate-500",
+        shadow: "shadow-slate-500/50",
+        border: "border-slate-400",
       };
   }
 };
 
+// --- 2. FIRE PARTICLES ---
+const FireParticles = ({ theme }: { theme: ReturnType<typeof getItemTheme> }) => {
+  const particles = useMemo(() => Array.from({ length: 15 }), []);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden rounded-b-[2rem]">
+      {/* Glow Center */}
+      <div className={cn("absolute bottom-[-10px] left-1/4 right-1/4 h-16 blur-xl opacity-90 bg-white")} />
+      {/* Base Gradient */}
+      <div className={cn("absolute bottom-0 left-0 right-0 h-3/4 opacity-90 blur-lg bg-gradient-to-t", theme.gradient)} />
+
+      {/* Particles */}
+      {particles.map((_, i) => {
+        const duration = 1 + Math.random(); 
+        const delay = Math.random() * 2;
+        const xOffset = (Math.random() - 0.5) * 40; 
+
+        return (
+          <motion.div
+            key={i}
+            className="absolute bottom-[-10px] w-6 h-6 rounded-full opacity-60 mix-blend-screen"
+            style={{
+              backgroundColor: i % 2 === 0 ? theme.hex : "#fff", 
+              left: `${30 + Math.random() * 40}%`,
+              filter: "blur(4px)",
+            }}
+            animate={{
+              y: [0, -90],
+              x: [0, xOffset],
+              scale: [1, 0.2],
+              opacity: [0.8, 0],
+            }}
+            transition={{
+              duration: duration,
+              repeat: Infinity,
+              delay: delay,
+              ease: "easeOut",
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+};
+
+// --- 3. MAIN COMPONENT ---
 export function BottomNav() {
   const [location] = useLocation();
 
@@ -83,96 +130,101 @@ export function BottomNav() {
   ];
 
   return (
-    <div className="fixed bottom-4 left-0 right-0 z-50 flex justify-center pointer-events-none">
-      {/* 2. MAIN CONTAINER (The Carbon Bar) */}
-      <div className="pointer-events-auto relative bg-[#0f1014] w-[95%] max-w-lg h-20 rounded-2xl border-2 border-slate-700/50 shadow-[0_10px_40px_rgba(0,0,0,0.8)] flex items-center justify-around px-2 overflow-visible">
+    <div className="fixed bottom-6 left-0 right-0 z-50 flex justify-center pointer-events-none">
+      
+      {/* SVG Filter for Liquid Fire */}
+      <svg className="absolute w-0 h-0">
+        <defs>
+          <filter id="liquid-fire">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+            <feColorMatrix
+              in="blur"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
+              result="goo"
+            />
+            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+          </filter>
+        </defs>
+      </svg>
+
+      {/* NAV BAR CONTAINER */}
+      <div className="pointer-events-auto relative w-[95%] max-w-lg h-20 bg-[#0a0a0a] rounded-2xl border border-white/10 shadow-2xl flex items-center justify-around px-2 overflow-visible">
         
-        {/* Carbon Fiber Texture */}
-        <div className="absolute inset-0 rounded-2xl opacity-30 pointer-events-none" 
-             style={{ backgroundImage: 'radial-gradient(circle, #444 1px, transparent 1px)', backgroundSize: '4px 4px' }} 
+        {/* Carbon Pattern */}
+        <div className="absolute inset-0 rounded-2xl opacity-20 pointer-events-none" 
+             style={{ backgroundImage: 'radial-gradient(circle, #333 1px, transparent 1px)', backgroundSize: '4px 4px' }} 
         />
 
-        {/* Glossy Reflection (Glass Effect) */}
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-white/20" />
-        <div className="absolute top-[1px] left-0 right-0 h-8 bg-gradient-to-b from-white/5 to-transparent rounded-t-2xl pointer-events-none" />
-
-        {/* 3. NAVIGATION ITEMS */}
         {navItems.map((item) => {
-          const isActive = location === item.href || (item.href !== "/" && location.startsWith(item.href));
+          const isActive = location === item.href;
           const theme = getItemTheme(item.label);
 
           return (
             <Link key={item.href} href={item.href}>
-              <div className="relative w-16 h-full flex flex-col items-center justify-center cursor-pointer group">
+              <div className="relative w-16 h-full flex flex-col items-center justify-center cursor-pointer group z-10">
                 
-                {/* ACTIVE STATE: THE FIRE POP-UP */}
+                {/* --- ACTIVE SHIELD --- */}
                 <AnimatePresence>
                   {isActive && (
                     <motion.div
-                      layoutId="active-shield"
-                      initial={{ y: 50, opacity: 0, scale: 0.5 }}
+                      layoutId="active-tab-shield"
+                      // FIX: Changed -top-12 to -top-[5rem] to lift it up.
+                      className="absolute -top-[3.5rem] w-24 h-32 flex flex-col items-center justify-start pt-2"
+                      initial={{ y: 20, opacity: 0, scale: 0.8 }}
                       animate={{ y: 0, opacity: 1, scale: 1 }}
-                      exit={{ y: 50, opacity: 0, scale: 0.5 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                      className="absolute -top-12 w-20 h-28 flex flex-col items-center justify-start z-20"
+                      exit={{ y: 20, opacity: 0, scale: 0.8 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 25 }}
                     >
-                      {/* --- THE SHIELD (Physical Shape) --- */}
-                      <div className={clsx(
-                        "relative w-full h-[85px] rounded-t-lg rounded-b-[3rem] border-[3px] bg-slate-900 overflow-hidden",
-                        theme.border,
-                        `shadow-[0_0_20px_rgba(0,0,0,1),0_0_10px_${theme.shadow}]`
+                      {/* SHIELD CHASSIS */}
+                      <div className={cn(
+                        "relative w-20 h-24 rounded-t-xl rounded-b-[2.5rem] overflow-hidden bg-gray-900",
+                        "border-[3px]", theme.border,
+                        `shadow-[0_0_40px_-5px_${theme.hex}]`
                       )}>
                         
-                        {/* 1. FLAME CORE */}
-                        <div className={clsx("absolute inset-0 opacity-80 bg-gradient-to-t", theme.gradient)} />
-                        
-                        {/* 2. FLAME ANIMATION */}
-                        <motion.div 
-                          animate={{ opacity: [0.6, 1, 0.6], scale: [1, 1.1, 1] }}
-                          transition={{ duration: 1.5, repeat: Infinity }}
-                          className={clsx("absolute bottom-0 left-0 right-0 h-3/4 blur-xl bg-gradient-to-t", theme.gradient)}
-                        />
+                        {/* 1. Fire */}
+                        <div style={{ filter: "url(#liquid-fire)" }} className="absolute inset-0 w-full h-full">
+                           <FireParticles theme={theme} />
+                        </div>
 
-                        {/* 3. GLASS GLOSS OVERLAY */}
-                        <div className="absolute inset-0 bg-gradient-to-b from-white/40 to-transparent opacity-50" />
+                        {/* 2. Glass Overlay */}
+                        <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-white/30 to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 shadow-[inset_0_0_20px_rgba(0,0,0,0.6)] rounded-b-[2.5rem] pointer-events-none" />
+                        <div className="absolute top-2 left-2 right-2 h-[1px] bg-white/60 blur-[0.5px] rounded-full" />
+
+                        {/* 3. Icon */}
+                        <div className="absolute inset-0 flex flex-col items-center justify-center pt-2">
+                           <item.icon 
+                              className="w-9 h-9 text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] z-10" 
+                              strokeWidth={2.5} 
+                           />
+                           <motion.span 
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              className="text-[10px] font-black uppercase text-white mt-1 tracking-widest drop-shadow-lg z-10"
+                           >
+                             {item.label}
+                           </motion.span>
+                        </div>
                       </div>
 
-                      {/* --- THE ICON --- */}
-                      <div className="absolute top-4 flex flex-col items-center">
-                        <item.icon 
-                          className={clsx("w-10 h-10 text-white drop-shadow-md", theme.glow)} 
-                          strokeWidth={3} 
-                        />
-                        <span className="text-[10px] font-black uppercase text-white mt-1 drop-shadow-md tracking-wider">
-                          {item.label}
-                        </span>
-                      </div>
-
-                      {/* --- BOTTOM REFLECTION --- */}
-                      <div className={clsx("w-12 h-1 mt-2 rounded-full blur-sm", `bg-${theme.color.split('-')[1]}-500`)} />
+                      {/* Bottom Reflection (Now sits ON the bar, not below it) */}
+                      <div className={cn("mt-3 w-10 h-1.5 rounded-full blur-md opacity-80", `bg-${theme.main}-500`)} 
+                           style={{ backgroundColor: theme.hex }}
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>
 
-                {/* INACTIVE STATE */}
+                {/* --- INACTIVE STATE --- */}
                 {!isActive && (
-                  <motion.div 
+                  <motion.div
                     whileHover={{ scale: 1.1 }}
-                    className="flex flex-col items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
+                    className="flex flex-col items-center justify-center opacity-50 group-hover:opacity-100 transition-opacity"
                   >
-                    <item.icon 
-                      className={clsx(
-                        "w-6 h-6 mb-1 transition-all duration-300",
-                        `text-slate-400 group-hover:${theme.shadow.replace('shadow-', 'text-')}`
-                      )} 
-                      strokeWidth={2} 
-                    />
-                    <span className={clsx(
-                      "text-[9px] uppercase font-bold tracking-widest text-slate-500",
-                      `group-hover:${theme.shadow.replace('shadow-', 'text-')}`
-                    )}>
-                      {item.label}
-                    </span>
+                    <item.icon className="w-6 h-6 text-slate-400 mb-1" strokeWidth={2} />
+                    <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">{item.label}</span>
                   </motion.div>
                 )}
               </div>

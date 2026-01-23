@@ -14,7 +14,10 @@ import Rules from "@/pages/Rules";
 import AdminDashboard from "@/pages/Admin";
 import Staff from "@/pages/Staff";
 
-// Import music from src/assets/music.mp3
+// Import the new Navigation Component
+import { BottomNav } from "@/components/Navigation";
+
+// Import music
 import backgroundMusic from "./assets/music.mp3"; 
 
 function Router() {
@@ -44,12 +47,10 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
-  // 2. Music Logic (Runs ONLY when 'loading' changes)
+  // 2. Music Logic
   useEffect(() => {
-    // If we are still loading, DO NOTHING.
     if (loading) return; 
 
-    // Define the play function
     const playMusic = () => {
       if (audioRef.current) {
         audioRef.current.volume = 0.5;
@@ -59,7 +60,6 @@ function App() {
           playPromise
             .then(() => {
               console.log("🎵 Music started successfully!");
-              // Stop listening for clicks once it starts
               window.removeEventListener("click", playMusic);
               window.removeEventListener("keydown", playMusic);
               window.removeEventListener("touchstart", playMusic);
@@ -71,22 +71,17 @@ function App() {
       }
     };
 
-    // Attempt to play immediately when Loader finishes
     playMusic();
-
-    // If immediate play failed (browser policy), listen for the first click on Home
     window.addEventListener("click", playMusic);
     window.addEventListener("keydown", playMusic);
     window.addEventListener("touchstart", playMusic);
 
-    // Cleanup
     return () => {
       window.removeEventListener("click", playMusic);
       window.removeEventListener("keydown", playMusic);
       window.removeEventListener("touchstart", playMusic);
     };
-  }, [loading]); // 👈 THIS DEPENDENCY IS KEY
-
+  }, [loading]);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -101,7 +96,17 @@ function App() {
           hidden 
         />
 
-        {loading ? <Loader /> : <Router />}
+        {loading ? (
+          <Loader />
+        ) : (
+          <>
+            {/* Render Router for page content */}
+            <Router />
+            
+            {/* Render BottomNav on top of content */}
+            <BottomNav />
+          </>
+        )}
 
       </TooltipProvider>
     </QueryClientProvider>
