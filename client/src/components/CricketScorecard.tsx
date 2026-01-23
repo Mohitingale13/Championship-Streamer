@@ -107,27 +107,6 @@ export function CricketScorecard({ match }: { match: Match }) {
             );
           })}
         </Tabs>
-
-        {details.currentBatter && (
-          <div className="mt-4 p-3 bg-yellow-50/50 rounded-xl border border-yellow-100">
-            <div className="flex justify-between items-center mb-1">
-              <span className="text-xs font-bold text-slate-600">Batting</span>
-              <span className="text-[10px] font-black text-yellow-600 bg-yellow-100 px-2 py-0.5 rounded uppercase">Striker</span>
-            </div>
-            <p className="font-bold text-slate-800">{details.currentBatter}</p>
-          </div>
-        )}
-
-        {details.currentBowler && (
-          <div className="mt-2 p-3 bg-blue-50/50 rounded-xl border border-blue-100">
-            <div className="flex justify-between items-center mb-1">
-              <span className="text-xs font-bold text-slate-600">Bowling</span>
-              <span className="text-[10px] font-black text-blue-600 bg-blue-100 px-2 py-0.5 rounded uppercase">Current</span>
-            </div>
-            <p className="font-bold text-slate-800">{details.currentBowler}</p>
-          
-          </div>
-        )}
       </CardContent>
     </Card>
   );

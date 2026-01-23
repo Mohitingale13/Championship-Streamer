@@ -43,6 +43,30 @@ export const matches = pgTable("matches", {
     description?: string;
     // Cricket Scorecard Stats
     currentInning?: number; // 1 or 2
+    // Live batting stats
+    striker?: {
+      playerName: string;
+      runs: number;
+      balls: number;
+      fours: number;
+      sixes: number;
+    };
+    nonStriker?: {
+      playerName: string;
+      runs: number;
+      balls: number;
+      fours: number;
+      sixes: number;
+    };
+    // Live bowling stats
+    currentBowlerStats?: {
+      playerName: string;
+      overs: string;
+      runs: number;
+      wickets: number;
+      wides: number;
+      noBalls: number;
+    };
     innings?: {
       team: string;
       battingStats: {

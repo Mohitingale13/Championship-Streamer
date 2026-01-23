@@ -576,6 +576,139 @@ function MatchForm({
             </Select>
           </div>
 
+          {/* Live Batting Stats */}
+          <div className="border-t pt-4 space-y-3 bg-yellow-50/30 p-3 rounded-lg">
+            <h5 className="text-xs font-black uppercase text-slate-600">Live Batting Stats</h5>
+            
+            {/* Striker */}
+            <div className="space-y-2 border-b pb-3">
+              <label className="text-[10px] font-bold text-yellow-700 uppercase">Striker</label>
+              <div className="grid grid-cols-2 gap-2">
+                <Input 
+                  placeholder="Player Name" 
+                  value={formData.details?.striker?.playerName || ""} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, striker: {...formData.details?.striker, playerName: e.target.value}}})}
+                  className="text-xs"
+                />
+                <Input 
+                  placeholder="Runs" 
+                  type="number"
+                  value={formData.details?.striker?.runs || 0} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, striker: {...formData.details?.striker, runs: Number(e.target.value)}}})}
+                  className="text-xs"
+                />
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <Input 
+                  placeholder="Balls" 
+                  type="number"
+                  value={formData.details?.striker?.balls || 0} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, striker: {...formData.details?.striker, balls: Number(e.target.value)}}})}
+                  className="text-xs"
+                />
+                <Input 
+                  placeholder="4s" 
+                  type="number"
+                  value={formData.details?.striker?.fours || 0} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, striker: {...formData.details?.striker, fours: Number(e.target.value)}}})}
+                  className="text-xs"
+                />
+                <Input 
+                  placeholder="6s" 
+                  type="number"
+                  value={formData.details?.striker?.sixes || 0} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, striker: {...formData.details?.striker, sixes: Number(e.target.value)}}})}
+                  className="text-xs"
+                />
+              </div>
+            </div>
+
+            {/* Non-Striker */}
+            <div className="space-y-2">
+              <label className="text-[10px] font-bold text-slate-600 uppercase">Non-Striker</label>
+              <div className="grid grid-cols-2 gap-2">
+                <Input 
+                  placeholder="Player Name" 
+                  value={formData.details?.nonStriker?.playerName || ""} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, nonStriker: {...formData.details?.nonStriker, playerName: e.target.value}}})}
+                  className="text-xs"
+                />
+                <Input 
+                  placeholder="Runs" 
+                  type="number"
+                  value={formData.details?.nonStriker?.runs || 0} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, nonStriker: {...formData.details?.nonStriker, runs: Number(e.target.value)}}})}
+                  className="text-xs"
+                />
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <Input 
+                  placeholder="Balls" 
+                  type="number"
+                  value={formData.details?.nonStriker?.balls || 0} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, nonStriker: {...formData.details?.nonStriker, balls: Number(e.target.value)}}})}
+                  className="text-xs"
+                />
+                <Input 
+                  placeholder="4s" 
+                  type="number"
+                  value={formData.details?.nonStriker?.fours || 0} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, nonStriker: {...formData.details?.nonStriker, fours: Number(e.target.value)}}})}
+                  className="text-xs"
+                />
+                <Input 
+                  placeholder="6s" 
+                  type="number"
+                  value={formData.details?.nonStriker?.sixes || 0} 
+                  onChange={e => setFormData({...formData, details: {...formData.details, nonStriker: {...formData.details?.nonStriker, sixes: Number(e.target.value)}}})}
+                  className="text-xs"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Live Bowling Stats */}
+          <div className="border-t pt-4 space-y-3 bg-blue-50/30 p-3 rounded-lg">
+            <label className="text-xs font-black uppercase text-slate-600">Live Bowling Stats</label>
+            <div className="grid grid-cols-2 gap-2">
+              <Input 
+                placeholder="Bowler Name" 
+                value={formData.details?.currentBowlerStats?.playerName || ""} 
+                onChange={e => setFormData({...formData, details: {...formData.details, currentBowlerStats: {...formData.details?.currentBowlerStats, playerName: e.target.value}}})}
+                className="text-xs"
+              />
+              <Input 
+                placeholder="Overs (e.g. 5.2)" 
+                value={formData.details?.currentBowlerStats?.overs || ""} 
+                onChange={e => setFormData({...formData, details: {...formData.details, currentBowlerStats: {...formData.details?.currentBowlerStats, overs: e.target.value}}})}
+                className="text-xs"
+              />
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              <Input 
+                placeholder="Runs" 
+                type="number"
+                value={formData.details?.currentBowlerStats?.runs || 0} 
+                onChange={e => setFormData({...formData, details: {...formData.details, currentBowlerStats: {...formData.details?.currentBowlerStats, runs: Number(e.target.value)}}})}
+                className="text-xs"
+              />
+              <Input 
+                placeholder="Wickets" 
+                type="number"
+                value={formData.details?.currentBowlerStats?.wickets || 0} 
+                onChange={e => setFormData({...formData, details: {...formData.details, currentBowlerStats: {...formData.details?.currentBowlerStats, wickets: Number(e.target.value)}}})}
+                className="text-xs"
+              />
+              <Input 
+                placeholder="Wides" 
+                type="number"
+                value={formData.details?.currentBowlerStats?.wides || 0} 
+                onChange={e => setFormData({...formData, details: {...formData.details, currentBowlerStats: {...formData.details?.currentBowlerStats, wides: Number(e.target.value)}}})}
+                className="text-xs"
+              />
+            </div>
+          </div>
+
           {[0, 1].map((inningIdx) => (
             <div key={inningIdx} className="space-y-4 border p-3 rounded-xl bg-white">
               <h5 className="font-bold text-xs uppercase text-slate-500">
