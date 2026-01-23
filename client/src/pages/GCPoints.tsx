@@ -35,8 +35,8 @@ export default function GCPoints() {
                   <TableRow className="bg-slate-100">
                     <TableHead className="font-bold text-center">Rank</TableHead>
                     <TableHead className="font-bold">Department</TableHead>
-                    <TableHead className="font-bold">Winner</TableHead>
-                    <TableHead className="font-bold">Runner-up</TableHead>
+                    <TableHead className="font-bold text-center">Wins</TableHead>
+                    <TableHead className="font-bold text-center">Runner-up</TableHead>
                     <TableHead className="font-bold text-center">Total Points</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -48,8 +48,8 @@ export default function GCPoints() {
                         <TableRow key={entry.id} className="hover:bg-slate-50">
                           <TableCell className="font-bold text-center text-lg">{entry.rank}</TableCell>
                           <TableCell className="font-medium">{entry.department}</TableCell>
-                          <TableCell>{entry.winner || "-"}</TableCell>
-                          <TableCell>{entry.runnerUp || "-"}</TableCell>
+                          <TableCell className="text-center">{entry.winner ?? 0}</TableCell>
+                          <TableCell className="text-center">{entry.runnerUp ?? 0}</TableCell>
                           <TableCell className="font-bold text-center text-lg">{entry.totalPoints}</TableCell>
                         </TableRow>
                       ))

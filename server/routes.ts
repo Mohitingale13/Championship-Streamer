@@ -237,8 +237,8 @@ async function seedDatabase() {
       await storage.createGCPoints({
         rank: i + 1,
         department: departments[i],
-        winner: "",
-        runnerUp: "",
+        winner: 0,
+        runnerUp: 0,
         totalPoints: 0,
       });
     }

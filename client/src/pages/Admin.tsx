@@ -113,8 +113,8 @@ function GCPointsManager() {
   const [createFormData, setCreateFormData] = useState({
     rank: 1,
     department: "",
-    winner: "",
-    runnerUp: "",
+    winner: 0,
+    runnerUp: 0,
     totalPoints: 0,
   });
 
@@ -136,8 +136,8 @@ function GCPointsManager() {
         id: null,
         rank: idx + 1,
         department: dept,
-        winner: "",
-        runnerUp: "",
+        winner: 0,
+        runnerUp: 0,
         totalPoints: 0,
       }));
 
@@ -190,8 +190,8 @@ function GCPointsManager() {
         setCreateFormData({
           rank: 1,
           department: "",
-          winner: "",
-          runnerUp: "",
+          winner: 0,
+          runnerUp: 0,
           totalPoints: 0,
         });
       },
@@ -259,20 +259,22 @@ function GCPointsManager() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs font-bold text-slate-600">Winner</label>
+                <label className="text-xs font-bold text-slate-600">Winner (Wins)</label>
                 <Input
+                  type="number"
                   value={createFormData.winner}
-                  onChange={(e) => setCreateFormData({ ...createFormData, winner: e.target.value })}
-                  placeholder="e.g., Cricket"
+                  onChange={(e) => setCreateFormData({ ...createFormData, winner: Number(e.target.value) || 0 })}
+                  placeholder="Number of wins"
                   className="text-xs mt-1"
                 />
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-600">Runner-up</label>
+                <label className="text-xs font-bold text-slate-600">Runner-up (Finishes)</label>
                 <Input
+                  type="number"
                   value={createFormData.runnerUp}
-                  onChange={(e) => setCreateFormData({ ...createFormData, runnerUp: e.target.value })}
-                  placeholder="e.g., Badminton"
+                  onChange={(e) => setCreateFormData({ ...createFormData, runnerUp: Number(e.target.value) || 0 })}
+                  placeholder="Number of runner-up finishes"
                   className="text-xs mt-1"
                 />
               </div>
@@ -327,20 +329,22 @@ function GCPointsManager() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-xs font-bold text-slate-600">Winner</label>
+                    <label className="text-xs font-bold text-slate-600">Winner (Wins)</label>
                     <Input
-                      value={editFormData.winner || ""}
-                      onChange={(e) => setEditFormData({ ...editFormData, winner: e.target.value })}
-                      placeholder="e.g., Cricket"
+                      type="number"
+                      value={editFormData.winner ?? 0}
+                      onChange={(e) => setEditFormData({ ...editFormData, winner: Number(e.target.value) || 0 })}
+                      placeholder="Number of wins"
                       className="text-xs mt-1"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-bold text-slate-600">Runner-up</label>
+                    <label className="text-xs font-bold text-slate-600">Runner-up (Finishes)</label>
                     <Input
-                      value={editFormData.runnerUp || ""}
-                      onChange={(e) => setEditFormData({ ...editFormData, runnerUp: e.target.value })}
-                      placeholder="e.g., Badminton"
+                      type="number"
+                      value={editFormData.runnerUp ?? 0}
+                      onChange={(e) => setEditFormData({ ...editFormData, runnerUp: Number(e.target.value) || 0 })}
+                      placeholder="Number of runner-up finishes"
                       className="text-xs mt-1"
                     />
                   </div>
@@ -376,7 +380,7 @@ function GCPointsManager() {
                     <div className="flex-1">
                       <div className="font-bold text-slate-800">{entry.department}</div>
                       <div className="text-xs text-slate-500 mt-1">
-                        Winner: {entry.winner || "-"} | Runner-up: {entry.runnerUp || "-"}
+                        Wins: {entry.winner ?? 0} | Runner-up: {entry.runnerUp ?? 0}
                       </div>
                     </div>
                     <div className="flex-shrink-0 text-right">

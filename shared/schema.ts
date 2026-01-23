@@ -117,8 +117,8 @@ export const gcPoints = pgTable("gc_points", {
   id: serial("id").primaryKey(),
   rank: integer("rank").notNull(),
   department: text("department").notNull().unique(),
-  winner: text("winner").default(""), // Event/sport won
-  runnerUp: text("runner_up").default(""), // Event/sport runner-up
+  winner: integer("winner").default(0), // Number of wins
+  runnerUp: integer("runner_up").default(0), // Number of runner-up finishes
   totalPoints: integer("total_points").default(0),
 });
 
