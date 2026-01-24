@@ -15,6 +15,8 @@ const RULES_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v176
 
 const STAFF_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071157/staff_cooridinator_k8u1ao.png";
 
+const GC_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769238065/gcbg-removebg-preview_gubzu5.png";
+
 // Added this back in so your Developer page works too
 const DEVELOPER_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065325/developer_n1m6eh.png";
 // ==============================================================================
@@ -341,6 +343,7 @@ export function TopBar({ title, backTo }: { title?: string; backTo?: string }) {
     if (t.includes("rules")) return RULES_BANNER_URL;
     if (t.includes("staff")) return STAFF_BANNER_URL;
     if (t.includes("developer") || t.includes("developers")) return DEVELOPER_BANNER_URL;
+    if (t.includes("gc points") || t.includes("gc")) return GC_BANNER_URL;
     
     return null; // Return null if no image matches
   };
@@ -368,7 +371,7 @@ export function TopBar({ title, backTo }: { title?: string; backTo?: string }) {
                title.toLowerCase().includes("admin") ? (
                  <BannerTitle title={title} />
                ) : (
-                <h1 className="text-2xl font-display text-primary uppercase tracking-wider text-stroke text-white mt-2 drop-shadow-lg">
+                <h1 className="text-2xl font-display uppercase tracking-wider text-stroke text-white mt-0 drop-shadow-lg">
                   {title}
                 </h1>
                )

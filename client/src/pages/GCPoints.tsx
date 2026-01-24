@@ -21,12 +21,12 @@ export default function GCPoints() {
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
-      <TopBar title="GC Points" backTo="/" />
+      <TopBar title="GC Points" backTo="/"/>
 
-      <main className="max-w-screen-xl mx-auto px-4 py-8">
+      <main className="max-w-screen-xl mx-auto px-4 py-8 lg:py-12">
         <Card>
           <CardHeader>
-            <CardTitle className="text-2xl font-display uppercase">Grand Championship Points Table</CardTitle>
+            <CardTitle className="text-2xl font-display uppercase">General Championship Points Table</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="overflow-x-auto">
