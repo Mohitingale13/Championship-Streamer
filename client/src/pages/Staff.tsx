@@ -772,7 +772,7 @@ const Staff: React.FC = () => {
       <div
         className="
           fixed inset-0 -z-10
-          bg-[url('https://res.cloudinary.com/dp6kjwgui/image/upload/v1768993587/staff-bg_velppx.jpg')]
+          bg-[url('https://res.cloudinary.com/dp6kjwgui/image/upload/f_auto,q_auto,w_1920/v1768993587/staff-bg_velppx.jpg')]
           bg-cover bg-center
           will-change-transform
           md:fixed

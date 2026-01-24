@@ -156,23 +156,23 @@ export default function Home() {
     className="w-32 h-auto mx-auto filter drop-shadow-2xl mb-3" 
   />
 </motion.div>
-{/* Replace the text with the sports logo image */}
+{/* SVPM COE name image */}
       <motion.img
         src={"https://res.cloudinary.com/dp6kjwgui/image/upload/v1769237202/gene_pusxiv.png"} 
         alt="General Championship Sports Logo" 
         initial={{ y: 30, opacity: 0 }} 
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.3 }}
-        className="w-48 max-w-xs mx-auto mt-[-10] block mt-[-30px]" 
+        className="w-36 max-w-xs mx-auto mt-[-10] block mt-[-30px] mb-3" 
       />
       {/* ... */}
 
-        <motion.div 
-  initial={{ y: 50, opacity: 0 }}
-  animate={{ y: 0, opacity: 1 }}
-  transition={{ delay: 0.7 }}
-  className="flex gap-4 w-full max-w-sm p-4"
->
+        <motion.div
+        initial={{ y: 50, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 0.7 }}
+        className="flex gap-4 w-full max-w-sm p-4"
+      >
   
 </motion.div>
 
