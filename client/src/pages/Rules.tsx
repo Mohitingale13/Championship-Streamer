@@ -57,9 +57,8 @@ export default function Rules() {
               {
                 title: "Scoring",
                 items: [
-                  "Win = 2 Points",
-                  "Loss = Knockout",
-                  "Walkover = 2 Points",
+                  "Winner = 2 Points",
+                  "Runner-up = 1 Point",
                 ],
               },
             ].map((section, idx) => (
