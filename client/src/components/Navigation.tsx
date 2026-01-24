@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useLocation } from "wouter"; // Changed to wouter
 import { motion, AnimatePresence } from "framer-motion";
 import { Home, Trophy, Users, ScrollText, UserCog, Award } from "lucide-react";
@@ -29,7 +29,7 @@ const getItemTheme = (label: string) => {
   switch (label) {
     case "Home":
       return {
-        hex: "#ef4444", 
+        hex: "#ef4444",
         gradient: "from-red-600 via-orange-500 to-yellow-500",
         shadow: "shadow-red-500/80",
         border: "border-red-400",
@@ -92,16 +92,16 @@ const FireParticles = ({ theme }: { theme: ReturnType<typeof getItemTheme> }) =>
 
       {/* Particles */}
       {particles.map((_, i) => {
-        const duration = 1 + Math.random(); 
+        const duration = 1 + Math.random();
         const delay = Math.random() * 2;
-        const xOffset = (Math.random() - 0.5) * 40; 
+        const xOffset = (Math.random() - 0.5) * 40;
 
         return (
           <motion.div
             key={i}
             className="absolute bottom-[-10px] w-6 h-6 rounded-full opacity-60 mix-blend-screen"
             style={{
-              backgroundColor: i % 2 === 0 ? theme.hex : "#fff", 
+              backgroundColor: i % 2 === 0 ? theme.hex : "#fff",
               left: `${30 + Math.random() * 40}%`,
               filter: "blur(4px)",
             }}
@@ -128,18 +128,19 @@ const FireParticles = ({ theme }: { theme: ReturnType<typeof getItemTheme> }) =>
 export function BottomNav() {
   const [location] = useLocation();
 
+  // Updated Sequence: GC Points is now in the middle
   const navItems = [
     { href: "/", icon: Home, label: "Home" },
     { href: "/sports", icon: Trophy, label: "Sports" },
-    { href: "/gc-points", icon: Award, label: "GC Points" },
+    { href: "/gc-points", icon: Award, label: "GC Points" }, 
     { href: "/staff", icon: Users, label: "Staff" },
     { href: "/rules", icon: ScrollText, label: "Rules" },
-    { href: "/admin", icon: UserCog, label: "Admin" },
+    { href: "/admin", icon: UserCog, label: "Admin" }, // Admin is last
   ];
 
   return (
     <div className="fixed bottom-6 left-0 right-0 z-50 flex justify-center pointer-events-none">
-      
+
       {/* SVG Filter for Liquid Fire */}
       <svg className="absolute w-0 h-0">
         <defs>
@@ -158,27 +159,49 @@ export function BottomNav() {
 
       {/* NAV BAR CONTAINER */}
       <div className="pointer-events-auto relative w-[95%] max-w-lg h-20 bg-[#0a0a0a] rounded-2xl border border-white/10 shadow-2xl flex items-center justify-around px-2 overflow-visible">
-        
+
         {/* Carbon Pattern */}
-        <div className="absolute inset-0 rounded-2xl opacity-20 pointer-events-none" 
-             style={{ backgroundImage: 'radial-gradient(circle, #333 1px, transparent 1px)', backgroundSize: '4px 4px' }} 
+        <div className="absolute inset-0 rounded-2xl opacity-20 pointer-events-none"
+          style={{ backgroundImage: 'radial-gradient(circle, #333 1px, transparent 1px)', backgroundSize: '4px 4px' }}
         />
 
         {navItems.map((item) => {
           const isActive = location === item.href;
           const theme = getItemTheme(item.label);
+          
+          // Identify if this is the Admin item
+          const isAdmin = item.label === "Admin";
+
+          const [showGcTab, setShowGcTab] = useState(false);
 
           return (
             <Link key={item.href} href={item.href}>
-              <div className="relative w-16 h-full flex flex-col items-center justify-center cursor-pointer group z-10">
-                
+              <div 
+                className={cn(
+                  "relative flex flex-col items-center justify-center cursor-pointer group z-10 transition-all",
+                  
+                  // --- LAYOUT LOGIC ---
+                  isAdmin 
+                    // MOBILE: Position Absolute (Top Right "Satellite" Tab)
+                    // It uses the same background/border to look like it's welded to the main bar
+                    ? `absolute -top-14 right-1 w-14 h-12 border border-white/10 rounded-t-xl shadow-lg md:static md:w-16 md:h-full md:bg-transparent md:border-none md:shadow-none md:rounded-none opacity-${isActive ? "100" : "0" }`
+                    
+                    // DESKTOP: Just a normal item
+                    : "w-16 h-full"
+                )}
+              >
+
                 {/* --- ACTIVE SHIELD --- */}
                 <AnimatePresence>
                   {isActive && (
                     <motion.div
                       layoutId="active-tab-shield"
-                      // FIX: Changed -top-12 to -top-[5rem] to lift it up.
-                      className="absolute -top-[3.5rem] w-24 h-32 flex flex-col items-center justify-start pt-2"
+                      className={cn(
+                        "absolute flex flex-col items-center justify-start pt-2",
+                        // If Admin is floating, the shield needs to adjust slightly relative to the small satellite tab
+                        isAdmin ? "-top-[4rem]" : "-top-[3.5rem]",
+                        "w-24 h-32"
+                      )}
                       initial={{ y: 20, opacity: 0, scale: 0.8 }}
                       animate={{ y: 0, opacity: 1, scale: 1 }}
                       exit={{ y: 20, opacity: 0, scale: 0.8 }}
@@ -190,10 +213,10 @@ export function BottomNav() {
                         "border-[3px]", theme.border,
                         `shadow-[0_0_40px_-5px_${theme.hex}]`
                       )}>
-                        
+
                         {/* 1. Fire */}
                         <div style={{ filter: "url(#liquid-fire)" }} className="absolute inset-0 w-full h-full">
-                           <FireParticles theme={theme} />
+                          <FireParticles theme={theme} />
                         </div>
 
                         {/* 2. Glass Overlay */}
@@ -203,23 +226,23 @@ export function BottomNav() {
 
                         {/* 3. Icon */}
                         <div className="absolute inset-0 flex flex-col items-center justify-center pt-2">
-                           <item.icon 
-                              className="w-9 h-9 text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] z-10" 
-                              strokeWidth={2.5} 
-                           />
-                           <motion.span 
-                              initial={{ opacity: 0 }}
-                              animate={{ opacity: 1 }}
-                              className="text-[10px] font-black uppercase text-white mt-1 tracking-widest drop-shadow-lg z-10"
-                           >
-                             {item.label}
-                           </motion.span>
+                          <item.icon
+                            className="w-9 h-9 text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] z-10"
+                            strokeWidth={2.5}
+                          />
+                          <motion.span
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            className="text-[10px] font-black uppercase text-white mt-1 tracking-widest drop-shadow-lg z-10"
+                          >
+                            {item.label}
+                          </motion.span>
                         </div>
                       </div>
 
-                      {/* Bottom Reflection (Now sits ON the bar, not below it) */}
-                      <div className={cn("mt-3 w-10 h-1.5 rounded-full blur-md opacity-80", `bg-${theme.main}-500`)} 
-                           style={{ backgroundColor: theme.hex }}
+                      {/* Bottom Reflection */}
+                      <div className={cn("mt-3 w-10 h-1.5 rounded-full blur-md opacity-80", `bg-${theme.main}-500`)}
+                        style={{ backgroundColor: theme.hex }}
                       />
                     </motion.div>
                   )}
@@ -229,10 +252,17 @@ export function BottomNav() {
                 {!isActive && (
                   <motion.div
                     whileHover={{ scale: 1.1 }}
-                    className="flex flex-col items-center justify-center opacity-50 group-hover:opacity-100 transition-opacity"
+                    className={cn(
+                      "flex flex-col items-center justify-center transition-opacity opacity-50 group-hover:opacity-100",
+                      // Admin specific adjustments for the smaller tab size on mobile
+                      isAdmin && "scale-90 md:scale-100" 
+                    )}
                   >
                     <item.icon className="w-6 h-6 text-slate-400 mb-1" strokeWidth={2} />
-                    <span className="text-[9px] font-bold text-slate-500 uppercase tracking-wider">{item.label}</span>
+                    {/* Hide label for Admin on mobile only, to save space inside the small tab */}
+                    <span className={cn("text-[9px] font-bold text-slate-500 uppercase tracking-wider", isAdmin && "hidden md:block")}>
+                        {item.label}
+                    </span>
                   </motion.div>
                 )}
               </div>
