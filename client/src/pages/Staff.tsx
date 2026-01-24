@@ -742,7 +742,7 @@ const Staff: React.FC = () => {
       {/* MOBILE OVERLAY */}
       <div className="fixed inset-0 -z-10 bg-black/10" />
 
-      <div className="max-w-7xl mx-auto px-4 pt-10">
+      <div className="max-w-7xl mx-auto px-4 pt-10 mt-24">
         {/* Tabs */}
         <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 mb-10 justify-items-center">
           {tabs.map((tab) => (

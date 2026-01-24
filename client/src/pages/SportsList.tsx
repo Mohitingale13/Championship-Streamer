@@ -29,7 +29,7 @@ export default function SportsList() {
     <div className="min-h-screen pb-20 bg-slate-50 bg-[url('https://res.cloudinary.com/dp6kjwgui/image/upload/v1768985744/sportsbg_bdobmd.jpg')] bg-cover bg-center bg-no-repeat">
       <TopBar title="Sports" backTo="/" />
 
-      <main className="max-w-screen mx-auto p-4">
+      <main className="max-w-screen mx-auto p-4 mt-24">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center h-[60vh] text-primary">
             <Loader2 className="w-12 h-12 animate-spin mb-4" />
