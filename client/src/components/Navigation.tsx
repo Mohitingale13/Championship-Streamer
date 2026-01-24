@@ -184,7 +184,7 @@ export function BottomNav() {
                   isAdmin 
                     // MOBILE: Position Absolute (Top Right "Satellite" Tab)
                     // It uses the same background/border to look like it's welded to the main bar
-                    ? `absolute -top-14 right-1 w-14 h-12 border border-white/10 rounded-t-xl shadow-lg md:static md:w-16 md:h-full md:bg-transparent md:border-none md:shadow-none md:rounded-none opacity-${isActive ? "100" : "0" }`
+                    ? `absolute -top-14 right-1 w-14 h-12 border border-white/10 rounded-t-xl shadow-lg md:static md:w-16 md:h-full md:bg-transparent md:border-none md:shadow-none md:rounded-none opacity-${isActive ? "100" : "0" } md:opacity-100 lg:opacity-100`
                     
                     // DESKTOP: Just a normal item
                     : "w-16 h-full"
