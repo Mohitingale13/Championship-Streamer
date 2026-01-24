@@ -9,11 +9,11 @@ import { twMerge } from "tailwind-merge";
 // 1. CDN LINKS CONFIGURATION
 // ==============================================================================
 
-const SPORTS_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071157/sports_ci2zn8.png";
+const SPORTS_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769247038/sports_ci2zn8.png";
 
 const RULES_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071156/rules_and_reg_mv5axd.png"; 
 
-const STAFF_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769071157/staff_cooridinator_k8u1ao.png";
+const STAFF_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769246898/staff_cooridinator_k8u1ao.png";
 
 const GC_BANNER_URL = "https://res.cloudinary.com/dp6kjwgui/image/upload/v1769238065/gcbg-removebg-preview_gubzu5.png";
 
