@@ -57,7 +57,7 @@ function PointsTableManager() {
       <CardContent className="space-y-4">
         <Select value={selectedSport} onValueChange={setSelectedSport}>
           <SelectTrigger><SelectValue placeholder="Select Sport" /></SelectTrigger>
-          <SelectContent>
+          <SelectContent className="bg-white text-black shadow-lg border border-gray-200">
             {sports?.map(s => (
               <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>
             ))}
@@ -249,7 +249,7 @@ function GCPointsManager() {
                 <label className="text-xs font-bold text-slate-600">Department</label>
                 <Select value={createFormData.department} onValueChange={(val) => setCreateFormData({ ...createFormData, department: val })}>
                   <SelectTrigger className="text-xs"><SelectValue placeholder="Select Department" /></SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="bg-white text-black shadow-lg border border-gray-200">
                     {departments.map(dept => (
                       <SelectItem key={dept} value={dept}>{dept}</SelectItem>
                     ))}
@@ -319,7 +319,7 @@ function GCPointsManager() {
                     <label className="text-xs font-bold text-slate-600">Department</label>
                     <Select value={editFormData.department} onValueChange={(val) => setEditFormData({ ...editFormData, department: val })}>
                       <SelectTrigger className="text-xs"><SelectValue /></SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className="bg-white text-black shadow-lg border border-gray-200">
                         {departments.map(dept => (
                           <SelectItem key={dept} value={dept}>{dept}</SelectItem>
                         ))}
@@ -628,7 +628,7 @@ function TeamForm({
           onValueChange={(val) => setFormData({...formData, sportId: val})}
         >
           <SelectTrigger><SelectValue placeholder="Select Sport" /></SelectTrigger>
-          <SelectContent>
+          <SelectContent className="bg-white text-black shadow-lg border border-gray-200">
             {sports?.map(s => (
               <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>
             ))}
@@ -762,7 +762,7 @@ function MatchForm({
             onValueChange={(val) => setFormData({...formData, sportId: val})}
           >
             <SelectTrigger><SelectValue placeholder="Select" /></SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-white text-black shadow-lg border border-gray-200">
               {sports?.map(s => (
                 <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>
               ))}
@@ -776,7 +776,7 @@ function MatchForm({
             onValueChange={(val) => setFormData({...formData, status: val})}
           >
             <SelectTrigger><SelectValue /></SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-white text-black shadow-lg border border-gray-200">
               <SelectItem value="upcoming">Upcoming</SelectItem>
               <SelectItem value="live">Live</SelectItem>
               <SelectItem value="completed">Completed</SelectItem>
@@ -838,7 +838,7 @@ function MatchForm({
             onValueChange={(val) => setFormData({...formData, winner: val})}
           >
             <SelectTrigger><SelectValue placeholder="Select Winner" /></SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-white text-black shadow-lg border border-gray-200">
               <SelectItem value="draw">Draw / No Result</SelectItem>
               {formData.teamA && <SelectItem value={formData.teamA}>{formData.teamA}</SelectItem>}
               {formData.teamB && <SelectItem value={formData.teamB}>{formData.teamB}</SelectItem>}
@@ -889,7 +889,7 @@ function MatchForm({
               onValueChange={(val) => setFormData({...formData, details: {...formData.details, currentInning: Number(val)}})}
             >
               <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
+              <SelectContent className="bg-white text-black shadow-lg border border-gray-200">
                 <SelectItem value="1">1st Innings ({formData.teamA})</SelectItem>
                 <SelectItem value="2">2nd Innings ({formData.teamB})</SelectItem>
               </SelectContent>
@@ -1258,7 +1258,7 @@ export default function AdminDashboard() {
                     onValueChange={(val) => setSelectedSportForTeams(val === "all" ? undefined : Number(val))}
                   >
                     <SelectTrigger className="w-40"><SelectValue placeholder="All Sports" /></SelectTrigger>
-                    <SelectContent>
+                    <SelectContent className="bg-white text-black shadow-lg border border-gray-200">
                       <SelectItem value="all">All Sports</SelectItem>
                       {sports?.map(s => (
                         <SelectItem key={s.id} value={String(s.id)}>{s.name}</SelectItem>
