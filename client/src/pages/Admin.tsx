@@ -24,7 +24,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Trash2, Plus, Edit, UserPlus, X } from "lucide-react";
+import { Loader2, Trash2, Plus, Edit, UserPlus, X, ArrowRightLeft } from "lucide-react";
 import { format } from "date-fns";
 import { useCricketStats, useUpdateCricketStats } from "@/hooks/use-cricket";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -725,6 +725,28 @@ function MatchForm({
     setFormData({ ...formData, details });
   };
 
+  const handleSwapStrike = () => {
+    const striker = formData.details?.striker;
+    const nonStriker = formData.details?.nonStriker;
+
+    if (!striker || !nonStriker) {
+      toast({ title: "Error", description: "Both batsmen must be selected before swapping", variant: "destructive" });
+      return;
+    }
+
+    // Swap the entire batsman objects (preserving all stats)
+    setFormData({
+      ...formData,
+      details: {
+        ...formData.details,
+        striker: nonStriker,
+        nonStriker: striker,
+      },
+    });
+
+    toast({ title: "Success", description: "Batsmen swapped successfully" });
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.sportId || !formData.teamA || !formData.teamB || !formData.date) {
@@ -898,7 +920,20 @@ function MatchForm({
 
           {/* Live Batting Stats */}
           <div className="border-t pt-4 space-y-3 bg-yellow-50/30 p-3 rounded-lg">
-            <h5 className="text-xs font-black uppercase text-slate-600">Live Batting Stats</h5>
+            <div className="flex items-center justify-between">
+              <h5 className="text-xs font-black uppercase text-slate-600">Live Batting Stats</h5>
+              <Button 
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={handleSwapStrike}
+                className="h-8 px-2 text-xs font-bold gap-1 bg-blue-50 border-blue-300 hover:bg-blue-100 text-blue-700"
+                title="Swap striker and non-striker batsmen (all stats preserved)"
+              >
+                <ArrowRightLeft className="w-3 h-3" />
+                Swap Strike
+              </Button>
+            </div>
             
             {/* Striker */}
             <div className="space-y-2 border-b pb-3">
