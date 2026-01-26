@@ -11,6 +11,7 @@ interface Developer {
   image: string;
   github: string;
   linkedin: string;
+  description: string;
 }
 
 export function ScrollIndicator() {
@@ -57,6 +58,7 @@ export default function Home() {
       image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979016/mohit_m0dzfb.jpg',
       github: 'https://github.com/Mohitingale13',
       linkedin: 'https://www.linkedin.com/in/mohitpingale',
+      description: "Full Stack Developer and core technical team member of General Championship 2026. Responsible for end-to-end development, database design, and system integration.",
     },
     {
       name: 'Purva Pawar',
@@ -64,6 +66,7 @@ export default function Home() {
       image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065345/purva_utycke.jpg',
       github: 'https://github.com/purva43',
       linkedin: 'https://www.linkedin.com/in/purva-pawar-b30010258',
+      description: "UI/UX Designer of General Championship 2026. Focused on crafting intuitive user experiences, visual consistency, and modern responsive design across the platform.",
     },
     {
       name: 'Kartik Lomte',
@@ -71,6 +74,7 @@ export default function Home() {
       image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1768979011/kartik_tfv6yw.jpg',
       github: 'https://github.com/kartiklomte',
       linkedin: 'https://www.linkedin.com/in/kartik-lomte-95a06a291',
+      description: "Backend Developer and technical committee member of General Championship 2026. Responsible for API development, authentication, and database performance optimization.",
     },
   ];
 
@@ -92,7 +96,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-20 overflow-x-hidden">
-      <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1769243375/rbanner-Photoroom_lmmip5.png" alt="logo" className="fixed -top-7 -right-16 lg:-right-28 lg:-top-[53px] z-50 w-[50%] sm:w-[20%] lg:w-[25%] h-auto" />      {/* Hero Section */}
+      <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1769243375/rbanner-Photoroom_lmmip5.png" alt="logo" className="fixed -top-7 -right-16 lg:-right-28 lg:-top-[53px] z-50 w-[50%] sm:w-[20%] lg:w-[25%] h-auto" />      
+      
+      {/* Hero Section */}
       <section className="relative h-[89vh] lg:h-screen flex flex-col items-center pt-[30%] md:pt-[13%] p-6 text-center ">
         <img src="https://res.cloudinary.com/dp6kjwgui/image/upload/v1769235785/topl-logo_tdyvvv.png" alt="logo" className="absolute top-[-10px] left-[-45px] z-50 w-[50%] sm:w-[18%] h-auto" />
         <video
@@ -161,7 +167,7 @@ export default function Home() {
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="w-36 max-w-xs mx-auto mt-[-10] block mb-3"
+          className="w-36 max-w-xs mx-auto mt-[-20px] block mb-3"
         />
         {/* ... */}
 
@@ -517,6 +523,7 @@ export default function Home() {
                     <Users size={20} />
                   </a>
                 </div>
+
               </motion.div>
             ))}
           </div>
@@ -587,8 +594,7 @@ export default function Home() {
 
               {/* Description */}
               <p className="text-gray-400 text-base leading-relaxed mb-8">
-                Core team member of the General Championship 2026 technical committee.
-                Responsible for designing and developing key features of this platform.
+                {selectedDeveloper.description}
               </p>
 
               {/* Social Links */}
