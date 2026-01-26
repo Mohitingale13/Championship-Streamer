@@ -66,7 +66,7 @@ export default function Home() {
       image: 'https://res.cloudinary.com/dp6kjwgui/image/upload/v1769065345/purva_utycke.jpg',
       github: 'https://github.com/purva43',
       linkedin: 'https://www.linkedin.com/in/purva-pawar-b30010258',
-      description: "UI/UX Designer of General Championship 2026. Focused on crafting intuitive user experiences, visual consistency, and modern responsive design across the platform.",
+      description: "UI/UX Designer and technical committee member of General Championship 2026.Focused on user-centered design and creating visually appealing, responsive interfaces that enhance usability.",
     },
     {
       name: 'Kartik Lomte',
