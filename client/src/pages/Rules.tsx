@@ -54,13 +54,7 @@ export default function Rules() {
                   "If above rules are not followed by the teams, they will be disqualified",
                 ],
               },
-              {
-                title: "Scoring",
-                items: [
-                  "Winner = 2 Points",
-                  "Runner-up = 1 Point",
-                ],
-              },
+          
             ].map((section, idx) => (
               <div
                 key={idx}
