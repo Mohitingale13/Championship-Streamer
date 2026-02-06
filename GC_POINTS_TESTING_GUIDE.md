@@ -15,7 +15,7 @@ Previously, these were incorrectly treated as text fields for sport names.
 ### 1. Create a New GC Points Entry
 
 **Steps:**
-1. Login to Admin (`IT2026` / `passport`)
+1. Login to Admin
 2. Click "GC Points" tab
 3. Click "+ Add Entry" button
 4. Fill the form:

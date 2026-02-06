@@ -75,6 +75,10 @@ export default function SportDetails() {
       </div>
 
       <main className="max-w-md mx-auto p-4 min-h-[60vh]">
+        
+        <div className="flex justify-center items-center animate-pulse">
+          <button className="m-auto bg-green-800 shadow-lg shadow-green-800/50 py-2 px-3 rounded-full font-bold text-white">Demo Data</button>
+        </div>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}

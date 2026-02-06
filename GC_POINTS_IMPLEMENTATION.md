@@ -231,7 +231,6 @@ Toast notification shows success/error
 
 - GC Points viewing: **Public** (no auth required)
 - GC Points management: **Admin only**
-- Admin credentials: Username `IT2026`, Password `passport`
 
 ---
 

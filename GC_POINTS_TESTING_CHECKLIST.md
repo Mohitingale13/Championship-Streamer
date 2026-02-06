@@ -61,15 +61,15 @@ Before running the application, verify:
 ### Scenario 2: Admin Logs In
 **Steps:**
 1. Click "Admin" in navigation
-2. Enter username: `IT2026`
-3. Enter password: `passport`
+2. Enter username
+3. Enter password
 4. Click "Unlock Panel"
 
 **Expected Results:**
 - [ ] Login form appears
 - [ ] No login errors
 - [ ] Redirected to admin dashboard
-- [ ] Shows "Logged in as IT2026"
+- [ ] Shows "Logged in as admin-name"
 
 **Pass/Fail:** ___________
 

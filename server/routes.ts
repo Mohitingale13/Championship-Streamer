@@ -192,56 +192,7 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  await seedDatabase();
+  
 
   return httpServer;
-}
-
-async function seedDatabase() {
-  // Seed Admin
-  const admin = await storage.getAdminByUsername("IT2026");
-  if (!admin) {
-    await storage.createAdmin({ username: "IT2026", password: "passport" });
-    console.log("Admin seeded");
-  }
-
-  // Seed Sports
-  const sportsList = [
-    "Cricket", "Volleyball", "Basketball", "Football", "Kabaddi",
-    "Kho-Kho", "Badminton", "Chess", "Carrom", "Table Tennis"
-  ];
-  
-  const existingSports = await storage.getSports();
-  if (existingSports.length === 0) {
-    for (const name of sportsList) {
-      await storage.createSport({ name, icon: name.toLowerCase() });
-    }
-    console.log("Sports seeded");
-  }
-
-  // Seed GC Points
-  const existingGCPoints = await storage.getGCPoints();
-  if (existingGCPoints.length === 0) {
-    const departments = [
-      "AIDS Engineering",
-      "Civil Engineering",
-      "Computer Engineering",
-      "Electrical Engineering",
-      "ENTC Engineering",
-      "Information Technology",
-      "Mechanical Engineering",
-      "Mechatronics Engineering",
-    ];
-
-    for (let i = 0; i < departments.length; i++) {
-      await storage.createGCPoints({
-        rank: i + 1,
-        department: departments[i],
-        winner: 0,
-        runnerUp: 0,
-        totalPoints: 0,
-      });
-    }
-    console.log("GC Points seeded");
-  }
 }

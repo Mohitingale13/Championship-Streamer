@@ -21,7 +21,6 @@ A complete **Grand Championship (GC) Points Management System** with:
 ### For Admins
 - **Manage GC Points**: Login to admin panel → "GC Points" tab
 - **Admin URL**: `/admin`
-- **Default Credentials**: Username: `IT2026` | Password: `passport`
 
 ---
 
@@ -280,7 +279,7 @@ const departments = [
 - **Solution**: Refresh the page, ensure navigation component loaded
 
 ### Issue: Admin can't edit GC Points
-- **Solution**: Ensure you're logged in to admin panel (username: IT2026)
+- **Solution**: Ensure you're logged in to admin panel
 
 ### Issue: Data not persisting
 - **Solution**: Check database connection, ensure backend is running
