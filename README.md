@@ -2,6 +2,7 @@
 
 ## Overview
 Link: https://championship-streamer.onrender.com/
+## 
 A mobile-first, dynamic sports scorecard website for a college sports fest called "General Championship Tournament". The application provides real-time score updates, match tracking, and team management for 10 different sports including Cricket, Volleyball, Basketball, Football, Kabaddi, Kho-Kho, Badminton, Chess, Carrom, and Table Tennis.
 
 The platform features:
