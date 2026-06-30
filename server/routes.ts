@@ -42,8 +42,8 @@ export async function registerRoutes(
     if (!req.session.userId) {
       return res.status(401).json({ message: "Not authenticated" });
     }
-    // For MVP, since we only have one admin, we can just return it
-    const admin = await storage.getAdminByUsername("IT2026");
+    const adminUsername = process.env.ADMIN_USERNAME || "IT2026";
+    const admin = await storage.getAdminByUsername(adminUsername);
     res.json(admin);
   });
 
@@ -75,7 +75,6 @@ export async function registerRoutes(
 
   app.post(api.matches.create.path, async (req, res) => {
     try {
-      // Ensure we are parsing the date correctly and handling potential validation errors
       const matchData = {
         ...req.body,
         date: req.body.date ? new Date(req.body.date) : new Date(),
@@ -192,7 +191,58 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  
+  await seedDatabase();
 
   return httpServer;
+}
+
+async function seedDatabase() {
+  // Seed Admin
+  const adminUsername = process.env.ADMIN_USERNAME || "IT2026";
+  const adminPassword = process.env.ADMIN_PASSWORD || "passport";
+  const admin = await storage.getAdminByUsername(adminUsername);
+  if (!admin) {
+    await storage.createAdmin({ username: adminUsername, password: adminPassword });
+    console.log("Admin seeded");
+  }
+
+  // Seed Sports
+  const sportsList = [
+    "Cricket", "Volleyball", "Basketball", "Football", "Kabaddi",
+    "Kho-Kho", "Badminton", "Chess", "Carrom", "Table Tennis"
+  ];
+  
+  const existingSports = await storage.getSports();
+  if (existingSports.length === 0) {
+    for (const name of sportsList) {
+      await storage.createSport({ name, icon: name.toLowerCase() });
+    }
+    console.log("Sports seeded");
+  }
+
+  // Seed GC Points
+  const existingGCPoints = await storage.getGCPoints();
+  if (existingGCPoints.length === 0) {
+    const departments = [
+      "AIDS Engineering",
+      "Civil Engineering",
+      "Computer Engineering",
+      "Electrical Engineering",
+      "ENTC Engineering",
+      "Information Technology",
+      "Mechanical Engineering",
+      "Mechatronics Engineering",
+    ];
+
+    for (let i = 0; i < departments.length; i++) {
+      await storage.createGCPoints({
+        rank: i + 1,
+        department: departments[i],
+        winner: 0,
+        runnerUp: 0,
+        totalPoints: 0,
+      });
+    }
+    console.log("GC Points seeded");
+  }
 }
