@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
@@ -36,5 +37,11 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
+  },
+  test: {
+    globals: true,
+    environment: "jsdom",
+    setupFiles: [path.resolve(import.meta.dirname, "client/src/test/setup.ts")],
+    include: ["src/**/*.test.{ts,tsx}"],
   },
 });

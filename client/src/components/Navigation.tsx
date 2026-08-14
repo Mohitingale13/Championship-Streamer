@@ -243,7 +243,7 @@ export function BottomNav() {
                       </div>
 
                       {/* Bottom Reflection */}
-                      <div className={cn("mt-3 w-10 h-1.5 rounded-full blur-md opacity-80", `bg-${theme.main}-500`)}
+                      <div className={cn("mt-3 w-10 h-1.5 rounded-full blur-md opacity-80")}
                         style={{ backgroundColor: theme.hex }}
                       />
                     </motion.div>

@@ -92,11 +92,11 @@ export class DatabaseStorage implements IStorage {
     return match;
   }
   async createMatch(match: InsertMatch): Promise<Match> {
-    const [newMatch] = await db.insert(matches).values(match).returning();
+    const [newMatch] = await db.insert(matches).values(match as any).returning();
     return newMatch;
   }
   async updateMatch(id: number, matchUpdates: Partial<InsertMatch>): Promise<Match> {
-    const [updated] = await db.update(matches).set(matchUpdates).where(eq(matches.id, id)).returning();
+    const [updated] = await db.update(matches).set(matchUpdates as any).where(eq(matches.id, id)).returning();
 
     // Automatically update points table when a match is completed
     if (matchUpdates.status === 'completed' && updated) {
@@ -188,11 +188,11 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(teams);
   }
   async createTeam(team: InsertTeam): Promise<Team> {
-    const [newTeam] = await db.insert(teams).values(team).returning();
+    const [newTeam] = await db.insert(teams).values(team as any).returning();
     return newTeam;
   }
   async updateTeam(id: number, updates: Partial<InsertTeam>): Promise<Team> {
-    const [updated] = await db.update(teams).set(updates).where(eq(teams.id, id)).returning();
+    const [updated] = await db.update(teams).set(updates as any).where(eq(teams.id, id)).returning();
     return updated;
   }
   async deleteTeam(id: number): Promise<void> {

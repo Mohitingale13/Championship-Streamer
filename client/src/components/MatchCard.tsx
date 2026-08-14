@@ -93,13 +93,13 @@ export function MatchCard({ match, sportName }: MatchCardProps) {
                       </thead>
 
                       <tbody className="divide-y divide-slate-100">
-                        {[match.details.striker, match.details.nonStriker]
-                          .filter(Boolean)
+                        {[match.details?.striker, match.details?.nonStriker]
+                          .filter((b): b is NonNullable<typeof b> => Boolean(b))
                           .map((batter, index) => (
                             <tr key={index} className="text-slate-700">
                               <td className="py-2 pr-2 font-bold">
                                 {batter.playerName}
-                                {batter === match.details.striker && (
+                                {batter === match.details?.striker && (
                                   <span className="ml-1 text-yellow-600">*</span>
                                 )}
                               </td>

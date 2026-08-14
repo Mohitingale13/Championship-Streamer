@@ -70,21 +70,21 @@ function PointsTableManager() {
               <span className="font-bold text-xs truncate">{row.teamName}</span>
               <div className="col-span-3 flex gap-1">
                 <Input 
-                  type="number" 
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()} 
                   className="h-8 text-xs" 
                   placeholder="P" 
                   defaultValue={row.played}
                   onBlur={(e) => updatePoints.mutate({ ...row, played: Number(e.target.value) })}
                 />
                 <Input 
-                  type="number" 
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()} 
                   className="h-8 text-xs" 
                   placeholder="W" 
                   defaultValue={row.won}
                   onBlur={(e) => updatePoints.mutate({ ...row, won: Number(e.target.value) })}
                 />
                 <Input 
-                  type="number" 
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()} 
                   className="h-8 text-xs" 
                   placeholder="Pts" 
                   defaultValue={row.points}
@@ -239,7 +239,7 @@ function GCPointsManager() {
               <div>
                 <label className="text-xs font-bold text-slate-600">Rank</label>
                 <Input
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={createFormData.rank}
                   onChange={(e) => setCreateFormData({ ...createFormData, rank: Number(e.target.value) })}
                   className="text-xs mt-1"
@@ -261,7 +261,7 @@ function GCPointsManager() {
               <div>
                 <label className="text-xs font-bold text-slate-600">Winner (Wins)</label>
                 <Input
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={createFormData.winner}
                   onChange={(e) => setCreateFormData({ ...createFormData, winner: Number(e.target.value) || 0 })}
                   placeholder="Number of wins"
@@ -271,7 +271,7 @@ function GCPointsManager() {
               <div>
                 <label className="text-xs font-bold text-slate-600">Runner-up (Finishes)</label>
                 <Input
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={createFormData.runnerUp}
                   onChange={(e) => setCreateFormData({ ...createFormData, runnerUp: Number(e.target.value) || 0 })}
                   placeholder="Number of runner-up finishes"
@@ -282,7 +282,7 @@ function GCPointsManager() {
             <div>
               <label className="text-xs font-bold text-slate-600">Total Points</label>
               <Input
-                type="number"
+                type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                 value={createFormData.totalPoints}
                 onChange={(e) => setCreateFormData({ ...createFormData, totalPoints: Number(e.target.value) })}
                 className="text-xs mt-1"
@@ -309,7 +309,7 @@ function GCPointsManager() {
                   <div>
                     <label className="text-xs font-bold text-slate-600">Rank</label>
                     <Input
-                      type="number"
+                      type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                       value={editFormData.rank}
                       onChange={(e) => setEditFormData({ ...editFormData, rank: Number(e.target.value) })}
                       className="text-xs mt-1"
@@ -331,7 +331,7 @@ function GCPointsManager() {
                   <div>
                     <label className="text-xs font-bold text-slate-600">Winner (Wins)</label>
                     <Input
-                      type="number"
+                      type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                       value={editFormData.winner ?? 0}
                       onChange={(e) => setEditFormData({ ...editFormData, winner: Number(e.target.value) || 0 })}
                       placeholder="Number of wins"
@@ -341,7 +341,7 @@ function GCPointsManager() {
                   <div>
                     <label className="text-xs font-bold text-slate-600">Runner-up (Finishes)</label>
                     <Input
-                      type="number"
+                      type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                       value={editFormData.runnerUp ?? 0}
                       onChange={(e) => setEditFormData({ ...editFormData, runnerUp: Number(e.target.value) || 0 })}
                       placeholder="Number of runner-up finishes"
@@ -352,7 +352,7 @@ function GCPointsManager() {
                 <div>
                   <label className="text-xs font-bold text-slate-600">Total Points</label>
                   <Input
-                    type="number"
+                    type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                     value={editFormData.totalPoints}
                     onChange={(e) => setEditFormData({ ...editFormData, totalPoints: Number(e.target.value) })}
                     className="text-xs mt-1"
@@ -757,7 +757,7 @@ function MatchForm({
     const payload = {
       ...formData,
       sportId: Number(formData.sportId),
-      date: new Date(formData.date).toISOString(),
+      date: new Date(formData.date),
     };
 
     const action = initialData
@@ -947,7 +947,7 @@ function MatchForm({
                 />
                 <Input 
                   placeholder="Runs" 
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={formData.details?.striker?.runs || 0} 
                   onChange={e => setFormData({...formData, details: {...formData.details, striker: {...formData.details?.striker, runs: Number(e.target.value)}}})}
                   className="text-xs"
@@ -956,21 +956,21 @@ function MatchForm({
               <div className="grid grid-cols-3 gap-2">
                 <Input 
                   placeholder="Balls" 
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={formData.details?.striker?.balls || 0} 
                   onChange={e => setFormData({...formData, details: {...formData.details, striker: {...formData.details?.striker, balls: Number(e.target.value)}}})}
                   className="text-xs"
                 />
                 <Input 
                   placeholder="4s" 
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={formData.details?.striker?.fours || 0} 
                   onChange={e => setFormData({...formData, details: {...formData.details, striker: {...formData.details?.striker, fours: Number(e.target.value)}}})}
                   className="text-xs"
                 />
                 <Input 
                   placeholder="6s" 
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={formData.details?.striker?.sixes || 0} 
                   onChange={e => setFormData({...formData, details: {...formData.details, striker: {...formData.details?.striker, sixes: Number(e.target.value)}}})}
                   className="text-xs"
@@ -990,7 +990,7 @@ function MatchForm({
                 />
                 <Input 
                   placeholder="Runs" 
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={formData.details?.nonStriker?.runs || 0} 
                   onChange={e => setFormData({...formData, details: {...formData.details, nonStriker: {...formData.details?.nonStriker, runs: Number(e.target.value)}}})}
                   className="text-xs"
@@ -999,21 +999,21 @@ function MatchForm({
               <div className="grid grid-cols-3 gap-2">
                 <Input 
                   placeholder="Balls" 
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={formData.details?.nonStriker?.balls || 0} 
                   onChange={e => setFormData({...formData, details: {...formData.details, nonStriker: {...formData.details?.nonStriker, balls: Number(e.target.value)}}})}
                   className="text-xs"
                 />
                 <Input 
                   placeholder="4s" 
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={formData.details?.nonStriker?.fours || 0} 
                   onChange={e => setFormData({...formData, details: {...formData.details, nonStriker: {...formData.details?.nonStriker, fours: Number(e.target.value)}}})}
                   className="text-xs"
                 />
                 <Input 
                   placeholder="6s" 
-                  type="number"
+                  type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                   value={formData.details?.nonStriker?.sixes || 0} 
                   onChange={e => setFormData({...formData, details: {...formData.details, nonStriker: {...formData.details?.nonStriker, sixes: Number(e.target.value)}}})}
                   className="text-xs"
@@ -1042,21 +1042,21 @@ function MatchForm({
             <div className="grid grid-cols-3 gap-2">
               <Input 
                 placeholder="Runs" 
-                type="number"
+                type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                 value={formData.details?.currentBowlerStats?.runs || 0} 
                 onChange={e => setFormData({...formData, details: {...formData.details, currentBowlerStats: {...formData.details?.currentBowlerStats, runs: Number(e.target.value)}}})}
                 className="text-xs"
               />
               <Input 
                 placeholder="Wickets" 
-                type="number"
+                type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                 value={formData.details?.currentBowlerStats?.wickets || 0} 
                 onChange={e => setFormData({...formData, details: {...formData.details, currentBowlerStats: {...formData.details?.currentBowlerStats, wickets: Number(e.target.value)}}})}
                 className="text-xs"
               />
               <Input 
                 placeholder="Wides" 
-                type="number"
+                type="number" min="0" onWheel={(e) => e.currentTarget.blur()}
                 value={formData.details?.currentBowlerStats?.wides || 0} 
                 onChange={e => setFormData({...formData, details: {...formData.details, currentBowlerStats: {...formData.details?.currentBowlerStats, wides: Number(e.target.value)}}})}
                 className="text-xs"
@@ -1082,22 +1082,22 @@ function MatchForm({
                       d.innings[inningIdx].battingStats[idx].playerName = e.target.value;
                       setFormData({...formData, details: d});
                     }} />
-                    <Input className="h-8 text-xs" placeholder="R" type="number" value={stat.runs} onChange={e => {
+                    <Input className="h-8 text-xs" placeholder="R" type="number" min="0" onWheel={(e) => e.currentTarget.blur()} value={stat.runs} onChange={e => {
                       const d = { ...formData.details };
                       d.innings[inningIdx].battingStats[idx].runs = Number(e.target.value);
                       setFormData({...formData, details: d});
                     }} />
-                    <Input className="h-8 text-xs" placeholder="B" type="number" value={stat.balls} onChange={e => {
+                    <Input className="h-8 text-xs" placeholder="B" type="number" min="0" onWheel={(e) => e.currentTarget.blur()} value={stat.balls} onChange={e => {
                       const d = { ...formData.details };
                       d.innings[inningIdx].battingStats[idx].balls = Number(e.target.value);
                       setFormData({...formData, details: d});
                     }} />
-                    <Input className="h-8 text-xs" placeholder="4s" type="number" value={stat.fours} onChange={e => {
+                    <Input className="h-8 text-xs" placeholder="4s" type="number" min="0" onWheel={(e) => e.currentTarget.blur()} value={stat.fours} onChange={e => {
                       const d = { ...formData.details };
                       d.innings[inningIdx].battingStats[idx].fours = Number(e.target.value);
                       setFormData({...formData, details: d});
                     }} />
-                    <Input className="h-8 text-xs" placeholder="6s" type="number" value={stat.sixes} onChange={e => {
+                    <Input className="h-8 text-xs" placeholder="6s" type="number" min="0" onWheel={(e) => e.currentTarget.blur()} value={stat.sixes} onChange={e => {
                       const d = { ...formData.details };
                       d.innings[inningIdx].battingStats[idx].sixes = Number(e.target.value);
                       setFormData({...formData, details: d});
@@ -1123,17 +1123,17 @@ function MatchForm({
                       d.innings[inningIdx].bowlingStats[idx].overs = e.target.value;
                       setFormData({...formData, details: d});
                     }} />
-                    <Input className="h-8 text-xs" placeholder="R" type="number" value={stat.runs} onChange={e => {
+                    <Input className="h-8 text-xs" placeholder="R" type="number" min="0" onWheel={(e) => e.currentTarget.blur()} value={stat.runs} onChange={e => {
                       const d = { ...formData.details };
                       d.innings[inningIdx].bowlingStats[idx].runs = Number(e.target.value);
                       setFormData({...formData, details: d});
                     }} />
-                    <Input className="h-8 text-xs" placeholder="W" type="number" value={stat.wickets} onChange={e => {
+                    <Input className="h-8 text-xs" placeholder="W" type="number" min="0" onWheel={(e) => e.currentTarget.blur()} value={stat.wickets} onChange={e => {
                       const d = { ...formData.details };
                       d.innings[inningIdx].bowlingStats[idx].wickets = Number(e.target.value);
                       setFormData({...formData, details: d});
                     }} />
-                    <Input className="h-8 text-xs" placeholder="Wd" type="number" value={stat.wides} onChange={e => {
+                    <Input className="h-8 text-xs" placeholder="Wd" type="number" min="0" onWheel={(e) => e.currentTarget.blur()} value={stat.wides} onChange={e => {
                       const d = { ...formData.details };
                       d.innings[inningIdx].bowlingStats[idx].wides = Number(e.target.value);
                       setFormData({...formData, details: d});
@@ -1277,7 +1277,7 @@ export default function AdminDashboard() {
               {!matchesLoading && (!matches || matches.length === 0) && (
                 <div className="text-center py-20 bg-white rounded-2xl border border-dashed border-slate-200">
                   <p className="text-slate-400 font-medium">No matches scheduled yet.</p>
-                  <Button variant="link" onClick={() => setMatchDialogOpen(true)}>Create your first match</Button>
+                  <Button variant="ghost" className="text-primary underline mt-2" onClick={() => setMatchDialogOpen(true)}>Create your first match</Button>
                 </div>
               )}
             </div>

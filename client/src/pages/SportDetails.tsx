@@ -14,7 +14,7 @@ import { motion, AnimatePresence } from "framer-motion";
 export default function SportDetails() {
   const [, params] = useRoute("/sports/:id");
   const sportId = Number(params?.id);
-  const [activeTab, setActiveTab] = useState<"live" | "upcoming" | "completed" | "points" | "squads">("live");
+  const [activeTab, setActiveTab] = useState<"live" | "upcoming" | "completed" | "points" | "squads" | "caps">("live");
 
   const { data: sport, isLoading: isSportLoading } = useSport(sportId);
   const { data: allMatches } = useMatches({ sportId });
@@ -192,11 +192,11 @@ export default function SportDetails() {
             {/* Squads View */}
             {activeTab === "squads" && (
               <div className="space-y-4">
-                {teams?.map(team => (
+                {teams?.map((team: any) => (
                   <div key={team.id} className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
                     <h3 className="font-display text-lg mb-2 text-primary">{team.name}</h3>
                     <div className="flex flex-wrap gap-2">
-                      {team.players?.map((player, idx) => (
+                      {team.players?.map((player: string, idx: number) => (
                         <span key={idx} className="bg-slate-100 text-slate-600 text-xs px-2 py-1 rounded-md font-bold">
                           {player}
                         </span>
