@@ -18,6 +18,9 @@ import GCPoints from "@/pages/GCPoints";
 // Import the new Navigation Component
 import { BottomNav } from "@/components/Navigation";
 
+// Import SSE Listener
+import { LiveScoreListener } from "@/components/LiveScoreListener";
+
 // Import music
 import backgroundMusic from "./assets/music.mp3"; 
 
@@ -89,6 +92,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
+        <LiveScoreListener />
 
         {/* Music Player */}
         <audio 

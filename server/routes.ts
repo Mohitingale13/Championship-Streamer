@@ -1,4 +1,4 @@
-import type { Express } from "express";
+import type { Express, Response } from "express";
 import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
@@ -22,6 +22,37 @@ export async function registerRoutes(
       store: new SessionStore({ checkPeriod: 86400000 }),
     })
   );
+
+  // SSE Connection Manager
+  const sseClients = new Set<Response>();
+
+  const heartbeatInterval = setInterval(() => {
+    sseClients.forEach(client => {
+      client.write(": heartbeat\n\n");
+    });
+  }, 30000);
+
+  httpServer.on("close", () => clearInterval(heartbeatInterval));
+
+  app.get("/api/live-scores", (req, res) => {
+    res.setHeader("Content-Type", "text/event-stream");
+    res.setHeader("Cache-Control", "no-cache");
+    res.setHeader("Connection", "keep-alive");
+    res.flushHeaders();
+
+    sseClients.add(res);
+
+    req.on("close", () => {
+      sseClients.delete(res);
+    });
+  });
+
+  const broadcastMatchUpdate = (match: any) => {
+    const payload = JSON.stringify({ matchId: match.id, match });
+    sseClients.forEach(client => {
+      client.write(`event: match-updated\ndata: ${payload}\n\n`);
+    });
+  };
 
   // Auth Routes
   app.post(api.auth.login.path, async (req, res) => {
@@ -102,6 +133,10 @@ export async function registerRoutes(
         updateData.date = new Date(updateData.date);
       }
       const match = await storage.updateMatch(Number(req.params.id), updateData);
+      
+      // Broadcast the updated match via SSE
+      broadcastMatchUpdate(match);
+
       res.json(match);
     } catch (e) {
       console.error("Match update error:", e);

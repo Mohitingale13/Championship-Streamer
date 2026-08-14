@@ -1,9 +1,13 @@
 <div align="center">
-  <img src="./images/dashboard.webp" alt="Dashboard" width="800"/>
+  <img src="./images/dashboard.webp" alt="Dashboard" width="400"/>
   
-  # 🏆 General Championship Tournament Scorecard
+  # General Championship Tournament Scorecard
   
   **A dynamic, mobile-first sports scorecard platform built for real-time tournament tracking.**
+
+  **[Access the Live Deployment](https://championship-streamer.onrender.com/)**
+
+  <br />
 
   [![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render)](https://championship-streamer.onrender.com/)
   [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
@@ -12,37 +16,37 @@
   [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 </div>
 
-## 📌 Overview
+## Overview
 
-The **General Championship Tournament Scorecard** is a complete end-to-end web application designed to track and manage a multi-sport college festival. It provides an intuitive, cartoon-style user interface with playful animations for live score updates, match tracking, and team management across 10 different sports (Cricket, Volleyball, Basketball, Football, Kabaddi, Kho-Kho, Badminton, Chess, Carrom, and Table Tennis).
+The **General Championship Tournament Scorecard** is a complete end-to-end web application designed to track and manage a multi-sport college festival. It provides an intuitive user interface with playful animations for live score updates, match tracking, and team management across 10 different sports (Cricket, Volleyball, Basketball, Football, Kabaddi, Kho-Kho, Badminton, Chess, Carrom, and Table Tennis).
 
-## 🚀 Features
+## Features
 
-- 🔴 **Live Scorecards:** Real-time updates with optimized polling to ensure you never miss a beat.
-- 📅 **Categorized Matches:** Easily navigate between Ongoing, Upcoming, and Previous matches.
-- 👥 **Team Roster Management:** View squad details, player lists, and captain highlights.
-- 🛡️ **Admin Dashboard:** Secure role-based access control for managing matches and updating scores.
-- 🎨 **Playful UI/UX:** A mobile-first, cartoon-themed design powered by Tailwind CSS and Framer Motion for bouncy interactions.
+- **Live Scorecards:** Real-time, instant score updates powered by Server-Sent Events (SSE).
+- **Categorized Matches:** Easily navigate between Ongoing, Upcoming, and Previous matches.
+- **Team Roster Management:** View squad details, player lists, and captain highlights.
+- **Admin Dashboard:** Secure role-based access control for managing matches and updating scores.
+- **Playful UI/UX:** A mobile-first, cartoon-themed design powered by Tailwind CSS and Framer Motion for bouncy interactions.
 
-## 🎥 Demo Video
-
-<div align="center">
-  <img src="./images/demo_video.webp" alt="General Championship Demo Video" width="800" />
-</div>
-
-## 🖼️ UI Showcase
+## Demo Video
 
 <div align="center">
-  <img src="./images/scorecard.webp" alt="Live Scorecard" width="400"/>
-  <img src="./images/sports.webp" alt="Sports Categories" width="400"/>
+  <img src="./images/demo_video.webp" alt="General Championship Demo Video" width="400" />
 </div>
 
-## 💻 Tech Stack
+## UI Showcase
+
+<div align="center">
+  <img src="./images/scorecard.webp" alt="Live Scorecard" width="250"/>
+  <img src="./images/sports.webp" alt="Sports Categories" width="250"/>
+</div>
+
+## Tech Stack
 
 ### Frontend Architecture
 - **Framework:** React 18 with TypeScript
 - **Routing:** Wouter (Lightweight React Router)
-- **State Management:** TanStack React Query (Configured for efficient polling)
+- **State Management:** TanStack React Query (Surgically updated via SSE stream)
 - **Styling:** Tailwind CSS with a custom cartoon-themed design system
 - **UI Components:** shadcn/ui library with Radix UI primitives
 - **Animations:** Framer Motion
@@ -51,12 +55,13 @@ The **General Championship Tournament Scorecard** is a complete end-to-end web a
 ### Backend Architecture
 - **Runtime:** Node.js with Express
 - **Language:** TypeScript (ESM Modules)
+- **Real-Time Data:** Server-Sent Events (SSE) with persistent connection management
 - **API Design:** RESTful endpoints with Zod payload validation
 - **Database ORM:** Drizzle ORM
 - **Database:** PostgreSQL (with Drizzle Kit for migrations)
 - **Authentication:** Passport.js (OIDC) with `connect-pg-simple` for PostgreSQL-backed session storage
 
-## 🛠️ Local Development Setup
+## Local Development Setup
 
 To run this project locally, follow these steps:
 
@@ -90,7 +95,7 @@ To run this project locally, follow these steps:
    ```
    The application will be accessible at `http://localhost:5000`.
 
-## 📦 Build & Production
+## Build & Production
 
 - Create a production build (uses custom esbuild script for server and Vite for client):
   ```bash
@@ -103,5 +108,5 @@ To run this project locally, follow these steps:
 
 ---
 <div align="center">
-  Built with ❤️ for the General Championship Tournament.
+  Built for the General Championship Tournament.
 </div>

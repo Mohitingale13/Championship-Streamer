@@ -19,7 +19,6 @@ export function useMatches(filters?: MatchFilters) {
       if (!res.ok) throw new Error("Failed to fetch matches");
       return api.matches.list.responses[200].parse(await res.json());
     },
-    refetchInterval: 10000, // Poll every 10s for live scores
   });
 }
 
