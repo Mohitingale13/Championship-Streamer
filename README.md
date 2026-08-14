@@ -1,75 +1,107 @@
-# General Championship Tournament - Sports Scorecard
+<div align="center">
+  <img src="./images/dashboard.webp" alt="Dashboard" width="800"/>
+  
+  # 🏆 General Championship Tournament Scorecard
+  
+  **A dynamic, mobile-first sports scorecard platform built for real-time tournament tracking.**
 
-## Overview
-Link: https://championship-streamer.onrender.com/
-## 
-A mobile-first, dynamic sports scorecard website for a college sports fest called "General Championship Tournament". The application provides real-time score updates, match tracking, and team management for 10 different sports including Cricket, Volleyball, Basketball, Football, Kabaddi, Kho-Kho, Badminton, Chess, Carrom, and Table Tennis.
+  [![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render)](https://championship-streamer.onrender.com/)
+  [![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+  [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+</div>
 
-The platform features:
-- Live match scorecards with real-time updates (5-second polling)
-- Categorized match views (Ongoing, Upcoming, Previous)
-- Team squads with player rosters and captain highlights
-- Admin dashboard for match management and score updates
-- Cartoon-style UI with playful animations using Framer Motion
+## 📌 Overview
 
-## User Preferences
+The **General Championship Tournament Scorecard** is a complete end-to-end web application designed to track and manage a multi-sport college festival. It provides an intuitive, cartoon-style user interface with playful animations for live score updates, match tracking, and team management across 10 different sports (Cricket, Volleyball, Basketball, Football, Kabaddi, Kho-Kho, Badminton, Chess, Carrom, and Table Tennis).
 
-Preferred communication style: Simple, everyday language.
+## 🚀 Features
 
-## System Architecture
+- 🔴 **Live Scorecards:** Real-time updates with optimized polling to ensure you never miss a beat.
+- 📅 **Categorized Matches:** Easily navigate between Ongoing, Upcoming, and Previous matches.
+- 👥 **Team Roster Management:** View squad details, player lists, and captain highlights.
+- 🛡️ **Admin Dashboard:** Secure role-based access control for managing matches and updating scores.
+- 🎨 **Playful UI/UX:** A mobile-first, cartoon-themed design powered by Tailwind CSS and Framer Motion for bouncy interactions.
+
+## 🎥 Demo Video
+
+<div align="center">
+  <img src="./images/demo_video.webp" alt="General Championship Demo Video" width="800" />
+</div>
+
+## 🖼️ UI Showcase
+
+<div align="center">
+  <img src="./images/scorecard.webp" alt="Live Scorecard" width="400"/>
+  <img src="./images/sports.webp" alt="Sports Categories" width="400"/>
+</div>
+
+## 💻 Tech Stack
 
 ### Frontend Architecture
-- **Framework**: React 18 with TypeScript
-- **Routing**: Wouter (lightweight React router)
-- **State Management**: TanStack React Query for server state with 5-second polling for live scores
-- **Styling**: Tailwind CSS with custom cartoon-themed design system (rounded corners, bold borders, playful colors)
-- **UI Components**: shadcn/ui component library with Radix UI primitives
-- **Animations**: Framer Motion for bouncy, cartoon-like interactions
-- **Build Tool**: Vite with custom path aliases (@/, @shared/, @assets/)
+- **Framework:** React 18 with TypeScript
+- **Routing:** Wouter (Lightweight React Router)
+- **State Management:** TanStack React Query (Configured for efficient polling)
+- **Styling:** Tailwind CSS with a custom cartoon-themed design system
+- **UI Components:** shadcn/ui library with Radix UI primitives
+- **Animations:** Framer Motion
+- **Build Tool:** Vite
 
 ### Backend Architecture
-- **Runtime**: Node.js with Express
-- **Language**: TypeScript with ESM modules
-- **API Design**: RESTful endpoints defined in shared/routes.ts with Zod validation
-- **Database ORM**: Drizzle ORM with PostgreSQL dialect
-- **Session Management**: express-session with connect-pg-simple for PostgreSQL session storage
+- **Runtime:** Node.js with Express
+- **Language:** TypeScript (ESM Modules)
+- **API Design:** RESTful endpoints with Zod payload validation
+- **Database ORM:** Drizzle ORM
+- **Database:** PostgreSQL (with Drizzle Kit for migrations)
+- **Authentication:** Passport.js (OIDC) with `connect-pg-simple` for PostgreSQL-backed session storage
 
-### Authentication System
-- **Provider**: Auth using OpenID Connect (OIDC)
-- **Session Storage**: PostgreSQL-backed sessions via connect-pg-simple
-- **Admin Access**: Role-based access control for match management operations
-- **Strategy**: Passport.js with OIDC strategy
+## 🛠️ Local Development Setup
 
-### Data Layer
-- **Database**: PostgreSQL (configured via DATABASE_URL environment variable)
-- **Schema Location**: shared/schema.ts with Drizzle table definitions
-- **Migrations**: Drizzle Kit with migrations output to ./migrations directory
-- **Key Tables**: sports, departments, players, matches, users, sessions
+To run this project locally, follow these steps:
 
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repo-url>
+   cd Championship-Streamer
+   ```
 
-### Build & Development
-- **Development**: `npm run dev` - runs tsx with hot reload
-- **Production Build**: Custom esbuild script bundles server, Vite builds client
-- **Database Sync**: `npm run db:push` - pushes schema changes via Drizzle Kit
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-## External Dependencies
+3. **Set up environment variables:**
+   Create a `.env` file in the root directory and add the required variables:
+   ```env
+   DATABASE_URL=your_postgresql_connection_string
+   SESSION_SECRET=your_session_secret
+   ISSUER_URL=your_oidc_issuer_url
+   ```
 
-### Database
-- **PostgreSQL**: Primary database, connection via DATABASE_URL environment variable
-- **Drizzle ORM**: Database operations and schema management
-- **connect-pg-simple**: Session storage in PostgreSQL
+4. **Run database migrations:**
+   ```bash
+   npm run db:push
+   ```
 
-### Authentication
-- **Auth (OIDC)**: Primary authentication provider
-- **openid-client**: OIDC client library for Auth
-- **Passport.js**: Authentication middleware
+5. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+   The application will be accessible at `http://localhost:5000`.
 
-### Required Environment Variables
-- `DATABASE_URL`: PostgreSQL connection string (required)
-- `SESSION_SECRET`: Secret for session encryption (required for auth)
-- `ISSUER_URL`: OIDC issuer URL 
+## 📦 Build & Production
 
-### Key NPM Packages
-- **Frontend**: react, wouter, @tanstack/react-query, framer-motion, date-fns, tailwindcss
-- **Backend**: express, drizzle-orm, passport, express-session, zod
-- **UI**: @radix-ui components, shadcn/ui, class-variance-authority, lucide-react
+- Create a production build (uses custom esbuild script for server and Vite for client):
+  ```bash
+  npm run build
+  ```
+- Start in production mode:
+  ```bash
+  npm run start
+  ```
+
+---
+<div align="center">
+  Built with ❤️ for the General Championship Tournament.
+</div>
