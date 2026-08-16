@@ -110,3 +110,7 @@ To run this project locally, follow these steps:
 <div align="center">
   Built for the General Championship Tournament.
 </div>
+## Testing & CI/CD
+
+- **Unit Testing:** Powered by **Vitest** and **React Testing Library** (using happy-dom for a fast, lightweight DOM simulation).
+- **CI/CD Pipeline:** Automated GitHub Actions workflows ensure all tests and type checks pass cleanly on every push, maintaining code reliability.
