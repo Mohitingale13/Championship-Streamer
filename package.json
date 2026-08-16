@@ -10,8 +10,8 @@
     "check": "tsc",
     "db:push": "drizzle-kit push",
     "backup": "tsx script/backup.ts",
-    "test": "vitest run --pool=threads",
-    "test:watch": "vitest --pool=threads"
+    "test": "vitest run --pool=forks",
+    "test:watch": "vitest --pool=forks"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

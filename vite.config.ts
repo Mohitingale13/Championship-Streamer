@@ -27,7 +27,7 @@ export default defineConfig({
       "@assets": path.resolve(import.meta.dirname, "attached_assets"),
     },
   },
-  root: path.resolve(import.meta.dirname, "client"),
+  root: process.env.VITEST ? undefined : path.resolve(import.meta.dirname, "client"),
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
@@ -37,11 +37,5 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
-  },
-  test: {
-    globals: true,
-    environment: "jsdom",
-    setupFiles: [path.resolve(import.meta.dirname, "client/src/test/setup.ts")],
-    include: ["src/**/*.test.{ts,tsx}"],
   },
 });
