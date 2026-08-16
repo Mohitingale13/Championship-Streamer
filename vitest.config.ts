@@ -13,7 +13,7 @@ export default defineConfig({
   },
   test: {
     globals: true,
-    environment: "jsdom",
+    environment: "happy-dom",
     setupFiles: ["./client/src/test/setup.ts"],
     include: ["client/src/**/*.test.{ts,tsx}"],
   },
